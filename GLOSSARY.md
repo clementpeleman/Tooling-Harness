@@ -24,7 +24,7 @@ Een werknemer die vanuit kennis van het werkprobleem een **Tool** bouwt of aanpa
 De instaproute waarbij een **Maker** de bestaande AI-codingaanpak behoudt en het **Toolplatform** vooral gebruikt om een tool volgens de bedrijfsafspraken beschikbaar te maken en te delen.
 
 **Begeleide werkwijze**:
-De instaproute waarbij een **Maker** meer ondersteuning van het **Toolplatform** krijgt bij het ontwikkelen en delen van een **Tool**. De vorm en mate van begeleiding staan nog open.
+De instaproute waarbij een **Maker** in een door de **Bedrijfsinrichting** klaargezette omgeving werkt en vooral door een coding-agent begeleid wordt bij het ontwikkelen en delen van een **Tool**.
 
 **Gebruiker**:
 Een collega die een **Tool** gebruikt voor het werk. Dezelfde persoon kan voor een andere tool **Maker** zijn.
@@ -33,7 +33,7 @@ Een collega die een **Tool** gebruikt voor het werk. Dezelfde persoon kan voor e
 Een **Maker** die een bestaande **Tool** van een collega uitbreidt of aanpast. Een bijdrage betekent niet automatisch dat die persoon het onderhoud overneemt.
 
 **Bedrijfsinrichting**:
-De door een organisatie ingerichte afspraken en gedeelde voorzieningen waarbinnen **Makers** tools bouwen en delen.
+De door een organisatie ingerichte afspraken en gedeelde voorzieningen waarbinnen **Makers** tools bouwen en delen. Hiermee kiest het bedrijf zelf wat het **Toolplatform** gebruikt voor onder meer identiteit, codeopslag, werkruimtes en uitvoering.
 
 **Toolverantwoordelijke**:
 De persoon of het team dat aanspreekbaar is voor de continuïteit van een gedeelde **Tool** en zo nodig opvolging organiseert. Deze rol is niet hetzelfde als de **Maker** van iedere wijziging en houdt geen exclusief recht op vrijgave in.

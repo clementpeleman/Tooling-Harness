@@ -131,6 +131,32 @@ De twee proeven hieronder zijn bevestigd en gebruiken dezelfde eigen demotool: e
 2. **Begeleide route (bevestigd):** 2 à 3 vakexperts uit het netwerk van de gebruiker die nauwelijks code schrijven en nog niet met een agent in een projectmap werkten. Per persoon: één met de hand ingerichte werkruimte, een knop die Claude Desktop via een SSH-link opent, en één kleine wijziging aan de demotool tot een **Conceptversie**, zonder dat de maker zelf code schrijft. De gebruiker observeert. De proef toetst vooral of de maker de bevestigingsdialogen, de Desktop-interface en het beoordelen van het resultaat begrijpt. Vrijgeven en het tooloverzicht vallen erbuiten.
 3. **Gedeelde uitkomst:** beoordeel of beide routes dezelfde afspraken kunnen volgen rond proefgebruik, vrijgave, rechten, vindbaarheid en versies. Kies pas daarna welke onderdelen gedeeld of afzonderlijk worden geïmplementeerd.
 
+### Bevestigde afbakening van de proeven
+
+- **Geen platformcode in deze fase.** De proeven bouwen alleen wat ze nodig hebben: de demotool, de AGENTS.md-instructies, de werkruimte-inrichting en een observatieprotocol. **Conceptversie** en **Vrijgeven** blijven in de proeven afspraken die mensen en de agent volgen, geen platformfunctie.
+- **Werkruimte, nog niet beslist:** de eigen route werkt lokaal in een projectmap met `uv`. Voor de begeleide route is één cloud-VM via SSH het voorstel, omdat die de vorm van een beheerde werkruimte heeft. Het platform moet dan de link naar de conceptversie en de vingerafdruk van de host zelf aanbieden; in de proef gebeurt dat met de hand. De keuze valt pas na een korte verkenning met één VM; valt die tegen, dan werkt ook de begeleide proef lokaal.
+- **Volgorde:** eerst het gedeelde deel (demotool, tests, AGENTS.md, afspraak voor de conceptversie), dan de eigen route lokaal, dan de VM-verkenning, en pas daarna de keuze van werkruimte voor de begeleide proef.
+- **Demotool met diepgang:** klein in onderwerp (één soort meetbestand, samenvatting, grafiek, duidelijke fout bij een kapot bestand), maar opgebouwd zodat verschillende manieren van een tool maken aan bod komen: een functie toevoegen, een fout herstellen, een extra bestandsvariant ondersteunen, een instelling wijzigen, een falende check oplossen en om hulp vragen.
+- **Opdracht voor beginners:** iedereen krijgt dezelfde vooraf gekozen opdracht, zodat sessies vergelijkbaar zijn. Daarna mag de maker optioneel iets eigens proberen.
+- **Accounts:** de gebruiker gebruikt het eigen persoonlijke Claude-account. Een account delen mag niet volgens de consumentenvoorwaarden (zie [proeven-onderzoek](./proeven-onderzoek.md)). Daarom is de gebruiker zelf de belangrijkste tester, ook van de begeleide route. Testers uit het netwerk doen alleen mee als ze al een eigen betaald Claude-plan hebben, met alleen gegenereerde voorbeelddata. Dit wijkt bewust af van het bedrijfsaccount dat de begeleide route later vraagt, omdat er in deze fase geen bedrijf achter de proef staat.
+- **Beperking:** de gebruiker is geen beginner. Bevindingen over begrip van dialogen, interface en resultaat zijn daardoor zwakker en worden aangevuld met gesimuleerde makers en eventuele netwerktesters.
+- **Generale repetitie in twee lagen:** eerst een agent die een beginnende maker speelt en via tekst de coding-agent aanstuurt, om gaten in opdracht, AGENTS.md en checks te vinden. Daarna loopt de gebruiker de volledige Desktop-route door vanaf een schone machine of een nieuw gebruikersprofiel, alsof die de route voor het eerst ziet. Pas daarna volgen eventuele echte beginners.
+- **Conceptversie in de proef:** een git-branch `concept/<korte-naam>` waarop de checks slagen, een korte samenvatting in gewone taal van de agent (wat veranderde, uitkomst van de checks) en de draaiende app in de werkruimte met een link om uit te proberen. Dezelfde samenvatting is later de basis voor hulp bij vastlopen.
+- **Nog te onderzoeken:** of gesimuleerde makers (agents met een persona) nuttig zijn als generale repetitie vóór de sessies met echte beginners. Ze vervangen die sessies niet.
+
+### Plannen na de proeven
+
+Dit zijn bewust uitgestelde onderdelen. Ze worden pas gespecificeerd als de proeven tonen wat beide routes delen.
+
+1. **Conceptversie als platformfunctie:** één handeling die checks draait en alleen bij geslaagde checks een conceptversie klaarzet om uit te proberen.
+2. **"Open in Claude"-knop:** het platform maakt per werkruimte de link die Claude Desktop via SSH opent; werkt voor de begeleide route met een bedrijfsaccount.
+3. **Vrijgeven en Tooloverzicht:** een bevoegde maker geeft bewust vrij; pas dan verschijnt de tool voor gebruikers.
+4. **Feedback van gebruikers:** een kader rond webtools met een niet-storende vraag en een vaste feedbackknop; andere tools via het tooloverzicht.
+5. **Beperkte meetgegevens:** begeleidingsmetrics voor de maker zelf en toolmetrics voor de toolverantwoordelijke, bijdragende makers en platformbeheerders.
+6. **Hulp bij vastlopen:** een collega krijgt de codewijzigingen en een samenvatting die de maker eerst goedkeurt.
+7. **GitHub als feedbackkanaal** voor makers met eigen werkwijze.
+8. **Keuze van een beheerde werkruimte** (bijvoorbeeld Coder of Eclipse Che) in plaats van met de hand ingerichte VM's.
+
 ## Open vragen na dit onderzoek
 
 - Welke minimale informatie en handelingen moet een maker met eigen werkwijze aanleveren voor aansluiting?
