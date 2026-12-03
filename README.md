@@ -1,175 +1,188 @@
 # Tooling Harness
 
-Een toolplatform voor bedrijven waar vakexperts (domeinexperts, geen ontwikkelaars) met AI-coding-agents tools bouwen en met collega's delen. De repo bevat nu discovery, besluiten en de voorbereiding van twee proeven. Er is nog geen platformcode.
+A tool platform for companies where domain experts (not developers) build tools with AI coding agents and share them with colleagues. The repo currently holds discovery, decisions and the preparation of two trials. There is no platform code yet.
 
-Woordenschat: [GLOSSARY.md](GLOSSARY.md). Termen in **vet** komen daaruit.
+Discovery docs and the domain glossary are written in Dutch. This README uses English names; the table below maps them to the canonical terms in [GLOSSARY.md](GLOSSARY.md).
 
-## Probleem
+| English (this README) | Glossary term |
+| --- | --- |
+| Tool platform | Toolplatform |
+| Maker | Maker |
+| User | Gebruiker |
+| Draft version | Conceptversie |
+| Release | Vrijgeven |
+| Tool catalog | Tooloverzicht |
+| Tool owner | Toolverantwoordelijke |
+| Tool permissions | Toolrechten |
+| Company setup | Bedrijfsinrichting |
+| Own workflow | Eigen werkwijze |
+| Guided workflow | Begeleide werkwijze |
+| Offline use | Offlinegebruik |
 
-Vakexperts bouwen met agents in een middag een werkende tool. Die tool blijft daarna steken op de laptop van de maker: collega's kunnen er niet bij, niemand weet dat hij bestaat, IT weet niet welke data hij raakt, en als de maker vertrekt sterft hij langzaam. Het bouwen is niet meer het knelpunt. Delen, eigenaarschap en onderhoud wel. Zie [vergelijkbare oplossingen en knelpunten](docs/discovery/vergelijkbare-oplossingen.md).
+## Problem
 
-## Systeemgrens
+With an agent, a domain expert builds a working tool in an afternoon. The tool then gets stuck on the maker's laptop: colleagues cannot reach it, nobody knows it exists, IT does not know what data it touches, and when the maker leaves it slowly dies. Building is no longer the bottleneck. Sharing, ownership and maintenance are. See [comparable solutions and pain points](docs/discovery/vergelijkbare-oplossingen.md) (Dutch).
 
-Het **Toolplatform** is de flow van idee tot gedeelde tool, met eigenaarschap en signalen. Het bedrijf vult de infrastructuur zelf in via de **Bedrijfsinrichting**.
+## System boundary
+
+The tool platform is the flow from idea to shared tool, plus ownership and signals. The company fills in the infrastructure itself through its company setup.
 
 ```mermaid
 flowchart LR
-    maker(["Maker<br/>eigen of begeleide werkwijze"])
-    agent["Coding-agent"]
-    gebruiker(["Gebruiker"])
+    maker(["Maker<br/>own or guided workflow"])
+    agent["Coding agent"]
+    user(["User"])
 
-    subgraph platform["Toolplatform"]
+    subgraph platform["Tool platform"]
         direction LR
-        concept["Conceptversie"]
-        vrijgeven["Vrijgeven"]
-        overzicht["Tooloverzicht"]
-        eigenaarschap["Eigenaarschap<br/>toolverantwoordelijke + vervanger"]
-        signalen["Signalen<br/>feedback, falende checks,<br/>ontbrekende eigenaar"]
+        draft["Draft version"]
+        release["Release"]
+        catalog["Tool catalog"]
+        ownership["Ownership<br/>tool owner + backup"]
+        signals["Signals<br/>feedback, failing checks,<br/>missing owner"]
     end
 
-    subgraph inrichting["Bedrijfsinrichting: open plaatsen"]
+    subgraph setup["Company setup: open slots"]
         direction LR
-        idp["Identiteit (SSO)"]
-        git["Codeopslag"]
-        ws["Werkruimte"]
+        idp["Identity (SSO)"]
+        git["Code hosting"]
+        ws["Workspace"]
         vendor["Agent"]
-        run["Uitvoeromgeving"]
-        data["Data en sleutels"]
+        run["Runtime"]
+        data["Data and secrets"]
     end
 
     maker --> agent
-    agent -- "checks slagen" --> concept
-    maker -- "bewuste handeling" --> vrijgeven
-    concept --> vrijgeven
-    vrijgeven -- "rechten" --> overzicht
-    overzicht --> gebruiker
-    gebruiker -- "feedback" --> signalen
-    signalen --> eigenaarschap
-    eigenaarschap -. "onderhoud" .-> maker
+    agent -- "checks pass" --> draft
+    maker -- "deliberate action" --> release
+    draft --> release
+    release -- "permissions" --> catalog
+    catalog --> user
+    user -- "feedback" --> signals
+    signals --> ownership
+    ownership -. "maintenance" .-> maker
 
-    platform --- inrichting
+    platform --- setup
 ```
 
-### Kern (eigendom van het platform)
+### Core (owned by the platform)
 
-| Onderdeel | Verantwoordelijkheid |
+| Component | Responsibility |
 | --- | --- |
-| Conceptversie | Een versie klaarzetten om uit te proberen, alleen als de checks slagen. Niet zichtbaar in het tooloverzicht. |
-| Vrijgeven | Bewuste handeling van een bevoegde maker. Een agent geeft nooit vrij; dat wordt afgedwongen met rechten, niet met instructies. |
-| Tooloverzicht | Vindbaarheid van bewust gedeelde tools: doel, gebruik, aanspreekpunt. Geen toolkerkhof. |
-| Eigenaarschap | Elke gedeelde tool heeft een **Toolverantwoordelijke** met vervanger. Ontbreekt die, dan is dat een signaal. |
-| Signalen | Feedback van gebruikers, falende checks, ontbrekende eigenaar. Onderhoud start vanuit signalen. |
-| Toolrechten | Wie een tool mag gebruiken of eraan bijdragen, per persoon of team. |
+| Draft version | Prepare a version to try out, only when checks pass. Not visible in the tool catalog. |
+| Release | Deliberate action by an authorized maker. An agent never releases; this is enforced through permissions, not instructions. |
+| Tool catalog | Discoverability of deliberately shared tools: purpose, usage, contact. Must not become a tool graveyard. |
+| Ownership | Every shared tool has a tool owner and a backup. A missing owner is itself a signal. |
+| Signals | User feedback, failing checks, missing owner. Maintenance is triggered by signals. |
+| Tool permissions | Who may use or contribute to a tool, per person or team. |
 
-### Open plaatsen (ingevuld door het bedrijf)
+### Open slots (filled by the company)
 
-| Open plaats | Contract richting platform (voorstel) | Eerste invulling (voorstel) |
+| Slot | Contract towards the platform (proposal) | First implementation (proposal) |
 | --- | --- | --- |
-| Identiteit | OIDC; groepen voor rechten | Eén OIDC-provider |
-| Codeopslag | Git-host met branch protection en CI | GitHub |
-| Werkruimte | Projectmap met afgescheiden omgeving, bereikbaar voor de agent | Nog te kiezen: lokaal of VM via SSH |
-| Agent | Leest `AGENTS.md` en Agent Skills | Claude (eerste leverancier) |
-| Uitvoeromgeving | Draait een webapp op een poort achter SSO | Nog te kiezen |
-| Data en sleutels | Goedgekeurde koppelingen; sleutels onder een rol, nooit in de repo | Nog te kiezen |
+| Identity | OIDC; groups for permissions | One OIDC provider |
+| Code hosting | Git host with branch protection and CI | GitHub |
+| Workspace | Project folder with an isolated environment, reachable by the agent | Undecided: local or VM over SSH |
+| Agent | Reads `AGENTS.md` and Agent Skills | Claude (first vendor) |
+| Runtime | Runs a web app on a port behind SSO | Undecided |
+| Data and secrets | Approved connectors; secrets bound to a role, never in the repo | Undecided |
 
-Regel: eerst precies één ondersteunde invulling per open plaats. Elke extra invulling is integratiewerk, en het platform mag geen integratieproject worden.
+Rule: exactly one supported implementation per slot to start with. Every additional implementation is integration work, and the platform must not turn into an integration project.
 
-### Vorm van een tool
+### Tool shape
 
-- **Standaard: webapp**, centraal uitgevoerd achter SSO. Het framework is vrij; het platform kent alleen "proces op een poort".
-- **Tweede vorm: opdrachtregeltool**, voor wat een webapp niet kan (bijvoorbeeld apparatuur op het lokale netwerk via SSH of SNMP). Verspreiding via `uv tool install` vanuit de codeopslag van het bedrijf.
-- **Geen PWA** als vervanging: de browser kan geen SSH, SNMP of gewone TCP.
+- **Default: web app**, run centrally behind SSO. The framework is free; the platform only knows "a process on a port".
+- **Secondary: command-line tool**, for what a web app cannot do (for example talking to equipment on the local network over SSH or SNMP). Distributed with `uv tool install` from the company's code hosting.
+- **No PWA** as a substitute: a browser cannot speak SSH, SNMP or raw TCP.
 
-### Twee instaproutes, één set afspraken
+### Two entry routes, one set of rules
 
-- **Eigen werkwijze:** de maker houdt de eigen agent en tools en gebruikt het platform om volgens de afspraken te delen.
-- **Begeleide werkwijze:** de maker werkt in een klaargezette omgeving en wordt vooral door de coding-agent begeleid. Het platform bewaakt wat een agent niet kan: wie aanspreekbaar is, welke tools bestaan, of iets stuk is.
+- **Own workflow:** the maker keeps their own agent and tools and uses the platform to share according to the company rules.
+- **Guided workflow:** the maker works in a prepared environment and is guided mainly by the coding agent. The platform guards what an agent cannot: who is accountable, which tools exist, whether something is broken.
 
-Beide routes volgen dezelfde afspraken. De afspraken zijn agent-neutraal en zitten in drie lagen:
+Both routes follow the same rules. The rules are agent-neutral and live in three layers:
 
-| Laag | Mechanisme | Karakter |
+| Layer | Mechanism | Nature |
 | --- | --- | --- |
-| Instructies | Korte, handgeschreven `AGENTS.md` | Advies |
-| Procedures | Agent Skills (`SKILL.md`), laden pas bij gebruik | Advies, herhaalbaar |
-| Afdwinging | Checks in CI, branch protection, rechten, geen sleutels in de werkruimte | Hard |
+| Instructions | Short, hand-written `AGENTS.md` | Advisory |
+| Procedures | Agent Skills (`SKILL.md`), loaded only when used | Advisory, repeatable |
+| Enforcement | Checks in CI, branch protection, permissions, no secrets in the workspace | Hard |
 
-Wat ertoe doet, staat in de onderste laag. Instructies en hooks zijn hulp, geen garantie.
+Anything that matters lives in the bottom layer. Instructions and hooks help; they do not guarantee.
 
-## Fasering
+## Phases
 
 ```mermaid
 flowchart LR
-    subgraph f1["Fase 1: proeven (nu)"]
+    subgraph p1["Phase 1: trials (now)"]
         direction TB
-        gedeeld["Demotool, checks, afspraken"] --> eigen["Eigen route lokaal"]
-        eigen --> vm["VM-verkenning"]
-        vm --> keuze["Keuze werkruimte<br/>begeleide proef"]
-        keuze --> begeleid["Begeleide proef"]
+        shared["Demo tool, checks, rules"] --> own["Own route, local"]
+        own --> vm["VM exploration"]
+        vm --> choice["Choose workspace<br/>for guided trial"]
+        choice --> guided["Guided trial"]
     end
-    subgraph f2["Fase 2: eerste platformversie"]
-        kern["Kern van het platform<br/>met één invulling per open plaats"]
+    subgraph p2["Phase 2: first platform version"]
+        core["Platform core<br/>one implementation per slot"]
     end
-    subgraph f3["Later"]
-        extra["Open in Claude, feedbackkader,<br/>metrics, CLI-verspreiding"]
+    subgraph p3["Later"]
+        later["Open in Claude, feedback frame,<br/>metrics, CLI distribution"]
     end
-    f1 --> f2 --> f3
+    p1 --> p2 --> p3
 ```
 
-### Fase 1: proeven (nu)
+### Phase 1: trials (now)
 
-Geen platformcode. Doel: leren of beide routes dezelfde afspraken kunnen volgen, en of tools van vakexperts vooral webapps zijn. Spec: [issue #1](https://github.com/clementpeleman/Tooling-Harness/issues/1).
+No platform code. Goal: learn whether both routes can follow the same rules, and whether domain experts' tools are mostly web apps. Spec: [issue #1](https://github.com/clementpeleman/Tooling-Harness/issues/1) (Dutch).
 
-| Deliverable | Inhoud |
+| Deliverable | Content |
 | --- | --- |
-| Demotool | Streamlit-app voor meetbestanden: upload, samenvatting, grafiek, invulbare tabel, foutmeldingen in gewone taal. Gegenereerde voorbeelddata, geen code of data van een werkgever. |
-| Checks | Tests op het gedrag van de hele app (Streamlit `AppTest`). Eén commando lokaal, hetzelfde in CI. Dit is de enige test-seam. |
-| Afspraken | `AGENTS.md`, skill "conceptversie klaarzetten", branch protection, CI. |
-| Proefmateriaal | Zes opdrachten met vaste beginstand, persona voor een gesimuleerde maker, observatieprotocol. |
-| Mensenwerk | Eigen route lokaal, verkenning met één cloud-VM voor de begeleide route, gesprekken met vakexperts. |
+| Demo tool | Streamlit app for measurement files: upload, summary, chart, editable table, plain-language errors. Generated sample data; no code or data from any employer. |
+| Checks | Tests on the behaviour of the whole app (Streamlit `AppTest`). One command locally, the same in CI. This is the only test seam. |
+| Rules | `AGENTS.md`, a "prepare draft version" skill, branch protection, CI. |
+| Trial material | Six tasks with a fixed starting state, a persona for a simulated maker, an observation protocol. |
+| Human work | Own route locally, exploration with one cloud VM for the guided route, interviews with domain experts. |
 
-Een **Conceptversie** is in de proeven: een branch `concept/<korte-naam>` met geslaagde checks, een samenvatting in gewone taal van de agent, en de draaiende app om uit te proberen.
+In the trials a draft version is: a `concept/<short-name>` branch with passing checks, a plain-language summary written by the agent, and the running app to try out.
 
-Volgorde: gedeelde deel (demotool, checks, afspraken) → eigen route lokaal → VM-verkenning → keuze werkruimte voor de begeleide proef.
+### Phase 2: first platform version (after the trials)
 
-### Fase 2: eerste platformversie (na de proeven)
-
-De kern uit de tabel hierboven, met één invulling per open plaats. Wat precies gedeeld wordt tussen de routes, volgt uit de proeven.
+The core above, with one implementation per slot. What exactly is shared between the two routes follows from the trials.
 
 ### Later
 
-"Open in Claude"-knop met bedrijfsaccount, feedbackkader voor gebruikers, beperkte metrics, hulp bij vastlopen via een collega, verspreiding van CLI-tools, meer invullingen per open plaats.
+"Open in Claude" button with a company account, a feedback frame for users, limited metrics, help from a colleague when a maker is stuck, distribution of CLI tools, more implementations per slot.
 
-## Besluiten die het ontwerp sturen
+## Decisions that drive the design
 
-- Een agent geeft nooit zelf vrij. Afgedwongen met rechten.
-- Agent-neutraal: `AGENTS.md`, Agent Skills, afdwinging buiten de agent. Alleen de knop om te openen verschilt per leverancier.
-- De agent werkt standaard met voorbeeld- en testdata. Echte systemen alleen via de bedrijfsinrichting; geen productiesleutels in de werkruimte.
-- Een afgesproken stack is aanvaardbaar. Het bedrijf kiest die zelf.
-- Metrics dienen de werking van de begeleiding en van de tool, nooit het rangschikken van makers.
+- An agent never releases. Enforced through permissions.
+- Agent-neutral: `AGENTS.md`, Agent Skills, enforcement outside the agent. Only the "open" button differs per vendor.
+- The agent works with sample and test data by default. Real systems only through the company setup; no production secrets in the workspace.
+- An agreed stack is acceptable. The company chooses it.
+- Metrics serve the quality of the guidance and of the tool, never the ranking of makers.
 
-## Niet-doelen
+## Non-goals
 
-- Een eigen coding-agent of een eigen low-code-bouwer.
-- Een eigen governance-laag over agents heen via hooks; die bestaat al commercieel.
-- Doorlopende services en geplande achtergrondtaken (voorlopig).
-- Offline kunnen ontwikkelen. Offline gebruiken van sommige tools is wel in scope.
+- A coding agent or low-code builder of our own.
+- A cross-agent governance layer built on hooks; that already exists commercially.
+- Long-running services and scheduled background jobs (for now).
+- Developing offline. Using some tools offline is in scope.
 
-## Open vragen en hypotheses
+## Open questions and hypotheses
 
-- **Onderscheid tegenover bestaande producten** (RootCX, Superblocks, OutSystems, Retool): zijn tools van vakexperts vaak geen webapp, en blijft de code liever in eigen beheer? Als dat niet klopt, is een bestaand product voor veel bedrijven het eerlijke antwoord.
-- Werkruimte voor de begeleide route: lokaal of beheerd (VM, Coder, container)?
-- Uitvoeromgeving en koppeling met SSO: welke eerste invulling?
-- Hoe vertaal je wijzigingen in de bedrijfsinrichting naar bestaande tools?
+- **Differentiation from existing products** (RootCX, Superblocks, OutSystems, Retool): are domain experts' tools often not web apps, and do companies prefer to keep the code under their own control? If not, an existing product is the honest answer for many companies.
+- Workspace for the guided route: local or managed (VM, Coder, container)?
+- Runtime and SSO integration: which first implementation?
+- How do changes to the company setup propagate to existing tools?
 
 ## Repo
 
-| Pad | Inhoud |
+| Path | Content (all in Dutch) |
 | --- | --- |
-| [GLOSSARY.md](GLOSSARY.md) | Domeintaal |
-| [docs/discovery/personas.md](docs/discovery/personas.md) | Persona's en bevestigde vertrekpunten |
-| [docs/discovery/bouwomgevingen-onderzoek.md](docs/discovery/bouwomgevingen-onderzoek.md) | Bouwomgevingen, afbakening van de proeven, plannen na de proeven |
-| [docs/discovery/proeven-onderzoek.md](docs/discovery/proeven-onderzoek.md) | Onderzoek voor de proeven: gesimuleerde makers, beginners, Claude Desktop via SSH, accounts |
-| [docs/discovery/vergelijkbare-oplossingen.md](docs/discovery/vergelijkbare-oplossingen.md) | Sturen van agents, vergelijkbare producten, knelpunten |
-| [docs/agents/](docs/agents/) | Configuratie voor agent-skills: issue tracker, labels, domeindocs |
+| [GLOSSARY.md](GLOSSARY.md) | Domain language |
+| [docs/discovery/personas.md](docs/discovery/personas.md) | Personas and confirmed starting points |
+| [docs/discovery/bouwomgevingen-onderzoek.md](docs/discovery/bouwomgevingen-onderzoek.md) | Build environments, trial scope, plans after the trials |
+| [docs/discovery/proeven-onderzoek.md](docs/discovery/proeven-onderzoek.md) | Research for the trials: simulated makers, beginners, Claude Desktop over SSH, accounts |
+| [docs/discovery/vergelijkbare-oplossingen.md](docs/discovery/vergelijkbare-oplossingen.md) | Steering agents, comparable products, pain points |
+| [docs/agents/](docs/agents/) | Agent-skill configuration: issue tracker, labels, domain docs |
 
-Werkwijze: idee scherpstellen met `/grill-with-docs`, spec met `/to-spec`, tickets met `/to-tickets`, bouwen per ticket met `/implement`. Issues en specs staan in GitHub Issues.
+Workflow: sharpen an idea with `/grill-with-docs`, write a spec with `/to-spec`, split it with `/to-tickets`, build ticket by ticket with `/implement`. Issues and specs live in GitHub Issues.
