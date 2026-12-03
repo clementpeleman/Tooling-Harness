@@ -12,20 +12,42 @@ Vakexperts bouwen met agents in een middag een werkende tool. Die tool blijft da
 
 Het **Toolplatform** is de flow van idee tot gedeelde tool, met eigenaarschap en signalen. Het bedrijf vult de infrastructuur zelf in via de **Bedrijfsinrichting**.
 
-```
-                    ┌──────────────────────── Toolplatform ────────────────────────┐
-                    │                                                              │
-  Maker ──agent──▶  │   Conceptversie ──▶ Vrijgeven ──▶ Tooloverzicht ──▶ Gebruiker│
-  (eigen of         │        ▲                │              │                     │
-   begeleide        │        │ checks         │ rechten      │ feedback, signalen  │
-   werkwijze)       │        │                ▼              ▼                     │
-                    │   Eigenaarschap: toolverantwoordelijke + vervanger, archief  │
-                    │                                                              │
-                    └───┬─────────┬──────────┬─────────┬───────────┬──────────┬────┘
-                        │         │          │         │           │          │
-                  Identiteit  Codeopslag  Werkruimte  Agent  Uitvoeromgeving  Data en
-                   (SSO)     (git-host)              (vendor)                 sleutels
-                        └──── open plaatsen, ingevuld door de Bedrijfsinrichting ────┘
+```mermaid
+flowchart LR
+    maker(["Maker<br/>eigen of begeleide werkwijze"])
+    agent["Coding-agent"]
+    gebruiker(["Gebruiker"])
+
+    subgraph platform["Toolplatform"]
+        direction LR
+        concept["Conceptversie"]
+        vrijgeven["Vrijgeven"]
+        overzicht["Tooloverzicht"]
+        eigenaarschap["Eigenaarschap<br/>toolverantwoordelijke + vervanger"]
+        signalen["Signalen<br/>feedback, falende checks,<br/>ontbrekende eigenaar"]
+    end
+
+    subgraph inrichting["Bedrijfsinrichting: open plaatsen"]
+        direction LR
+        idp["Identiteit (SSO)"]
+        git["Codeopslag"]
+        ws["Werkruimte"]
+        vendor["Agent"]
+        run["Uitvoeromgeving"]
+        data["Data en sleutels"]
+    end
+
+    maker --> agent
+    agent -- "checks slagen" --> concept
+    maker -- "bewuste handeling" --> vrijgeven
+    concept --> vrijgeven
+    vrijgeven -- "rechten" --> overzicht
+    overzicht --> gebruiker
+    gebruiker -- "feedback" --> signalen
+    signalen --> eigenaarschap
+    eigenaarschap -. "onderhoud" .-> maker
+
+    platform --- inrichting
 ```
 
 ### Kern (eigendom van het platform)
@@ -74,6 +96,24 @@ Beide routes volgen dezelfde afspraken. De afspraken zijn agent-neutraal en zitt
 Wat ertoe doet, staat in de onderste laag. Instructies en hooks zijn hulp, geen garantie.
 
 ## Fasering
+
+```mermaid
+flowchart LR
+    subgraph f1["Fase 1: proeven (nu)"]
+        direction TB
+        gedeeld["Demotool, checks, afspraken"] --> eigen["Eigen route lokaal"]
+        eigen --> vm["VM-verkenning"]
+        vm --> keuze["Keuze werkruimte<br/>begeleide proef"]
+        keuze --> begeleid["Begeleide proef"]
+    end
+    subgraph f2["Fase 2: eerste platformversie"]
+        kern["Kern van het platform<br/>met één invulling per open plaats"]
+    end
+    subgraph f3["Later"]
+        extra["Open in Claude, feedbackkader,<br/>metrics, CLI-verspreiding"]
+    end
+    f1 --> f2 --> f3
+```
 
 ### Fase 1: proeven (nu)
 
