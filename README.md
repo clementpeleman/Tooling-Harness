@@ -142,7 +142,7 @@ No platform code. Goal: learn whether both routes can follow the same rules, and
 | Trial material | Six tasks with a fixed starting state, a persona for a simulated maker, an observation protocol. |
 | Human work | Own route locally, exploration with one cloud VM for the guided route, interviews with domain experts. |
 
-In the trials a draft version is: a `concept/<short-name>` branch with passing checks, a plain-language summary written by the agent, and the running app to try out.
+In the trials a draft version is: a `draft/<short-name>` branch with passing checks, a plain-language summary written by the agent, and the running app to try out.
 
 ### Phase 2: first platform version (after the trials)
 

@@ -40,7 +40,17 @@ Two checks first asserted the values in `settings.toml`. A maker who does assign
 
 The chart shows all measurements on one axis. Air pressure (around 1000 hPa) flattens temperature (around 20 °C) and humidity into straight lines. A maker notices this right away and can describe it in plain language ("I want a separate chart per measurement"). That makes it a suitable, recognisable assignment for #9, next to or instead of one of the existing ones.
 
-## 6. Small points
+## 6. A maker's wish can go against a check
 
-- Spec #1 and the README name a draft branch `concept/<short-name>`; ticket #7 and the demo tool use `draft/<short-name>`. To be aligned in #8.
+In a trial run of the `prepare-draft-version` skill, a maker asked to count empty cells as zero. Two checks failed, and they protect exactly that behaviour: an empty cell counts as missing. Fixing the change would undo the request; making the checks pass would mean changing them. Neither is the agent's call.
+
+`AGENTS.md` and the skill now say: never change or remove a check to make it pass, and a change that goes against a check counts as being stuck. The agent stops before pushing, so no draft version is prepared, and explains the conflict in plain language.
+
+**What this means for the trials:** this is a realistic moment where a maker meets a rule of the tool. The observation protocol (#10) should note whether the maker understands why the agent stops, and who they think may change the rule.
+
+**Being stuck, counted the same way:** `AGENTS.md` defines being stuck as the same check failing three times in a row, a change that goes against a check, or not knowing how to go on. The observation protocol (#10) should count it the same way.
+
+## 7. Small points
+
+- Spec #1 and the README first named a draft branch `concept/<short-name>`; ticket #7 and the demo tool use `draft/<short-name>`. Aligned to `draft/` in #8.
 - `astral-sh/setup-uv` has no major-version tag (`v10` does not exist); CI pins a full version.
