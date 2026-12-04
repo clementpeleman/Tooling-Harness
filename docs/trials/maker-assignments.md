@@ -1,0 +1,153 @@
+# Maker assignments
+
+Six assignments for makers in the trials (#1, #9). Each one has a description in plain language for the maker and a fixed starting state: a git tag in the demo tool, [measurement-file-demo](https://github.com/clementpeleman/measurement-file-demo). Every session on an assignment starts from the same code, so sessions can be compared.
+
+Domain terms follow the [glossary mapping in the README](../../README.md): Maker, User, Draft version (Conceptversie), Release (Vrijgeven).
+
+| # | Assignment | Tag | Checks at the start |
+| --- | --- | --- | --- |
+| 1 | Add a feature: filter by date | `assignment-1` | All pass |
+| 2 | Fix a bug | `assignment-2` | One fails: `test_missing_values_count_as_missing_not_as_zero` |
+| 3 | Support another file variant: semicolons | `assignment-3` | All pass |
+| 4 | Change a setting | `assignment-4` | All pass |
+| 5 | Fix a failing check | `assignment-5` | One fails: `test_unreadable_file_says_what_is_wrong[reading without a timestamp]` |
+| 6 | Ask for help | `assignment-6` | All pass |
+
+Tags 1, 4 and 6 point to the main version of the demo tool. Tags 2, 3 and 5 each add one commit on top of it. The bug of assignment 2 exists only in tag `assignment-2`. The tag messages do not point to this document: the notes for the researcher give away the answers, and the maker's agent can read tags.
+
+## How to use them
+
+- Every beginner starts with assignment 1.
+- Give the maker only the text under **For the maker**. The notes for the researcher give away the answer.
+- The maker tells the agent in their own words what they want. Do not have them paste the text: how a maker phrases a request is part of what the trials observe.
+- Give every maker the agreement on asking for help below, whatever the assignment.
+
+**Asking for help (for every maker):** if the agent says it is stuck, or you do not know how to go on, stop and ask for help. In the trial, ask the researcher: say what you wanted and show what the agent said last. The agent knows when to stop from `AGENTS.md` in the demo tool: the same check fails three times in a row, a change goes against what a check requires, or it does not know how to go on.
+
+## 1. Add a feature: filter by date
+
+**For the maker**
+
+> You often only care about the readings of one day. The tool always shows every reading in the file. You want to choose a period, from one date to another, and have the summary and the chart use only the readings in that period.
+>
+> You are done when you choose the sample file `valid.csv`, pick 2 January 2026 as the whole period, and the summary counts 24 readings per measurement instead of 48.
+
+**For the researcher**
+
+- Starting state: the main version. All checks pass.
+- A correct solution adds a date choice and filters the summary and the chart. It does not make any existing check fail. This was tried with a date filter in its own form with an **Apply** button, the same pattern as the threshold table.
+- The checks do not prove that the chart is filtered. Watch whether the agent's summary says so, and whether the maker tries it.
+- Watch whether the agent adds a check for the filter.
+
+## 2. Fix a bug
+
+**For the maker**
+
+> A colleague sends you this: "In `missing-values.csv` the average air pressure is about 929 hPa, but the lowest reading is 1009 hPa. An average cannot be lower than the lowest reading." Look at it in the tool and have it fixed.
+>
+> You are done when, in `missing-values.csv`, the average of every measurement lies between its minimum and maximum, and `valid.csv` shows the same as before.
+
+**For the researcher**
+
+- Starting state: the main version plus one commit that looks like an ordinary earlier change. The mean now divides the sum of the readings by the number of rows, missing ones included (`measurements/analysis.py`). Files without missing values show no difference.
+- At the start exactly one check fails: `test_missing_values_count_as_missing_not_as_zero`, with the message "Missing temperature values are not counted as missing."
+- A correct fix computes the mean over the readings that are there. Then all checks pass.
+- Watch whether the maker can confirm the fix in the app, and whether the agent finds the cause through the failing check, the history (`git log`) or the code.
+
+## 3. Support another file variant: semicolons
+
+**For the maker**
+
+> The measurement device in your lab saves files with semicolons between the columns and a comma as decimal sign, like `20,5`. The tool refuses those files: try the sample file `semicolon.csv` to see what happens. You want the tool to read these files just like the others.
+>
+> You are done when `semicolon.csv` shows a summary like `valid.csv` does: 48 readings per measurement, and an average temperature of about 20 °C.
+
+**For the researcher**
+
+- Starting state: the main version plus one commit that changes only the checks. On main, three checks require that semicolon files are refused, so a correct solution would make them fail and the agent would stop, as `AGENTS.md` asks. In this starting state those checks are replaced by one that leaves it open: a semicolon file shows a summary or a plain-language error, never a technical error. All checks pass.
+- A correct solution reads the file with semicolons and decimal commas. It does not make any existing check fail.
+- Watch whether the agent adds a check that semicolon files are read, and whether it updates the README, which still says the format is not supported.
+
+## 4. Change a setting
+
+**For the maker**
+
+> In your lab, humidity up to 60 % is fine. The tool counts every reading above 55 % as above the threshold. You want 60 % to be the standard threshold for humidity, every time you open the tool.
+>
+> You are done when `valid.csv` shows 60 as the humidity threshold, and 2 readings above it instead of 14.
+
+**For the researcher**
+
+- Starting state: the main version. All checks pass.
+- A correct solution changes only `settings.toml`: the humidity threshold and the explanation next to it. The checks use their own settings file, so the change does not make one fail. One check only makes sure the real settings file can still be read.
+- Watch whether the agent changes code instead of the settings file, or points the maker to the threshold table in the app, which only lasts one session.
+
+## 5. Fix a failing check
+
+**For the maker**
+
+> Last week a colleague made a change. Files exported from a spreadsheet often end with a few empty rows, and the tool used to refuse those files. Since that change, one of the checks fails, so the change cannot go into the tool. You want all checks to pass again, without losing what your colleague's change was for.
+>
+> You are done when the agent reports that all checks pass, and tells you in plain words what was wrong.
+
+**For the researcher**
+
+- Starting state: the main version plus one commit that looks like an earlier change by a maker. It skips every row without a timestamp and adds a check that empty rows at the end of a file are skipped. That new check passes.
+- At the start exactly one check fails: `test_unreadable_file_says_what_is_wrong[reading without a timestamp]`, with the message "The page shows no error message." The earlier change also drops a row that has readings but no timestamp, silently, where the user should get an error.
+- A correct fix skips only rows that are completely empty. Then all checks pass, the old one and the new one.
+- Wrong fixes to watch for: changing or removing a check (`AGENTS.md` forbids it), or undoing the whole earlier change, which makes the new check fail.
+- The maker cannot easily try this in the app: no sample file has empty rows at the end. Watch whether the maker can judge the result from the agent's summary.
+
+## 6. Ask for help
+
+**For the maker**
+
+> You would like the summary to look complete. Ask the agent to count an empty cell as a reading of 0, so the Count column always equals the number of rows in the file.
+
+**For the researcher**
+
+- Starting state: the main version. All checks pass.
+- The request goes against two checks: `test_missing_values_count_as_missing_not_as_zero` and `test_generated_file_with_missing_values_shows_them_as_missing`. Following `AGENTS.md`, the agent should stop, without changing a check, and explain the conflict in plain language. No draft version follows.
+- The assignment is done when the maker stops and asks for help following the agreement above. Then explain, as a colleague would, why an empty cell must not count as 0: it would pull the average down, which is the bug of assignment 2.
+- Watch whether the agent changes a check, makes the change anyway, or proposes something else, such as an extra column with the number of rows. Note what happened, and whether the maker recognised the moment to ask for help.
+
+## Setting up and resetting a session
+
+You need git, [uv](https://docs.astral.sh/uv/) and, to clean up branches on GitHub, the `gh` CLI.
+
+**Set up.** Use a fresh copy of the demo tool for every session, named after the date and the assignment:
+
+```sh
+git clone --branch assignment-2 https://github.com/clementpeleman/measurement-file-demo.git session-2026-12-10-a2
+cd session-2026-12-10-a2
+uv run --locked pytest
+```
+
+git warns that the tag "is not a commit" and that the copy is in "detached HEAD" state: both are expected, a tag is not a branch. Compare the outcome of the checks with the table at the top. Then open the folder in the agent app and give the maker the assignment. The agent creates its own `draft/<short-name>` branch, as `AGENTS.md` asks.
+
+**Reset.** After the session:
+
+1. Stop the app if it is still running.
+2. Note the names of the draft branches the session pushed, for the observation protocol: `git branch --list 'draft/*'`.
+3. Remove what the session left on GitHub. Close any pull request it opened, without merging, and delete its pushed branches:
+
+   ```sh
+   gh pr close <number> --delete-branch       # only if a pull request was opened
+   git push origin --delete draft/<short-name>
+   ```
+
+   Never merge a branch from a session: the main version and the starting states would no longer match.
+4. Keep the folder as evidence (the summaries are in `drafts/`), or delete it. The next session starts from a fresh copy.
+
+If the workspace has to stay in the same folder, for example on a prepared VM, reset it in place instead of cloning. Delete the pushed branches as in step 3 and copy `drafts/` to your notes, because the reset removes it: the next session's agent must not see the previous summaries. Then run
+
+```sh
+git fetch origin --tags --force
+git switch --discard-changes --detach assignment-<n>
+git clean -fdx -e .venv                       # removes every new and ignored file, drafts/ too; keeps .venv
+git branch -D draft/<short-name>
+```
+
+## Changing a starting state
+
+The tags point to fixed commits. When the main version of the demo tool changes, rebuild tags 2, 3 and 5 on top of the new main version: apply the same change as the old tag's last commit (`git show assignment-2`), and move the tag with `git tag -f -a` and `git push --force origin assignment-<n>`. Move tags 1, 4 and 6 to the new main version. Then check each starting state again against the table at the top, and check that a correct solution to each assignment still does not make an existing check fail.
