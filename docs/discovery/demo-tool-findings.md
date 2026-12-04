@@ -42,5 +42,5 @@ The chart shows all measurements on one axis. Air pressure (around 1000 hPa) fla
 
 ## 6. Small points
 
-- Spec #1 and the README name a draft branch `concept/<short-name>`; ticket #7 and the demo tool use `draft/<short-name>`. To be aligned in #8.
+- Spec #1 and the README first named a draft branch `concept/<short-name>`; ticket #7 and the demo tool use `draft/<short-name>`. Aligned to `draft/` in #8.
 - `astral-sh/setup-uv` has no major-version tag (`v10` does not exist); CI pins a full version.
