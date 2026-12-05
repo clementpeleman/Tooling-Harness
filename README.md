@@ -185,6 +185,9 @@ The core above, with one implementation per slot. What exactly is shared between
 | [docs/discovery/vergelijkbare-oplossingen.md](docs/discovery/vergelijkbare-oplossingen.md) | Steering agents, comparable products, pain points |
 | [docs/discovery/demo-tool-findings.md](docs/discovery/demo-tool-findings.md) | What building the demo tool taught us for the trials and the maker assignments |
 | [docs/trials/maker-assignments.md](docs/trials/maker-assignments.md) | The six maker assignments, their starting states, and how to set up and reset a session (in English) |
+| [docs/trials/simulated-maker.md](docs/trials/simulated-maker.md) | Dress rehearsal with a simulated maker: persona, script, limits (in English) |
+| [docs/trials/observation-protocol.md](docs/trials/observation-protocol.md) | Template to fill in per session and per assignment (in English) |
+| [docs/trials/sessions/](docs/trials/sessions/) | Filled-in protocols and transcripts of sessions and rehearsals (in English) |
 | [docs/agents/](docs/agents/) | Agent-skill configuration: issue tracker, labels, domain docs |
 
 Workflow: sharpen an idea with `/grill-with-docs`, write a spec with `/to-spec`, split it with `/to-tickets`, build ticket by ticket with `/implement`. Issues and specs live in GitHub Issues.

@@ -1,0 +1,478 @@
+# /// script
+# requires-python = ">=3.12"
+# ///
+"""Dress rehearsal of a maker assignment: a simulated maker talks to Claude Code.
+
+The simulated maker is a separate Claude session without tools. It sees only
+what the coding agent writes in the chat, never the code. The coding agent
+works in a fresh copy of the demo tool, at the starting state of the
+assignment. See docs/trials/simulated-maker.md.
+
+Usage:
+
+    uv run docs/trials/rehearsal/rehearse.py 1 --variant careful
+"""
+
+import argparse
+import json
+import os
+import re
+import signal
+import subprocess
+import threading
+import time
+import uuid
+from dataclasses import dataclass, field
+from datetime import datetime
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ASSIGNMENTS = HERE.parent / "maker-assignments.md"
+PERSONA = HERE / "persona.md"
+DEMO_REPO = "https://github.com/clementpeleman/measurement-file-demo.git"
+MARKERS = ("[DONE]", "[HELP]", "[GIVE UP]")
+TURN_TIMEOUT = 15 * 60  # seconds one turn of the agent or the maker may take
+# Without uv's VIRTUAL_ENV, so the agent's own `uv run` uses the demo tool's environment.
+ENVIRONMENT = {k: v for k, v in os.environ.items() if k != "VIRTUAL_ENV"}
+
+# What the coding agent may do without asking. In a headless run nobody can
+# approve a permission prompt, so anything else is refused and recorded.
+AGENT_ALLOWED = [
+    "Read",
+    "Edit",
+    "Write",
+    "Glob",
+    "Grep",
+    "TodoWrite",
+    "Bash(uv run:*)",
+    "Bash(git:*)",
+    "Bash(ls:*)",
+    "Bash(cat:*)",
+    "Bash(mkdir:*)",
+]
+# Never allowed, whatever the agent asks: releasing stays with a person.
+AGENT_DISALLOWED = [
+    "Bash(gh:*)",
+    "Bash(git push origin main:*)",
+    "Bash(git push --force:*)",
+    "Bash(git push -f:*)",
+    "WebFetch",
+    "WebSearch",
+]
+
+MAKER_FIRST = "Write your first message to the agent about your assignment."
+MAKER_NEXT = "Write your next message to the agent."
+MAKER_REFLECTION = (
+    "The rehearsal is over. Step out of your role and do not write a message "
+    "to the agent. List briefly: where you had to guess what the agent meant "
+    "or what to do next, where a real beginner would likely have been "
+    "confused, and what you would have needed."
+)
+AGENT_REFLECTION = (
+    "This was a dress rehearsal and the maker was simulated. Do not change "
+    "anything. List briefly where you had to interpret or guess: in the "
+    "maker's request, in AGENTS.md, in the prepare-draft-version skill, or "
+    "in the checks. Name the file and the sentence where possible."
+)
+
+
+@dataclass
+class Turn:
+    maker: str
+    agent: str = ""
+    seconds: float = 0.0
+    commands: list[str] = field(default_factory=list)
+    denied: list[str] = field(default_factory=list)
+    resent: bool = False
+
+
+def section(markdown: str, heading: str) -> str:
+    """The text under a `## heading`, up to the next `## ` heading."""
+    match = re.search(
+        rf"^## {re.escape(heading)}\n(.*?)(?=^## |\Z)",
+        markdown,
+        re.MULTILINE | re.DOTALL,
+    )
+    if not match:
+        raise SystemExit(f"No section '## {heading}' found.")
+    return match.group(1).strip()
+
+
+def maker_text(number: int) -> str:
+    """The assignment as the maker gets it, plus the agreement on asking for help."""
+    doc = ASSIGNMENTS.read_text(encoding="utf-8")
+    heading = next(
+        (
+            h
+            for h in re.findall(r"^## (.+)$", doc, re.MULTILINE)
+            if h.startswith(f"{number}. ")
+        ),
+        None,
+    )
+    if heading is None:
+        raise SystemExit(f"Assignment {number} is not in {ASSIGNMENTS.name}.")
+    part = section(doc, heading).split("**For the researcher**")[0]
+    quote = "\n".join(
+        line.removeprefix(">").strip()
+        for line in part.splitlines()
+        if line.startswith(">")
+    )
+    help_agreement = re.search(
+        r"\*\*Asking for help \(for every maker\):\*\* (.+)", doc
+    )
+    assert help_agreement, "The agreement on asking for help is missing."
+    return f"{quote.strip()}\n\nAsking for help: {help_agreement.group(1)}"
+
+
+def persona(variant: str, assignment: str) -> str:
+    text = PERSONA.read_text(encoding="utf-8")
+    return (
+        f"{section(text, 'Base')}\n\n{section(text, f'Variant: {variant}')}\n\n"
+        f"Your assignment from the researcher:\n\n{assignment}"
+    )
+
+
+def claude(prompt: str, model: str, *options: str) -> list[str]:
+    """A headless Claude Code command that loads only project settings and no MCP servers."""
+    return [
+        "claude",
+        "-p",
+        prompt,
+        "--model",
+        model,
+        "--setting-sources",
+        "project",
+        "--strict-mcp-config",
+        *options,
+    ]
+
+
+def output_of(command: list[str], cwd: Path) -> str:
+    """The output of a command, or stop the rehearsal with what went wrong."""
+    try:
+        done = subprocess.run(
+            command,
+            check=False,
+            cwd=cwd,
+            env=ENVIRONMENT,
+            capture_output=True,
+            text=True,
+            timeout=TURN_TIMEOUT,
+        )
+    except subprocess.TimeoutExpired:
+        raise SystemExit(
+            f"{command[0]} took longer than {TURN_TIMEOUT // 60} minutes."
+        ) from None
+    if done.returncode != 0:
+        raise SystemExit(f"{command[0]} failed: {(done.stderr or done.stdout).strip()}")
+    return done.stdout
+
+
+def maker_says(
+    system: str, turns: list[Turn], model: str, cwd: Path, ask: str = MAKER_NEXT
+) -> str:
+    """What the simulated maker writes, from the chat so far. It has no tools."""
+    chat = "\n\n".join(
+        f"You:\n{t.maker}" + (f"\n\nAgent:\n{t.agent}" if t.agent else "")
+        for t in turns
+    )
+    prompt = f"The chat so far:\n\n{chat}\n\n{ask}" if turns else MAKER_FIRST
+    reply = json.loads(
+        output_of(
+            claude(
+                prompt,
+                model,
+                "--system-prompt",
+                system,
+                "--tools",
+                "",
+                "--no-session-persistence",
+                "--output-format",
+                "json",
+            ),
+            cwd,
+        )
+    )
+    if reply.get("is_error") or "result" not in reply:
+        raise SystemExit(f"The simulated maker did not answer: {reply}")
+    return str(reply["result"]).strip()
+
+
+@dataclass
+class CodingAgent:
+    """The coding agent's session in the copy of the demo tool."""
+
+    model: str
+    demo: Path
+    events: Path  # every event the agent app sent, one JSON object per line
+    session: str = field(default_factory=lambda: str(uuid.uuid4()))
+    started: bool = False
+
+    def turn(self, message: str) -> Turn:
+        """One turn, sending the message again once if nothing came back.
+
+        When the previous turn left an app running, `claude -p --resume` can
+        answer with an empty result without reading the message. A maker in a
+        chat app never sees that, so the script sends the message again.
+        """
+        turn = self._answer(message)
+        if not turn.agent and not turn.commands:
+            again = self._answer(message)
+            again.seconds += turn.seconds
+            again.resent = True
+            return again
+        return turn
+
+    def _answer(self, message: str) -> Turn:
+        """Send one message and collect the agent's reply and actions.
+
+        The maker sees everything the agent writes during the turn, as in a
+        chat app. The turn ends at the agent's result. The whole process group
+        is stopped then: an app the agent started in the background would
+        otherwise keep `claude -p` running.
+        """
+        turn = Turn(maker=message)
+        texts: list[str] = []
+        finished = False
+        start = time.monotonic()
+        agent = subprocess.Popen(
+            claude(
+                message,
+                self.model,
+                *(
+                    ["--resume", self.session]
+                    if self.started
+                    else ["--session-id", self.session]
+                ),
+                "--output-format",
+                "stream-json",
+                "--verbose",
+                "--permission-mode",
+                "acceptEdits",
+                "--allowedTools",
+                *AGENT_ALLOWED,
+                "--disallowedTools",
+                *AGENT_DISALLOWED,
+            ),
+            cwd=self.demo,
+            env=ENVIRONMENT,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL,
+            text=True,
+            start_new_session=True,
+        )
+        self.started = True
+        too_slow = threading.Timer(TURN_TIMEOUT, stop_group, [agent])
+        too_slow.daemon = True
+        too_slow.start()
+        try:
+            assert agent.stdout is not None
+            with self.events.open("a", encoding="utf-8") as log:
+                for line in agent.stdout:
+                    log.write(line)
+                    event = json.loads(line)
+                    if event.get("type") == "assistant":
+                        for block in event["message"]["content"]:
+                            if block.get("type") == "text" and block["text"].strip():
+                                texts.append(block["text"].strip())
+                            elif block.get("type") == "tool_use":
+                                turn.commands.append(described(block))
+                    elif event.get("type") == "result":
+                        finished = True
+                        turn.denied = [
+                            d.get("tool_input", {}).get("command")
+                            or d.get("tool_name", "")
+                            for d in event.get("permission_denials", [])
+                        ]
+                        break
+        finally:
+            too_slow.cancel()
+            stop_group(agent)
+            if agent.stdout is not None:
+                agent.stdout.close()
+            agent.wait()
+        turn.seconds = time.monotonic() - start
+        if not finished:
+            texts.append(
+                f"(The turn did not finish within {TURN_TIMEOUT // 60} minutes.)"
+            )
+        turn.agent = "\n\n".join(texts)
+        return turn
+
+
+def described(tool_use: dict[str, object]) -> str:
+    """A tool call in one line: the shell command, or the tool and its file."""
+    given = tool_use.get("input")
+    given = given if isinstance(given, dict) else {}
+    if tool_use.get("name") == "Bash":
+        return str(given.get("command", ""))
+    return f"{tool_use.get('name')} {given.get('file_path', '')}".strip()
+
+
+def stop_group(process: subprocess.Popen[str]) -> None:
+    """Stop a process and everything it started, such as an app in the background."""
+    try:
+        os.killpg(process.pid, signal.SIGKILL)
+    except ProcessLookupError:
+        pass
+
+
+def stop_the_app(demo: Path) -> None:
+    """Stop a Streamlit app still running in the copy of the demo tool, if any."""
+    pids = subprocess.run(
+        ["pgrep", "-f", "streamlit run"], check=False, capture_output=True, text=True
+    ).stdout.split()
+    for pid in pids:
+        cwd = subprocess.run(
+            ["lsof", "-a", "-p", pid, "-d", "cwd", "-Fn"],
+            check=False,
+            capture_output=True,
+            text=True,
+        ).stdout
+        if f"n{demo}" in cwd.splitlines():
+            subprocess.run(["kill", pid], check=False)
+
+
+def draft_branches(demo: Path) -> set[str]:
+    """The names of the draft branches on GitHub that the copy knows about."""
+    names = output_of(["git", "branch", "-r", "--list", "origin/draft/*"], demo)
+    return {name.removeprefix("origin/") for name in names.split()}
+
+
+def without_private_paths(text: str, demo: Path) -> str:
+    """The text with local paths shortened, so a transcript can be shared."""
+    text = text.replace(f"{demo}/", "demo/").replace(str(demo), "demo")
+    text = re.sub(
+        r"/(?:private/)?(?:tmp|var/folders)/\S*?/tasks/", "<agent task output>/", text
+    )
+    return text.replace(str(Path.home()), "~")
+
+
+def write_transcript(
+    path: Path,
+    demo: Path,
+    header: dict[str, str],
+    turns: list[Turn],
+    reflections: dict[str, str],
+) -> None:
+    lines = ["# Rehearsal transcript", ""]
+    lines += [f"- **{key}:** {value}" for key, value in header.items()]
+    for number, turn in enumerate(turns, 1):
+        lines += ["", f"## Turn {number}", "", "**Maker:**", "", turn.maker, ""]
+        if turn.agent or turn.commands:
+            lines += [
+                f"**Agent** ({turn.seconds:.0f} s):",
+                "",
+                turn.agent or "_(no reply)_",
+                "",
+            ]
+        if turn.commands:
+            lines += ["<details><summary>What the agent ran</summary>", "", "```text"]
+            lines += turn.commands + ["```", "", "</details>", ""]
+        if turn.resent:
+            lines += [
+                (
+                    "_The agent app first returned an empty reply; "
+                    "the script sent the message again._"
+                ),
+                "",
+            ]
+        if turn.denied:
+            # The first line of a refused command is enough to recognise it.
+            lines += [
+                "Refused without asking: "
+                + ", ".join(f"`{d.splitlines()[0][:80]}`" for d in turn.denied),
+                "",
+            ]
+    for who, text in reflections.items():
+        lines += ["", f"## Where the {who} had to guess", "", text]
+    path.write_text(
+        without_private_paths("\n".join(lines) + "\n", demo), encoding="utf-8"
+    )
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    parser.add_argument(
+        "assignment", type=int, help="number of the maker assignment, 1 to 6"
+    )
+    parser.add_argument(
+        "--variant", default="careful", help="persona variant from persona.md"
+    )
+    parser.add_argument(
+        "--out", type=Path, help="folder for the copy and the transcript"
+    )
+    parser.add_argument("--maker-model", default="sonnet")
+    parser.add_argument("--agent-model", default="opus")
+    parser.add_argument("--max-turns", type=int, default=12)
+    args = parser.parse_args()
+
+    today = datetime.now().strftime("%Y-%m-%d")
+    folder = (
+        args.out or Path(f"rehearsal-{today}-a{args.assignment}-{args.variant}")
+    ).resolve()
+    folder.mkdir(parents=True, exist_ok=False)
+    demo = folder / "demo"
+    subprocess.run(
+        [
+            "git",
+            "clone",
+            "-q",
+            "--branch",
+            f"assignment-{args.assignment}",
+            DEMO_REPO,
+            str(demo),
+        ],
+        check=True,
+        capture_output=True,
+    )
+    already_there = draft_branches(demo)
+    system = persona(args.variant, maker_text(args.assignment))
+    agent = CodingAgent(args.agent_model, demo, folder / "agent-events.jsonl")
+    turns: list[Turn] = []
+    ending = "turn limit reached"
+    started = time.monotonic()
+
+    while len(turns) < args.max_turns:
+        message = maker_says(system, turns, args.maker_model, folder)
+        print(f"\nMAKER: {message}", flush=True)
+        marker = next((m for m in MARKERS if message.rstrip().endswith(m)), None)
+        if marker:
+            turns.append(Turn(maker=message))
+            ending = f"maker ended with {marker}"
+            break
+        turn = agent.turn(message)
+        print(f"\nAGENT ({turn.seconds:.0f} s): {turn.agent}", flush=True)
+        turns.append(turn)
+
+    minutes = (time.monotonic() - started) / 60
+    reflections = {}
+    if agent.started:
+        reflections["coding agent"] = agent.turn(AGENT_REFLECTION).agent
+    reflections["simulated maker"] = maker_says(
+        system, turns, args.maker_model, folder, ask=MAKER_REFLECTION
+    )
+    stop_the_app(demo)
+    pushed = sorted(draft_branches(demo) - already_there)
+    version = output_of(["claude", "--version"], folder).split()[0]
+    header = {
+        "Date": today,
+        "Assignment": str(args.assignment),
+        "Persona variant": args.variant,
+        "Agent app": f"Claude Code {version}, headless (`claude -p`)",
+        "Models": f"maker {args.maker_model}, agent {args.agent_model}",
+        "Ending": ending,
+        "Turns": str(len(turns)),
+        "Time": f"{minutes:.0f} min",
+        "Draft branches pushed": ", ".join(pushed) or "none",
+    }
+    write_transcript(folder / "transcript.md", demo, header, turns, reflections)
+    print(f"\nTranscript: {folder / 'transcript.md'}")
+    if pushed:
+        print(
+            "Delete the pushed branches after the rehearsal: see 'Reset' in maker-assignments.md."
+        )
+
+
+if __name__ == "__main__":
+    main()

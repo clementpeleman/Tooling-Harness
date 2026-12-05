@@ -1,0 +1,4 @@
+# Dress rehearsals: a copy of the demo tool and the raw agent events per run.
+# Keep only the filled-in protocol and the transcript, in docs/trials/sessions/.
+rehearsal-*/
+__pycache__/
