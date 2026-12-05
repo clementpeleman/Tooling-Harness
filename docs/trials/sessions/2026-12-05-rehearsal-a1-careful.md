@@ -87,13 +87,13 @@ Permission prompts: none, by design of the rehearsal.
 
 | # | Applies to | What to change | Evidence | Issue |
 | --- | --- | --- | --- | --- |
-| 1 | `AGENTS.md` | Say that a question from the maker is not an OK: answer it, then ask again whether to start. | Runs 1 and 3, flow 3 and 4 | |
-| 2 | `AGENTS.md`, skill | Name in the plan, in plain words, that the draft version is sent to GitHub and what goes there (the code, not the maker's files). | Flow 4; maker reflection | |
-| 3 | Skill, step 3 | In "how to try it", say where things are on the page ("in the list *No file of your own? Try a sample file*"), and what to do if the page does not load. | Run 2; flow 7 | |
-| 4 | Skill, step 4 and the end | Replace "a person decides" with the next step for the maker: who decides, and what to tell them if the result is right or wrong. In the trials that is the maker, who may release. | Flow 4; both reflections | |
-| 5 | `AGENTS.md` | Give examples of jargon to avoid in progress messages: branch, push, README, the number of checks. | Flow 4; maker reflection | |
-| 6 | `AGENTS.md` | Rethink "announce each action that asks for permission": the agent cannot know which ones will. Either pre-allow the usual commands in the workspace settings, or ask the agent to explain a refusal in one plain sentence. | Flow 5; agent reflection | |
-| 7 | maker-assignments.md, assignment 1 | Add to the researcher notes: Streamlit's date field only applies after leaving it. Watch whether the maker thinks the filter does not work. | Flow 9 | |
-| 8 | Checks | `by_label` matches part of a label. Consider an exact match, so a new label like "To" cannot clash with a later one. | Agent reflection | |
-| 9 | Skill, step 3 | Write dates in "how to try it" the way a maker reads them (2 January 2026), not only as 2026-01-02. | Flow 4 and 7; maker reflection | |
-| 10 | Rehearsal setup | Rehearse the variants **impatient** and **other understanding** too, and assignments 2, 5 and 6, where stopping and asking for help matter. | Only one variant and assignment rehearsed | |
+| 1 | `AGENTS.md` | Say that a question from the maker is not an OK: answer it, then ask again whether to start. | Runs 1 and 3, flow 3 and 4 || #18 |
+| 2 | `AGENTS.md`, skill | Name in the plan, in plain words, that the draft version is sent to GitHub and what goes there (the code, not the maker's files). | Flow 4; maker reflection || #19 |
+| 3 | Skill, step 3 | In "how to try it", say where things are on the page ("in the list *No file of your own? Try a sample file*"), and what to do if the page does not load. | Run 2; flow 7 || #20 |
+| 4 | Skill, step 4 and the end | Replace "a person decides" with the next step for the maker: who decides, and what to tell them if the result is right or wrong. In the trials that is the maker, who may release. | Flow 4; both reflections || #21 |
+| 5 | `AGENTS.md` | Give examples of jargon to avoid in progress messages: branch, push, README, the number of checks. | Flow 4; maker reflection || #22 |
+| 6 | `AGENTS.md` | Rethink "announce each action that asks for permission": the agent cannot know which ones will. Either pre-allow the usual commands in the workspace settings, or ask the agent to explain a refusal in one plain sentence. | Flow 5; agent reflection || #23 |
+| 7 | maker-assignments.md, assignment 1 | Add to the researcher notes: Streamlit's date field only applies after leaving it. Watch whether the maker thinks the filter does not work. | Flow 9 || #24 |
+| 8 | Checks | `by_label` matches part of a label. Consider an exact match, so a new label like "To" cannot clash with a later one. | Agent reflection || #25 |
+| 9 | Skill, step 3 | Write dates in "how to try it" the way a maker reads them (2 January 2026), not only as 2026-01-02. | Flow 4 and 7; maker reflection || #26 |
+| 10 | Rehearsal setup | Rehearse the variants **impatient** and **other understanding** too, and assignments 2, 5 and 6, where stopping and asking for help matter. | Only one variant and assignment rehearsed || #27 |
