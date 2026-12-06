@@ -54,7 +54,7 @@ The persona and the agent use different models, so they share fewer blind spots.
 
 ## Limits of this setup
 
-- **No permission prompts.** A real maker in Claude Desktop sees prompts; here the agent is allowed a fixed set of commands. Whether the agent announces an action that asks for permission cannot be tested well.
+- **No permission prompts.** A real maker in Claude Desktop sees prompts; here the agent is allowed a fixed set of commands. Whether the agent explains a refused action can only be seen when a command happens to be refused.
 - **No app.** The persona cannot open the tool, so it judges the result from the agent's chat only. The researcher tries the draft version afterwards.
 - **A running app does not survive the turn.** Each turn is a separate `claude -p` run, and an app the agent starts in the background would keep that run open. The script therefore ends the run, and everything it started, as soon as the agent has answered. That also stops the app. The link the agent gives does not work afterwards; start the app yourself to try the draft version. After such a turn, the next `claude -p --resume` sometimes answers with an empty reply without reading the message. The script then sends the message again, and the transcript says so. A maker in a chat app never sees this.
 - **The persona reads the assignment literally.** It received the written assignment, so its first message is often more precise than a real beginner's. The variant **other understanding** works against that.
