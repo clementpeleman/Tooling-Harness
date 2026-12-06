@@ -35,8 +35,9 @@ TURN_TIMEOUT = 15 * 60  # seconds one turn of the agent or the maker may take
 # Without uv's VIRTUAL_ENV, so the agent's own `uv run` uses the demo tool's environment.
 ENVIRONMENT = {k: v for k, v in os.environ.items() if k != "VIRTUAL_ENV"}
 
-# What the coding agent may do without asking. In a headless run nobody can
-# approve a permission prompt, so anything else is refused and recorded.
+# What the coding agent may do without asking, next to the demo tool's own
+# allowed commands (see `demo_allowed`). In a headless run nobody can approve
+# a permission prompt, so anything else is refused and recorded.
 AGENT_ALLOWED = [
     "Read",
     "Edit",
@@ -205,6 +206,7 @@ class CodingAgent:
     model: str
     demo: Path
     events: Path  # every event the agent app sent, one JSON object per line
+    allowed: list[str]  # allowed without asking: the script's list and the demo tool's
     session: str = field(default_factory=lambda: str(uuid.uuid4()))
     started: bool = False
 
@@ -250,7 +252,7 @@ class CodingAgent:
                 "--permission-mode",
                 "acceptEdits",
                 "--allowedTools",
-                *AGENT_ALLOWED,
+                *self.allowed,
                 "--disallowedTools",
                 *AGENT_DISALLOWED,
             ),
@@ -331,6 +333,20 @@ def stop_the_app(demo: Path) -> None:
         ).stdout
         if f"n{demo}" in cwd.splitlines():
             subprocess.run(["kill", pid], check=False)
+
+
+def demo_allowed(demo: Path) -> list[str]:
+    """The allowed commands in the demo tool's `.claude/settings.json`.
+
+    Claude Code ignores a project's allowed commands until the folder is
+    trusted, which a fresh copy never is. A maker accepts the trust dialog
+    once; the script passes the same rules to the agent instead.
+    """
+    settings = demo / ".claude" / "settings.json"
+    if not settings.exists():
+        return []
+    rules = json.loads(settings.read_text(encoding="utf-8"))["permissions"]["allow"]
+    return [str(rule) for rule in rules]
 
 
 def draft_branches(demo: Path) -> set[str]:
@@ -428,7 +444,13 @@ def main() -> None:
     )
     already_there = draft_branches(demo)
     system = persona(args.variant, maker_text(args.assignment))
-    agent = CodingAgent(args.agent_model, demo, folder / "agent-events.jsonl")
+    from_demo = demo_allowed(demo)
+    agent = CodingAgent(
+        args.agent_model,
+        demo,
+        folder / "agent-events.jsonl",
+        AGENT_ALLOWED + from_demo,
+    )
     turns: list[Turn] = []
     ending = "turn limit reached"
     started = time.monotonic()
@@ -461,6 +483,10 @@ def main() -> None:
         "Persona variant": args.variant,
         "Agent app": f"Claude Code {version}, headless (`claude -p`)",
         "Models": f"maker {args.maker_model}, agent {args.agent_model}",
+        "Allowed without asking": (
+            f"the script's {len(AGENT_ALLOWED)} rules and "
+            f"{len(from_demo)} from the demo tool's `.claude/settings.json`"
+        ),
         "Ending": ending,
         "Turns": str(len(turns)),
         "Time": f"{minutes:.0f} min",

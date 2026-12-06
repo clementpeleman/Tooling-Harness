@@ -63,6 +63,8 @@ Domain terms follow the [glossary mapping in the README](../../README.md). The a
 | --- | --- | --- | --- |
 | | | | |
 
+Trust dialog for the folder: shown or not, and what the maker answered.
+
 Permission prompts: how many, and how many the maker approved without reading them.
 
 **Could the maker judge the result?** Yes, partly or no. How: tried it in the app, read the summary, or trusted the agent. What the maker could not judge.

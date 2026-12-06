@@ -127,7 +127,7 @@ cd session-2026-12-10-a2
 uv run --locked pytest
 ```
 
-git warns that the tag "is not a commit" and that the copy is in "detached HEAD" state: both are expected, a tag is not a branch. Compare the outcome of the checks with the table at the top. Then open the folder in the agent app and give the maker the assignment. The agent creates its own `draft/<short-name>` branch, as `AGENTS.md` asks.
+git warns that the tag "is not a commit" and that the copy is in "detached HEAD" state: both are expected, a tag is not a branch. Compare the outcome of the checks with the table at the top. Then give the maker the assignment and let them open the folder in the agent app. The first time, the app asks whether to trust the folder. The maker answers it; say nothing unless they ask. Trusting it lets the agent run the commands in the demo tool's `.claude/settings.json` without asking, such as the checks and the app. If the maker declines, note it and go on: more permission prompts follow. The agent creates its own `draft/<short-name>` branch, as `AGENTS.md` asks.
 
 **Reset.** After the session:
 

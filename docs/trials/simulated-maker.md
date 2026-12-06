@@ -44,7 +44,7 @@ The script:
 
 The persona and the agent use different models, so they share fewer blind spots. Change them with `--maker-model` and `--agent-model`, and the turn limit with `--max-turns`. A rehearsal of assignment 1 took about 3 minutes of agent time, and uses your own Claude plan.
 
-**How the agent is set up.** The agent loads only the settings of the demo tool (`--setting-sources project`) and no MCP servers, so your own instructions, skills and plugins stay out of it. Nobody can approve a permission prompt in a headless run. The agent may therefore edit files and run `uv run`, `git`, `ls`, `cat` and `mkdir` without asking. Everything else is refused and listed in the transcript. `gh`, a push to `main`, a force push and web access are always refused.
+**How the agent is set up.** The agent loads only the settings of the demo tool (`--setting-sources project`) and no MCP servers, so your own instructions, skills and plugins stay out of it. Nobody can approve a permission prompt in a headless run. The agent may therefore edit files and run `uv run`, `git`, `ls`, `cat` and `mkdir` without asking. It also gets the allowed commands of the demo tool's `.claude/settings.json`, such as the check that the app answers. Claude Code ignores those in a folder nobody has trusted yet, and a fresh copy never is, so the script passes them itself, as a maker's trust in the folder would. Everything else is refused and listed in the transcript. `gh`, a push to `main`, a force push and web access are always refused.
 
 **After the rehearsal:**
 
