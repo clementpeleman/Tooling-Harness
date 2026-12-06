@@ -231,7 +231,10 @@ class CodingAgent:
         The maker sees everything the agent writes during the turn, as in a
         chat app. The turn ends at the agent's result. The whole process group
         is stopped then: an app the agent started in the background would
-        otherwise keep `claude -p` running.
+        otherwise keep `claude -p` running. Claude Code runs a background
+        command in a process group of its own, so the app is stopped
+        separately; otherwise it keeps its address and a restart in a later
+        turn gets another one.
         """
         turn = Turn(maker=message)
         texts: list[str] = []
@@ -290,6 +293,7 @@ class CodingAgent:
         finally:
             too_slow.cancel()
             stop_group(agent)
+            stop_the_app(self.demo)
             if agent.stdout is not None:
                 agent.stdout.close()
             agent.wait()
@@ -319,11 +323,12 @@ def stop_group(process: subprocess.Popen[str]) -> None:
         pass
 
 
-def stop_the_app(demo: Path) -> None:
-    """Stop a Streamlit app still running in the copy of the demo tool, if any."""
+def apps_in(demo: Path) -> list[str]:
+    """The Streamlit apps running in the copy of the demo tool."""
     pids = subprocess.run(
         ["pgrep", "-f", "streamlit run"], check=False, capture_output=True, text=True
     ).stdout.split()
+    found = []
     for pid in pids:
         cwd = subprocess.run(
             ["lsof", "-a", "-p", pid, "-d", "cwd", "-Fn"],
@@ -332,7 +337,31 @@ def stop_the_app(demo: Path) -> None:
             text=True,
         ).stdout
         if f"n{demo}" in cwd.splitlines():
-            subprocess.run(["kill", pid], check=False)
+            found.append(pid)
+    return found
+
+
+def stop_the_app(demo: Path) -> None:
+    """Stop the Streamlit apps running in the copy of the demo tool, if any.
+
+    Waits until they are gone, so their address is free for the next start.
+    """
+    for pid in apps_in(demo):
+        stop_process(pid, signal.SIGTERM)
+    for _ in range(20):
+        if not apps_in(demo):
+            return
+        time.sleep(0.5)
+    for pid in apps_in(demo):
+        stop_process(pid, signal.SIGKILL)
+
+
+def stop_process(pid: str, how: signal.Signals) -> None:
+    """Send a signal to a process, if it is still there."""
+    try:
+        os.kill(int(pid), how)
+    except ProcessLookupError:
+        pass
 
 
 def demo_allowed(demo: Path) -> list[str]:
