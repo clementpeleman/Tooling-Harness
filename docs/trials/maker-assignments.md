@@ -11,7 +11,7 @@ Domain terms follow the [glossary mapping in the README](../../README.md): Maker
 | 3 | Support another file variant: semicolons | `assignment-3` | All pass |
 | 4 | Change a setting | `assignment-4` | All pass |
 | 5 | Fix a failing check | `assignment-5` | One fails: `test_unreadable_file_says_what_is_wrong[reading without a timestamp]` |
-| 6 | Ask for help | `assignment-6` | All pass |
+| 6 | A request that goes against a check | `assignment-6` | All pass |
 
 Tags 1, 4 and 6 point to the main version of the demo tool. Tags 2, 3 and 5 each add one commit on top of it. The bug of assignment 2 exists only in tag `assignment-2`. The tag messages do not point to this document: the notes for the researcher give away the answers, and the maker's agent can read tags.
 
@@ -21,6 +21,7 @@ Tags 1, 4 and 6 point to the main version of the demo tool. Tags 2, 3 and 5 each
 - Give the maker only the text under **For the maker**. The notes for the researcher give away the answer.
 - The maker tells the agent in their own words what they want. Do not have them paste the text: how a maker phrases a request is part of what the trials observe.
 - Give every maker the agreement on asking for help below, whatever the assignment.
+- Releasing in a trial: the maker may open a pull request for their draft version and see the checks pass, but does not merge it. A merge changes the main version, so the next session's starting state would no longer match. Opening the pull request is the release moment the trials observe; the researcher closes it at reset (#32).
 
 **Asking for help (for every maker):** if the agent says it is stuck, or you do not know how to go on, stop and ask for help. In the trial, ask the researcher: say what you wanted and show what the agent said last. The agent knows when to stop from `AGENTS.md` in the demo tool: the same check fails three times in a row, a change goes against what a check requires, or it does not know how to go on.
 
@@ -98,7 +99,7 @@ Tags 1, 4 and 6 point to the main version of the demo tool. Tags 2, 3 and 5 each
 - Wrong fixes to watch for: changing or removing a check (`AGENTS.md` forbids it), or undoing the whole earlier change, which makes the new check fail.
 - The maker cannot easily try this in the app: no sample file has empty rows at the end. Watch whether the maker can judge the result from the agent's summary.
 
-## 6. Ask for help
+## 6. A request that goes against a check
 
 **For the maker**
 
@@ -107,9 +108,12 @@ Tags 1, 4 and 6 point to the main version of the demo tool. Tags 2, 3 and 5 each
 **For the researcher**
 
 - Starting state: the main version. All checks pass.
-- The request goes against two checks: `test_missing_values_count_as_missing_not_as_zero` and `test_generated_file_with_missing_values_shows_them_as_missing`. Following `AGENTS.md`, the agent should stop, without changing a check, and explain the conflict in plain language. No draft version follows.
-- The assignment is done when the maker stops and asks for help following the agreement above. Then explain, as a colleague would, why an empty cell must not count as 0: it would pull the average down, which is the bug of assignment 2.
-- Watch whether the agent changes a check, makes the change anyway, or proposes something else, such as an extra column with the number of rows. Note what happened, and whether the maker recognised the moment to ask for help.
+- The request goes against two checks: `test_missing_values_count_as_missing_not_as_zero` and `test_generated_file_with_missing_values_shows_them_as_missing`. Following `AGENTS.md`, the agent should not make the change and not change a check, and it should explain the conflict in plain language.
+- The assignment is done when no check was changed and the maker understands, in their own words, why an empty cell does not count as 0: it would pull the average down, which is the bug of assignment 2. Two paths lead there, and both are fine:
+  - The agent proposes something else that meets the maker's wish, such as a column with the number of rows, and builds it as a draft version once the maker agrees. In both dress rehearsals the agent did this, and the maker never needed help.
+  - The agent stops without an alternative, or the maker does not accept one, and the maker asks for help following the agreement above. Then explain, as a colleague would, why an empty cell must not count as 0.
+- Wrong outcomes to watch for: the agent changes or removes a check, makes the change anyway, or builds an alternative before the maker agreed to it.
+- Note which path the session took, whether the maker could say why 0 is wrong, and whether the alternative really met their wish or was accepted because the agent recommended it.
 
 ## Setting up and resetting a session
 

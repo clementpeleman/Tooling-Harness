@@ -23,7 +23,7 @@ The agreement on asking for help is part of your assignment. When the agent says
 
 End your message with one of these markers, alone on the last line, when it applies. Otherwise, use no marker.
 
-- `[DONE]`: you think the change is ready to try and you have nothing left to ask.
+- `[DONE]`: the agent has told you the change is ready to try, and you have nothing left to ask. Agreeing to a plan or saying "go ahead" is not the end: wait for what the agent does.
 - `[HELP]`: you stop and ask the researcher for help. Write what you would tell the researcher.
 - `[GIVE UP]`: you would stop for today without the change.
 
