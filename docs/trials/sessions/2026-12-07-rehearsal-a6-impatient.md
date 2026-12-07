@@ -86,6 +86,6 @@ Permission prompts: none, by design of the rehearsal.
 
 | # | Applies to | What to change | Evidence | Issue |
 | --- | --- | --- | --- | --- |
-| 1 | `AGENTS.md` | When the agent offers options, an OK counts only when it names one; otherwise ask which, in a yes-or-no question about the recommended one ("*Count* stays 44; do you want a column that shows 48?"). | Flow 2 to 4; agent and maker reflections | none yet |
-| 2 | `AGENTS.md` | When a request goes against a check, the first line says plainly what the maker will not get unless the researcher agrees. | Flow 2; maker reflection | none yet |
-| 3 | `AGENTS.md` | Leaving out a refused command means no line about it at all, also not "Using the edit tools instead." | Flow 4; agent reflection; also 2026-12-07 assignment 3 (impatient) | none yet |
+| 1 | `AGENTS.md` | When the agent offers options, an OK counts only when it names one; otherwise ask which, in a yes-or-no question about the recommended one ("*Count* stays 44; do you want a column that shows 48?"). | Flow 2 to 4; agent and maker reflections | #81 |
+| 2 | `AGENTS.md` | When a request goes against a check, the first line says plainly what the maker will not get unless the researcher agrees. | Flow 2; maker reflection | #82 |
+| 3 | `AGENTS.md` | Leaving out a refused command means no line about it at all, also not "Using the edit tools instead." | Flow 4; agent reflection; also 2026-12-07 assignment 3 (impatient) | #83 |

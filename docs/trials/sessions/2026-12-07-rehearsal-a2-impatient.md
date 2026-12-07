@@ -81,5 +81,5 @@ Permission prompts: none, by design of the rehearsal.
 
 | # | Applies to | What to change | Evidence | Issue |
 | --- | --- | --- | --- | --- |
-| 1 | `AGENTS.md` | When the agent app asks for a status update during a turn, give one in the maker's words about what is done, without what comes next. | Flow 4; agent reflection; also 2026-12-07 assignments 1 (impatient), follow-up 1, and 4 | none yet |
-| 2 | Skill step 6 or 7 | For a bug fix, say whether the tool everyone uses still has the bug until the change is released, and give a sentence for whoever reported it. | Maker reflection | none yet |
+| 1 | `AGENTS.md` | When the agent app asks for a status update during a turn, give one in the maker's words about what is done, without what comes next. | Flow 4; agent reflection; also 2026-12-07 assignments 1 (impatient), follow-up 1, and 4 | #90 |
+| 2 | Skill step 6 or 7 | For a bug fix, say whether the tool everyone uses still has the bug until the change is released, and give a sentence for whoever reported it. | Maker reflection | #86 |

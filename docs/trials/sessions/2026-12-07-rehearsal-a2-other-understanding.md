@@ -82,5 +82,5 @@ Permission prompts: none, by design of the rehearsal.
 
 | # | Applies to | What to change | Evidence | Issue |
 | --- | --- | --- | --- | --- |
-| 1 | `AGENTS.md` | An OK with a doubt about the plan ("I don't really know what a draft on GitHub is") is answered before starting. | Flow 3; agent reflection | none yet |
-| 2 | Skill step 7 | Fill in the address in the sentence to copy, or tell the maker to put the page's address where it says so. | Maker reflection | none yet |
+| 1 | `AGENTS.md` | An OK with a doubt about the plan ("I don't really know what a draft on GitHub is") is answered before starting. | Flow 3; agent reflection | #81 |
+| 2 | Skill step 7 | Fill in the address in the sentence to copy, or tell the maker to put the page's address where it says so. | Maker reflection | #87 |

@@ -81,6 +81,6 @@ Permission prompts: none, by design of the rehearsal.
 
 | # | Applies to | What to change | Evidence | Issue |
 | --- | --- | --- | --- | --- |
-| 1 | `AGENTS.md` | No lead-ins before a tool call ("Now the check:"): every message the maker sees is a full sentence about what is done. | Flow 4; maker reflection; also 2026-12-07 assignment 1 (impatient), follow-up 1 | none yet |
-| 2 | Skill step 4 | Under **Checks**, say what a new check confirms and no more, such as that a chart is shown, not what it shows. | Agent reflection | none yet |
-| 3 | Skill step 6 | End the message with one line that after trying it there is one more step, so the maker knows the draft is not in their tool yet. | Maker reflection | none yet |
+| 1 | `AGENTS.md` | No lead-ins before a tool call ("Now the check:"): every message the maker sees is a full sentence about what is done. | Flow 4; maker reflection; also 2026-12-07 assignment 1 (impatient), follow-up 1 | #90 |
+| 2 | Skill step 4 | Under **Checks**, say what a new check confirms and no more, such as that a chart is shown, not what it shows. | Agent reflection | #79 |
+| 3 | Skill step 6 | End the message with one line that after trying it there is one more step, so the maker knows the draft is not in their tool yet. | Maker reflection | #77 |
