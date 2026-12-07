@@ -79,6 +79,6 @@ Permission prompts: none, by design of the rehearsal.
 
 | # | Applies to | What to change | Evidence | Issue |
 | --- | --- | --- | --- | --- |
-| 1 | `maker-assignments.md` | Say that in assignments 2, 3 and 5 the maker's pull request also holds the starting-state commit, so its net change against `main` differs from what the maker did. | Agent reflection | none yet |
-| 2 | Skill step 7 | Say how the maker reaches the researcher, and that sending the address ends their part. | Maker reflection | none yet |
-| 3 | `AGENTS.md`, skill | Progress messages say what the maker will notice, not which step of the skill the agent is on. | Flow 4; also 2026-12-07 assignment 6, follow-up 3 | none yet |
+| 1 | `maker-assignments.md` | Say that in assignments 2, 3 and 5 the maker's pull request also holds the starting-state commit, so its net change against `main` differs from what the maker did. | Agent reflection | #64 |
+| 2 | Skill step 7 | Say how the maker reaches the researcher, and that sending the address ends their part. | Maker reflection | #60 |
+| 3 | `AGENTS.md`, skill | Progress messages say what the maker will notice, not which step of the skill the agent is on. | Flow 4; also 2026-12-07 assignment 6, follow-up 3 | #56 |

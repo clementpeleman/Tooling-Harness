@@ -82,8 +82,8 @@ Permission prompts: none, by design of the rehearsal.
 
 | # | Applies to | What to change | Evidence | Issue |
 | --- | --- | --- | --- | --- |
-| 1 | Skill step 7 | When the change differs from what the maker first asked, the sentence for the researcher says so. | Flow 6; maker reflection | none yet |
-| 2 | `AGENTS.md`, skill | One name for the person who decides on a release, used throughout. | Flow 2 to 6; maker reflection | none yet |
-| 3 | `AGENTS.md`, skill | Progress messages say what the maker will notice, not which step of the skill the agent is on. | Flow 4; also 2026-12-07 assignment 5 | none yet |
-| 4 | Skill step 4, template | Drop the line "Branch `draft/…`" from the summary template. | Agent reflection | none yet |
-| 5 | `rehearse.py` | Also shorten the encoded project folder (`~/.claude/projects/-private-tmp-…`) and the rehearsal folder under `/private/tmp`. | This transcript, before it was edited | none yet |
+| 1 | Skill step 7 | When the change differs from what the maker first asked, the sentence for the researcher says so. | Flow 6; maker reflection | #60 |
+| 2 | `AGENTS.md`, skill | One name for the person who decides on a release, used throughout. | Flow 2 to 6; maker reflection | #61 |
+| 3 | `AGENTS.md`, skill | Progress messages say what the maker will notice, not which step of the skill the agent is on. | Flow 4; also 2026-12-07 assignment 5 | #56 |
+| 4 | Skill step 4, template | Drop the line "Branch `draft/…`" from the summary template. | Agent reflection | #62 |
+| 5 | `rehearse.py` | Also shorten the encoded project folder (`~/.claude/projects/-private-tmp-…`) and the rehearsal folder under `/private/tmp`. | This transcript, before it was edited | #65 |
