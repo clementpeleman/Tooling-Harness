@@ -22,7 +22,7 @@ The full prompt is in [rehearsal/persona.md](rehearsal/persona.md), with three v
 
 - **careful:** asks one question about something unclear before agreeing to a plan;
 - **impatient:** approves everything in a few words;
-- **other understanding:** describes only the most obvious case from their own work, not the whole assignment.
+- **other understanding:** understood the assignment differently, in a way stated per assignment in the persona, and asks for that (#35).
 
 The persona gets the assignment text for the maker from [maker-assignments.md](maker-assignments.md), plus the agreement on asking for help. It ends with a marker when it thinks the change is ready (`[DONE]`), stops to ask for help (`[HELP]`) or gives up (`[GIVE UP]`).
 

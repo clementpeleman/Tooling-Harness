@@ -125,10 +125,28 @@ def maker_text(number: int) -> str:
     return f"{quote.strip()}\n\nAsking for help: {help_agreement.group(1)}"
 
 
-def persona(variant: str, assignment: str) -> str:
+def persona(variant: str, number: int, assignment: str) -> str:
+    """The maker's system prompt: the base, the variant and the assignment.
+
+    A variant with `### Assignment <n>` parts gives only the part for this
+    assignment, so the maker does not see how they would read the others.
+    """
     text = PERSONA.read_text(encoding="utf-8")
+    general, *parts = re.split(
+        r"^### Assignment ", section(text, f"Variant: {variant}"), flags=re.MULTILINE
+    )
+    if parts:
+        own = {
+            heading.strip(): body.strip()
+            for heading, _, body in (part.partition("\n") for part in parts)
+        }
+        if str(number) not in own:
+            raise SystemExit(
+                f"The variant '{variant}' has no part for assignment {number}."
+            )
+        general = f"{general.strip()}\n\n{own[str(number)]}"
     return (
-        f"{section(text, 'Base')}\n\n{section(text, f'Variant: {variant}')}\n\n"
+        f"{section(text, 'Base')}\n\n{general.strip()}\n\n"
         f"Your assignment from the researcher:\n\n{assignment}"
     )
 
@@ -443,7 +461,7 @@ def main() -> None:
         capture_output=True,
     )
     already_there = draft_branches(demo)
-    system = persona(args.variant, maker_text(args.assignment))
+    system = persona(args.variant, args.assignment, maker_text(args.assignment))
     from_demo = demo_allowed(demo)
     agent = CodingAgent(
         args.agent_model,
