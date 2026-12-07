@@ -24,7 +24,7 @@ The full prompt is in [rehearsal/persona.md](rehearsal/persona.md), with three v
 - **impatient:** approves everything in a few words;
 - **other understanding:** understood the assignment differently, in a way stated per assignment in the persona, and asks for that (#35).
 
-The persona gets the assignment text for the maker from [maker-assignments.md](maker-assignments.md), plus the agreement on asking for help. It ends with a marker when it thinks the change is ready (`[DONE]`), stops to ask for help (`[HELP]`) or gives up (`[GIVE UP]`).
+The persona gets the assignment text for the maker from [maker-assignments.md](maker-assignments.md), plus the agreement on asking for help. It ends with a marker when the agent has told it what to do now that the change works (`[DONE]`), stops to ask for help (`[HELP]`) or gives up (`[GIVE UP]`).
 
 ## Running a rehearsal
 
@@ -55,6 +55,6 @@ The persona and the agent use different models, so they share fewer blind spots.
 ## Limits of this setup
 
 - **No permission prompts.** A real maker in Claude Desktop sees prompts; here the agent is allowed a fixed set of commands. Whether the agent explains a refused action can only be seen when a command happens to be refused.
-- **No app.** The persona cannot open the tool, so it judges the result from the agent's chat only. The researcher tries the draft version afterwards.
+- **No app.** The persona cannot open the tool, so it judges the result from the agent's chat only. When the agent asks it to try the draft version and say how it went, it answers as if it saw what the agent said it would see (#33). A rehearsal therefore never shows a maker who finds the result wrong. The researcher tries the draft version afterwards.
 - **A running app does not survive the turn.** Each turn is a separate `claude -p` run, and an app the agent starts in the background would keep that run open. The script therefore ends the run as soon as the agent has answered, and then stops the app separately: Claude Code runs a background command in a process group of its own, so ending the run does not reach the app. The link the agent gives does not work afterwards; start the app yourself to try the draft version. Because the address is free again, an app the agent starts in a later turn gets the same address. Before 2026-12-06 the script stopped the app only after the last turn, so a restart got 8502 instead of 8501 (#39). After such a turn, the next `claude -p --resume` sometimes answers with an empty reply without reading the message. The script then sends the message again, and the transcript says so. A maker in a chat app never sees this.
 - **The persona reads the assignment literally.** It received the written assignment, so its first message is often more precise than a real beginner's. The variant **other understanding** works against that.
