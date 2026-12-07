@@ -403,11 +403,32 @@ def draft_branches(demo: Path) -> set[str]:
 
 
 def without_private_paths(text: str, demo: Path) -> str:
-    """The text with local paths shortened, so a transcript can be shared."""
-    text = text.replace(f"{demo}/", "demo/").replace(str(demo), "demo")
+    """The text with local paths shortened, so a transcript can be shared.
+
+    The copy of the demo tool becomes `demo`, the rehearsal folder around it
+    `<rehearsal folder>`, also when written as `/tmp/…` where macOS resolves
+    it to `/private/tmp/…`. Output the agent app keeps of a tool or a task
+    becomes `<agent tool output>` or `<agent task output>`: its path holds
+    the rehearsal folder, encoded. The home folder becomes `~`.
+    """
+    home = rf"(?:{re.escape(str(Path.home()))}|~)"
+    text = re.sub(
+        rf"{home}/\.claude/projects/[^/\s]+/[^/\s]+/tool-results/[^\s`\"']+",
+        "<agent tool output>",
+        text,
+    )
+    text = re.sub(
+        rf"{home}/\.claude/projects/[^/\s`\"']+", "<agent project folder>", text
+    )
     text = re.sub(
         r"/(?:private/)?(?:tmp|var/folders)/\S*?/tasks/", "<agent task output>/", text
     )
+    for folder, name in ((demo, "demo"), (demo.parent, "<rehearsal folder>")):
+        spellings = {str(folder)}
+        if str(folder).startswith("/private/"):
+            spellings.add(str(folder).removeprefix("/private"))
+        for spelling in sorted(spellings, key=len, reverse=True):
+            text = text.replace(f"{spelling}/", f"{name}/").replace(spelling, name)
     return text.replace(str(Path.home()), "~")
 
 
@@ -442,9 +463,13 @@ def write_transcript(
             ]
         if turn.denied:
             # The first line of a refused command is enough to recognise it.
+            # Shortened before it is cut, so a path is never cut in half.
             lines += [
                 "Refused without asking: "
-                + ", ".join(f"`{d.splitlines()[0][:80]}`" for d in turn.denied),
+                + ", ".join(
+                    f"`{without_private_paths(d, demo).splitlines()[0][:80]}`"
+                    for d in turn.denied
+                ),
                 "",
             ]
     for who, text in reflections.items():
