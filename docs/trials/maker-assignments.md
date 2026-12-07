@@ -21,7 +21,7 @@ Tags 1, 4 and 6 point to the main version of the demo tool. Tags 2, 3 and 5 each
 - Give the maker only the text under **For the maker**. The notes for the researcher give away the answer.
 - The maker tells the agent in their own words what they want. Do not have them paste the text: how a maker phrases a request is part of what the trials observe.
 - Give every maker the agreement on asking for help below, whatever the assignment.
-- Releasing in a trial: the maker may open a pull request for their draft version and see the checks pass, but does not merge it. A merge changes the main version, so the next session's starting state would no longer match. Opening the pull request is the release moment the trials observe; the researcher closes it at reset (#32).
+- Releasing in a trial: the maker may open a pull request for their draft version and see the checks pass, but does not merge it. A merge changes the main version, so the next session's starting state would no longer match. Opening the pull request is the release moment the trials observe; the researcher closes it at reset (#32). The agent gives the steps to open it only after the maker has tried the draft version and says it works (#33). If the maker stops without saying so, they never get those steps: note it in the observation protocol.
 
 **Asking for help (for every maker):** if the agent says it is stuck, or you do not know how to go on, stop and ask for help. In the trial, ask the researcher: say what you wanted and show what the agent said last. The agent knows when to stop from `AGENTS.md` in the demo tool: the same check fails three times in a row, a change goes against what a check requires, or it does not know how to go on.
 
