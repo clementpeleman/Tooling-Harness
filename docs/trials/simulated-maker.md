@@ -40,7 +40,7 @@ The script:
 2. lets the persona write a message, without tools and with only the chat so far, using model `sonnet`;
 3. sends it to Claude Code in the copy (`claude -p`, model `opus`), and repeats until the persona ends with a marker or after 12 turns;
 4. asks both afterwards, out of role, where they had to guess;
-5. stops the app if the agent left it running, and writes `transcript.md` next to the copy. The transcript holds the chat, the commands the agent ran, the commands it was refused, the time per turn and the draft branches it pushed. Local paths are shortened (`demo/`, `~`), so the transcript can be committed. Read it through before you do.
+5. stops the app if the agent left it running, and writes `transcript.md` next to the copy. The transcript holds the chat, the commands the agent ran, the commands it was refused, the time per turn and the draft branches it pushed. Local paths are shortened (`demo/`, `<rehearsal folder>`, `<agent tool output>`, `~`), so the transcript can be committed. Read it through before you do.
 
 The persona and the agent use different models, so they share fewer blind spots. Change them with `--maker-model` and `--agent-model`, and the turn limit with `--max-turns`. A rehearsal of assignment 1 took about 3 minutes of agent time, and uses your own Claude plan.
 
