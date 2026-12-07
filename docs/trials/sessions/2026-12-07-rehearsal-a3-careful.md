@@ -80,6 +80,6 @@ Permission prompts: none, by design of the rehearsal.
 
 | # | Applies to | What to change | Evidence | Issue |
 | --- | --- | --- | --- | --- |
-| 1 | Skill step 4 | Put the two or three numbers that show the change first; the rest, such as sample files that should look the same, after them as optional. | Flow 4; maker reflection | none yet |
-| 2 | `AGENTS.md` | In the trials, do not invite the maker to try a file of their own. | Flow 4 and 6; also 2026-12-07 assignment 6 | none yet |
-| 3 | `AGENTS.md`, skill | Progress messages say what the maker will notice, not what the agent does next. | Flow 4; also 2026-12-07 assignments 2, 5 (impatient) and 6 | none yet |
+| 1 | Skill step 4 | Put the two or three numbers that show the change first; the rest, such as sample files that should look the same, after them as optional. | Flow 4; maker reflection | #59 |
+| 2 | `AGENTS.md` | In the trials, do not invite the maker to try a file of their own. | Flow 4 and 6; also 2026-12-07 assignment 6 | #57 |
+| 3 | `AGENTS.md`, skill | Progress messages say what the maker will notice, not what the agent does next. | Flow 4; also 2026-12-07 assignments 2, 5 (impatient) and 6 | #56 |

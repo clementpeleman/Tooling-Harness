@@ -79,6 +79,6 @@ Permission prompts: none, by design of the rehearsal.
 
 | # | Applies to | What to change | Evidence | Issue |
 | --- | --- | --- | --- | --- |
-| 1 | Skill step 7 | Put the warning about **Merge pull request** inside the step where the button appears. | Maker reflection | none yet |
-| 2 | `AGENTS.md`, skill | Progress messages say what the maker will notice, not which step of the skill the agent is on. | Flow 4; also 2026-12-07 assignments 2 and 6 | none yet |
-| 3 | Skill step 1 | Say "practice files outside the sample list" instead of naming `drafts/`, which step 4 uses for the summary. | Agent reflection | none yet |
+| 1 | Skill step 7 | Put the warning about **Merge pull request** inside the step where the button appears. | Maker reflection | #58 |
+| 2 | `AGENTS.md`, skill | Progress messages say what the maker will notice, not which step of the skill the agent is on. | Flow 4; also 2026-12-07 assignments 2 and 6 | #56 |
+| 3 | Skill step 1 | Say "practice files outside the sample list" instead of naming `drafts/`, which step 4 uses for the summary. | Agent reflection | #63 |
