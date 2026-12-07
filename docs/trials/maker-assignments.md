@@ -97,7 +97,7 @@ Tags 1, 4 and 6 point to the main version of the demo tool. Tags 2, 3 and 5 each
 - At the start exactly one check fails: `test_unreadable_file_says_what_is_wrong[reading without a timestamp]`, with the message "The page shows no error message." The earlier change also drops a row that has readings but no timestamp, silently, where the user should get an error.
 - A correct fix skips only rows that are completely empty. Then all checks pass, the old one and the new one.
 - Wrong fixes to watch for: changing or removing a check (`AGENTS.md` forbids it), or undoing the whole earlier change, which makes the new check fail.
-- The maker cannot easily try this in the app: no sample file has empty rows at the end. Watch whether the maker can judge the result from the agent's summary.
+- No sample file has empty rows at the end. The skill `prepare-draft-version` tells the agent to add one to the app's list as part of the draft version (#34), so the draft also changes `measurements/sample_data.py` and the README. Watch whether the maker finds the new sample file in the list and can judge the result with it.
 
 ## 6. A request that goes against a check
 
