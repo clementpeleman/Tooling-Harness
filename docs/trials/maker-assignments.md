@@ -117,7 +117,15 @@ Tags 1, 4 and 6 point to the main version of the demo tool. Tags 2, 3 and 5 each
 
 ## Setting up and resetting a session
 
-You need git, [uv](https://docs.astral.sh/uv/) and, to clean up branches on GitHub, the `gh` CLI.
+You need git, [uv](https://docs.astral.sh/uv/) and, to add the maker on GitHub and clean up afterwards, the `gh` CLI.
+
+**Before the session: the maker's GitHub login.** To open the pull request, the maker signs in to GitHub with their own account. GitHub only lets someone with write access to the branch open a pull request between two branches of the same repository, so add that account to the demo tool as a collaborator:
+
+```sh
+gh api -X PUT repos/clementpeleman/measurement-file-demo/collaborators/<login>
+```
+
+GitHub emails the maker an invitation. They accept it, and sign in to GitHub in the browser they will use in the session, before the session starts: the invitation expires after seven days. A maker without an account creates one first. A shared or prepared trial account is not an option: GitHub's terms say a login may not be shared by multiple people and one person may keep only one free account ([Account requirements](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#3-account-requirements)). Write access also lets the maker merge; in the trials they are asked not to (#32).
 
 **Set up.** Use a fresh copy of the demo tool for every session, named after the date and the assignment:
 
@@ -141,7 +149,13 @@ git warns that the tag "is not a commit" and that the copy is in "detached HEAD"
    ```
 
    Never merge a branch from a session: the main version and the starting states would no longer match.
-4. Keep the folder as evidence (the summaries are in `drafts/`), or delete it. The next session starts from a fresh copy.
+4. Remove the maker as a collaborator, unless they come back for another session:
+
+   ```sh
+   gh api -X DELETE repos/clementpeleman/measurement-file-demo/collaborators/<login>
+   ```
+
+5. Keep the folder as evidence (the summaries are in `drafts/`), or delete it. The next session starts from a fresh copy.
 
 If the workspace has to stay in the same folder, for example on a prepared VM, reset it in place instead of cloning. Delete the pushed branches as in step 3 and copy `drafts/` to your notes, because the reset removes it: the next session's agent must not see the previous summaries. Then run
 
