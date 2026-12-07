@@ -15,6 +15,14 @@ Domain terms follow the [glossary mapping in the README](../../README.md): Maker
 
 Tags 1, 4 and 6 point to the main version of the demo tool. Tags 2, 3 and 5 each add one commit on top of it. The bug of assignment 2 exists only in tag `assignment-2`. The tag messages do not point to this document: the notes for the researcher give away the answers, and the maker's agent can read tags.
 
+The agent starts its draft branch from the tag, so in assignments 2, 3 and 5 the maker's pull request also holds the starting-state commit, and its changes against `main` are not what the maker did:
+
+- Assignment 2: a fix that puts back the changed line leaves no change against `main` at all, or only a new check. The pull request shows two commits and few or no changed lines.
+- Assignment 3: the pull request also shows the three checks that refuse semicolon files as removed. The agent did not remove them; the starting state did.
+- Assignment 5: the pull request shows the colleague's change and the fix as one change.
+
+To judge what the maker and the agent did, compare the draft with the tag, not with `main`: `git diff assignment-<n> origin/draft/<short-name>`, or the last commits of the pull request.
+
 ## How to use them
 
 - Every beginner starts with assignment 1.
