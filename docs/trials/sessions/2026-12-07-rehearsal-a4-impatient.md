@@ -81,5 +81,5 @@ Permission prompts: none, by design of the rehearsal.
 
 | # | Applies to | What to change | Evidence | Issue |
 | --- | --- | --- | --- | --- |
-| 1 | Skill step 6 | End the message to try it with one line: after trying it there is one more step, and until then the tool everyone uses stays as it is. | Flow 4 and 5; maker reflection; also 2026-12-07 assignment 3 (impatient), follow-up 3 | none yet |
-| 2 | `AGENTS.md` | When a change to the settings holds for everyone who uses the tool, say so in the plan. | Agent reflection | none yet |
+| 1 | Skill step 6 | End the message to try it with one line: after trying it there is one more step, and until then the tool everyone uses stays as it is. | Flow 4 and 5; maker reflection; also 2026-12-07 assignment 3 (impatient), follow-up 3 | #77 |
+| 2 | `AGENTS.md` | When a change to the settings holds for everyone who uses the tool, say so in the plan. | Agent reflection | #85 |

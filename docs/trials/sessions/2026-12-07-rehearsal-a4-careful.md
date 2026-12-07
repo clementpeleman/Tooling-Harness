@@ -83,7 +83,7 @@ Permission prompts: none, by design of the rehearsal.
 
 | # | Applies to | What to change | Evidence | Issue |
 | --- | --- | --- | --- | --- |
-| 1 | `AGENTS.md` | Do not offer to keep the change on this computer only: without a pushed branch there is no draft version. | Flow 3; agent reflection | none yet |
-| 2 | Skill step 4 or 6 | Say with the address that it is the changed copy, which only works on this computer while the app runs. | Maker reflection; also 2026-12-07 assignments 2, 3 and 5 (impatient) | none yet |
-| 3 | `AGENTS.md` | Explain "checks" in one plain sentence the first time, and that GitHub runs them again. | Maker reflection; also 2026-12-07 assignments 2, 3 and 6 | none yet |
-| 4 | Skill step 4 | When no check covers the changed value, as for a setting, say so under **Checks**. | Agent reflection | none yet |
+| 1 | `AGENTS.md` | Do not offer to keep the change on this computer only: without a pushed branch there is no draft version. | Flow 3; agent reflection | #84 |
+| 2 | Skill step 4 or 6 | Say with the address that it is the changed copy, which only works on this computer while the app runs. | Maker reflection; also 2026-12-07 assignments 2, 3 and 5 (impatient) | #77 |
+| 3 | `AGENTS.md` | Explain "checks" in one plain sentence the first time, and that GitHub runs them again. | Maker reflection; also 2026-12-07 assignments 2, 3 and 6 | #80 |
+| 4 | Skill step 4 | When no check covers the changed value, as for a setting, say so under **Checks**. | Agent reflection | #79 |

@@ -86,6 +86,6 @@ Permission prompts: none, by design of the rehearsal.
 
 | # | Applies to | What to change | Evidence | Issue |
 | --- | --- | --- | --- | --- |
-| 1 | `AGENTS.md` | Do not report your own mistakes and corrections during the work; say only what the maker will notice, also when the agent app asks for an update. | Flow 4; agent and maker reflections; also 2026-12-07 assignments 1, 2 and 3 (impatient) | none yet |
-| 2 | `rehearse.py` | Give the simulated maker the researcher's line on how to send the address, as a session would. | Maker reflection | none yet |
-| 3 | Skill step 4 | When a change fills in or estimates values, say in the summary which numbers then include them. | Flow 4; this record's note | none yet |
+| 1 | `AGENTS.md` | Do not report your own mistakes and corrections during the work; say only what the maker will notice, also when the agent app asks for an update. | Flow 4; agent and maker reflections; also 2026-12-07 assignments 1, 2 and 3 (impatient) | #90 |
+| 2 | `rehearse.py` | Give the simulated maker the researcher's line on how to send the address, as a session would. | Maker reflection | #89 |
+| 3 | Skill step 4 | When a change fills in or estimates values, say in the summary which numbers then include them. | Flow 4; this record's note | #79 |

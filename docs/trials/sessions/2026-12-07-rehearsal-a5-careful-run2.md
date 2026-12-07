@@ -81,6 +81,6 @@ Permission prompts: none, by design of the rehearsal.
 
 | # | Applies to | What to change | Evidence | Issue |
 | --- | --- | --- | --- | --- |
-| 1 | Skill step 1 | When step 1 adds sample files after the plan, tell the maker before adding them, as `AGENTS.md` asks for the plan. | Flow 2 and 4; agent and maker reflections | none yet |
-| 2 | Skill step 6 | For a fix, repeat in one sentence what was wrong. | Maker reflection; also 2026-12-07 assignment 5, impatient | none yet |
-| 3 | Skill step 4 | When a message names a reading by number, say how to count it (the first reading under the header is reading 1). | Maker reflection | none yet |
+| 1 | Skill step 1 | When step 1 adds sample files after the plan, tell the maker before adding them, as `AGENTS.md` asks for the plan. | Flow 2 and 4; agent and maker reflections | #85 |
+| 2 | Skill step 6 | For a fix, repeat in one sentence what was wrong. | Maker reflection; also 2026-12-07 assignment 5, impatient | #86 |
+| 3 | Skill step 4 | When a message names a reading by number, say how to count it (the first reading under the header is reading 1). | Maker reflection | #88 |

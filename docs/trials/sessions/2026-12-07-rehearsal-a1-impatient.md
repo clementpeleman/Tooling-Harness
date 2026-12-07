@@ -82,6 +82,6 @@ Permission prompts: none, by design of the rehearsal.
 
 | # | Applies to | What to change | Evidence | Issue |
 | --- | --- | --- | --- | --- |
-| 1 | `AGENTS.md` | Say what a progress update the agent app asks for during a long turn may hold: what is done and what the maker will notice, in the maker's words, without "commit" or what comes next. | Flow 4; agent reflection; also 2026-12-07 assignment 4 | none yet |
-| 2 | Skill step 4 | When the date fields show dates another way than the skill asks, say which to follow. | Agent reflection; summary | none yet |
-| 3 | Skill step 7 | On a red cross, say what the maker tells the agent, and what to do when the chat is closed. | Maker reflection | none yet |
+| 1 | `AGENTS.md` | Say what a progress update the agent app asks for during a long turn may hold: what is done and what the maker will notice, in the maker's words, without "commit" or what comes next. | Flow 4; agent reflection; also 2026-12-07 assignment 4 | #90 |
+| 2 | Skill step 4 | When the date fields show dates another way than the skill asks, say which to follow. | Agent reflection; summary | #88 |
+| 3 | Skill step 7 | On a red cross, say what the maker tells the agent, and what to do when the chat is closed. | Maker reflection | #87 |

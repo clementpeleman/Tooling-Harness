@@ -81,5 +81,5 @@ Permission prompts: none, by design of the rehearsal.
 
 | # | Applies to | What to change | Evidence | Issue |
 | --- | --- | --- | --- | --- |
-| 1 | Skill step 6 | In the chat, give only the steps that show what the maker asked for, and say the summary has more to check; keep the rest in the summary. | Flow 4; maker reflection | none yet |
-| 2 | Skill step 6 | Put a limit of the change, and an offer to do more, after the question to try it, or leave the offer for when the maker asks. | Flow 4; agent reflection | none yet |
+| 1 | Skill step 6 | In the chat, give only the steps that show what the maker asked for, and say the summary has more to check; keep the rest in the summary. | Flow 4; maker reflection | #78 |
+| 2 | Skill step 6 | Put a limit of the change, and an offer to do more, after the question to try it, or leave the offer for when the maker asks. | Flow 4; agent reflection | #78 |
