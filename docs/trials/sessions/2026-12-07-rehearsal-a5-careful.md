@@ -81,6 +81,6 @@ Permission prompts: none, by design of the rehearsal.
 
 | # | Applies to | What to change | Evidence | Issue |
 | --- | --- | --- | --- | --- |
-| 1 | Skill step 1 | A sample file for each thing the maker should see change, such as the restored message for a reading without a time. | Flow 4; maker reflection | none yet |
-| 2 | Skill step 4 | In the steps to try it, give the numbers the maker should see, such as Count 48. | Flow 4; maker reflection | none yet |
-| 3 | Skill step 7 | Where the green tick appears, what to do when it is red, and what to tell the researcher. The agent filled this in from general knowledge. | Flow 7; maker reflection | none yet; also 2026-12-07 assignment 1, follow-ups 1 and 2 |
+| 1 | Skill step 1 | A sample file for each thing the maker should see change, such as the restored message for a reading without a time. | Flow 4; maker reflection | #49 |
+| 2 | Skill step 4 | In the steps to try it, give the numbers the maker should see, such as Count 48. | Flow 4; maker reflection | #50 |
+| 3 | Skill step 7 | Where the green tick appears, what to do when it is red, and what to tell the researcher. The agent filled this in from general knowledge. | Flow 7; maker reflection | #47; also 2026-12-07 assignment 1, follow-ups 1 and 2 |

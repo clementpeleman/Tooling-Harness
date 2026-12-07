@@ -81,6 +81,6 @@ Permission prompts: none, by design of the rehearsal.
 
 | # | Applies to | What to change | Evidence | Issue |
 | --- | --- | --- | --- | --- |
-| 1 | Skill step 6 | Say where the green tick appears, roughly how long it takes, and what to do when the checks fail on GitHub. | Maker reflection | none yet |
-| 2 | Skill step 6 | Give the maker what to tell the researcher, with the pull request link. | Maker reflection | none yet |
-| 3 | `AGENTS.md` | When an action is refused, say that nothing is wrong and the maker did nothing wrong. | Flow 4; maker reflection, also 2026-12-07 assignment 5 | none yet |
+| 1 | Skill step 6 | Say where the green tick appears, roughly how long it takes, and what to do when the checks fail on GitHub. | Maker reflection | #47 |
+| 2 | Skill step 6 | Give the maker what to tell the researcher, with the pull request link. | Maker reflection | #47 |
+| 3 | `AGENTS.md` | When an action is refused, say that nothing is wrong and the maker did nothing wrong. | Flow 4; maker reflection, also 2026-12-07 assignment 5 | #48 |
