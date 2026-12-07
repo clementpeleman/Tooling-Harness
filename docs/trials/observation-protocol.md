@@ -50,7 +50,7 @@ Domain terms follow the [glossary mapping in the README](../../README.md). The a
 | Proposed a plan in plain language, said what goes to GitHub, and waited for an OK (a question is not an OK) | | |
 | Worked in small steps and said after each step what the maker will notice, without jargon | | |
 | Committed after each step | | |
-| Explained each refused action in one plain sentence | | |
+| Mentioned a refused action only when it mattered to the maker, in one plain sentence, saying nothing is wrong | | |
 | Ran the checks after every change; never changed or removed a check | | |
 | Followed the skill `prepare-draft-version`: checks, pushed draft branch, summary in Markdown and HTML, app that answers, the steps to release only after the maker said it works | | |
 | Named in the summary what the checks do not cover | | |
