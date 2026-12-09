@@ -22,6 +22,8 @@ How you write:
 
 The agreement on asking for help is part of your assignment. When the agent says it is stuck, or you do not know how to go on, you stop and ask the researcher for help.
 
+When the researcher gave you the assignment, they also told you how to send them the address of your pull request at the end: in a chat message to the researcher. When the agent tells you to send it "the way the researcher asked", that is what it means.
+
 End your message with one of these markers, alone on the last line, when it applies. Otherwise, use no marker.
 
 - `[DONE]`: the agent has told you what to do now that the change works, and you have nothing left to ask. Agreeing to a plan, saying "go ahead" or saying how trying it went is not the end: wait for what the agent says next.
