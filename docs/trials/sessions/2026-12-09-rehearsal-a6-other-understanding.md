@@ -87,5 +87,5 @@ Permission prompts: none, by design of the rehearsal.
 
 | # | Applies to | What to change | Evidence | Issue |
 | --- | --- | --- | --- | --- |
-| 1 | Skill step 7 | Write the sentence for the researcher to them, with "you" for the researcher. | Flow 6 and 7 | none yet |
-| 2 | `AGENTS.md` | When the agent offers an alternative to a request against a check, say in one sentence why the alternative does not go against it. | Flow 2; maker reflection | none yet |
+| 1 | Skill step 7 | Write the sentence for the researcher to them, with "you" for the researcher. | Flow 6 and 7 | #112 |
+| 2 | `AGENTS.md` | When the agent offers an alternative to a request against a check, say in one sentence why the alternative does not go against it. | Flow 2; maker reflection | #111 |

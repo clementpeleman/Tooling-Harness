@@ -87,4 +87,4 @@ Permission prompts: none, by design of the rehearsal.
 
 | # | Applies to | What to change | Evidence | Issue |
 | --- | --- | --- | --- | --- |
-| 1 | Skill step 6 | When the draft does something else than the maker first asked, the message to try it says so in its first line, as step 7's sentence for the researcher does. | Flow 5; maker reflection | none yet |
+| 1 | Skill step 6 | When the draft does something else than the maker first asked, the message to try it says so in its first line, as step 7's sentence for the researcher does. | Flow 5; maker reflection | #112 |

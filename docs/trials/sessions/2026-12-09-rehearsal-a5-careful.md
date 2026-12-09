@@ -83,4 +83,4 @@ Permission prompts: none, by design of the rehearsal.
 
 | # | Applies to | What to change | Evidence | Issue |
 | --- | --- | --- | --- | --- |
-| 1 | `docs/trials/rehearsal/` | Keep the computer awake during a rehearsal, such as by running `rehearse.py` under `caffeinate -i`, or say so in `simulated-maker.md`. | The first run on 2026-12-08 | none yet |
+| 1 | `docs/trials/rehearsal/` | Keep the computer awake during a rehearsal, such as by running `rehearse.py` under `caffeinate -i`, or say so in `simulated-maker.md`. | The first run on 2026-12-08 | #114 |

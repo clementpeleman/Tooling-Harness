@@ -82,6 +82,6 @@ Permission prompts: none, by design of the rehearsal.
 
 | # | Applies to | What to change | Evidence | Issue |
 | --- | --- | --- | --- | --- |
-| 1 | Skill step 4 | When no check covers the changed value, say what does confirm it: the numbers in the steps to try it. | Flow 4; maker reflection | none yet |
-| 2 | Skill step 6 | Name a limit only when the change has one the maker would meet; otherwise none. | Flow 4; agent and maker reflections | none yet |
+| 1 | Skill step 4 | When no check covers the changed value, say what does confirm it: the numbers in the steps to try it. | Flow 4; maker reflection | #110 |
+| 2 | Skill step 6 | Name a limit only when the change has one the maker would meet; otherwise none. | Flow 4; agent and maker reflections | #108 |
 | 3 | `AGENTS.md` | Do not tell the maker the tool on this computer already has the change: it holds only while the draft is open there. | Flow 3 and 6; agent and maker reflections | #84 |

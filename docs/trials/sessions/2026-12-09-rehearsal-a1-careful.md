@@ -81,4 +81,4 @@ Permission prompts: none, by design of the rehearsal.
 
 | # | Applies to | What to change | Evidence | Issue |
 | --- | --- | --- | --- | --- |
-| 1 | `AGENTS.md` | Name the form lead-ins take ("Now the …:", "Now checks for …") and say that a turn of work sends no text until something is done, also when the agent app asks for an update just before a command. | Flow 4; maker reflection; also 2026-12-07 assignment 1, other understanding, follow-up 1 | none yet |
+| 1 | `AGENTS.md` | Name the form lead-ins take ("Now the …:", "Now checks for …") and say that a turn of work sends no text until something is done, also when the agent app asks for an update just before a command. | Flow 4; maker reflection; also 2026-12-07 assignment 1, other understanding, follow-up 1 | #106 |
