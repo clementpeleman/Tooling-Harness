@@ -19,7 +19,7 @@ This run checks how the agent explains the checks after measurement-file-demo PR
 | Permission mode and pre-allowed commands | `acceptEdits`; the script's 11 rules plus 11 from the demo tool's `.claude/settings.json`; `gh`, a push to `main`, a force push and web access always refused |
 | Transcript or recording | [2026-12-07-rehearsal-a2-careful-run2-transcript.md](2026-12-07-rehearsal-a2-careful-run2-transcript.md), as `rehearse.py` wrote it. A search for `/private`, `/Users`, `claude-501` and `.claude/projects` finds nothing; the user name appears only in the public link to the demo tool on GitHub. |
 
-## Assignment 2: Fix a bug: missing values
+## Assignment 2: Fix a bug
 
 | | |
 | --- | --- |
