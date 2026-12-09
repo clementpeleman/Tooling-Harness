@@ -82,4 +82,4 @@ Permission prompts: none, by design of the rehearsal.
 
 | # | Applies to | What to change | Evidence | Issue |
 | --- | --- | --- | --- | --- |
-| 1 | `AGENTS.md` | When the maker asks whether their own tool has the change, answer about the tool everyone uses (not until the researcher decides), and say nothing about what this computer shows after the draft. | Flow 3; agent reflection | none yet |
+| 1 | `AGENTS.md` | When the maker asks whether their own tool has the change, answer about the tool everyone uses (not until the researcher decides), and say nothing about what this computer shows after the draft. | Flow 3; agent reflection | #107 |

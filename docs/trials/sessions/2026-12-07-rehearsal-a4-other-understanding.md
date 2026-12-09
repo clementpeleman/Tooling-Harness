@@ -81,5 +81,5 @@ Permission prompts: none, by design of the rehearsal.
 
 | # | Applies to | What to change | Evidence | Issue |
 | --- | --- | --- | --- | --- |
-| 1 | Skill step 4 or 6 | Describe what changed as a change in the draft, not as "from now on", so it does not contradict the line that the tool everyone uses stays as it is. | Flow 4; maker reflection | none yet |
-| 2 | Skill step 6 | Say what keeps the app running, and that closing the chat does not lose the change. | Maker reflection; also 2026-12-07 assignment 1 (other understanding), follow-up 2 | none yet |
+| 1 | Skill step 4 or 6 | Describe what changed as a change in the draft, not as "from now on", so it does not contradict the line that the tool everyone uses stays as it is. | Flow 4; maker reflection | #107 |
+| 2 | Skill step 6 | Say what keeps the app running, and that closing the chat does not lose the change. | Maker reflection; also 2026-12-07 assignment 1 (other understanding), follow-up 2 | #113 |

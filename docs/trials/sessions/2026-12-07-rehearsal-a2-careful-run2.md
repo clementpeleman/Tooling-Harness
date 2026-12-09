@@ -82,4 +82,4 @@ Permission prompts: none, by design of the rehearsal.
 
 | # | Applies to | What to change | Evidence | Issue |
 | --- | --- | --- | --- | --- |
-| 1 | `AGENTS.md` | Use one name for each version with the maker, such as "the draft with your change" and "the tool everyone uses". | Flow 3 and 4; maker reflection | none yet |
+| 1 | `AGENTS.md` | Use one name for each version with the maker, such as "the draft with your change" and "the tool everyone uses". | Flow 3 and 4; maker reflection | #107 |

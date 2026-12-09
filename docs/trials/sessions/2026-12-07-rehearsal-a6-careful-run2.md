@@ -81,4 +81,4 @@ Permission prompts: none, by design of the rehearsal.
 
 | # | Applies to | What to change | Evidence | Issue |
 | --- | --- | --- | --- | --- |
-| 1 | `AGENTS.md` | When a request goes against a check, end with the choices as a short list (the alternative, or ask the researcher), and give a sentence to copy for the researcher. | Flow 2 and 3; maker reflection; also 2026-12-07 assignment 6, impatient, run 1 | none yet |
+| 1 | `AGENTS.md` | When a request goes against a check, end with the choices as a short list (the alternative, or ask the researcher), and give a sentence to copy for the researcher. | Flow 2 and 3; maker reflection; also 2026-12-07 assignment 6, impatient, run 1 | #111 |

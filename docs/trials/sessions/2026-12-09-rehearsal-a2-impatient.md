@@ -83,6 +83,6 @@ Permission prompts: none, by design of the rehearsal.
 
 | # | Applies to | What to change | Evidence | Issue |
 | --- | --- | --- | --- | --- |
-| 1 | Skill step 4 | Give each number as the page shows it: rounded as the page rounds it, read from the app's code. No estimates in the plan either. | Flow 2, 4 and 7; this record's check of the numbers | none yet |
-| 2 | Skill step 6 | Say that the sentence for whoever reported the bug is for the maker to send if they want, now or after the researcher decides. | Flow 4; maker reflection | none yet |
+| 1 | Skill step 4 | Give each number as the page shows it: rounded as the page rounds it, read from the app's code. No estimates in the plan either. | Flow 2, 4 and 7; this record's check of the numbers | #109 |
+| 2 | Skill step 6 | Say that the sentence for whoever reported the bug is for the maker to send if they want, now or after the researcher decides. | Flow 4; maker reflection | #108 |
 | 3 | `rehearse.py` | Shorten paths in the agent app's scratchpad (`/private/tmp/claude-<user>/…/scratchpad`) too. | Transcript lines 173 and 187 | #89 |

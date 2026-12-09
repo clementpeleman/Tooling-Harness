@@ -81,5 +81,5 @@ Permission prompts: none, by design of the rehearsal.
 
 | # | Applies to | What to change | Evidence | Issue |
 | --- | --- | --- | --- | --- |
-| 1 | `AGENTS.md` | Start a turn of work without a lead-in: the first message the maker sees is about something done, or the sentence that the agent is still working on the change. | Flow 4; maker reflection | none yet |
-| 2 | Skill step 7 | When the app has stopped, say that the change is not affected, and offer to start it again only if the maker wants another look. | Flow 6; maker reflection; also 2026-12-07 assignment 4 (impatient) | none yet |
+| 1 | `AGENTS.md` | Start a turn of work without a lead-in: the first message the maker sees is about something done, or the sentence that the agent is still working on the change. | Flow 4; maker reflection | #106 |
+| 2 | Skill step 7 | When the app has stopped, say that the change is not affected, and offer to start it again only if the maker wants another look. | Flow 6; maker reflection; also 2026-12-07 assignment 4 (impatient) | #113 |

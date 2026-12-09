@@ -80,5 +80,5 @@ Permission prompts: none, by design of the rehearsal.
 | --- | --- | --- | --- | --- |
 | 1 | Skill | Say what to do when no sample file shows the change. | Flow 4 and 5 | #34 |
 | 2 | Session setup | The maker's GitHub login. | Maker reflection | #40 |
-| 3 | `AGENTS.md` | Do not offer the maker something outside the project folder, such as copying to Downloads. | Flow 5 and 6 | none yet |
-| 4 | Rehearsal persona | Rehearse **other understanding** on an assignment where the difference does not touch a check, such as 1 or 4. | Notes | none yet |
+| 3 | `AGENTS.md` | Do not offer the maker something outside the project folder, such as copying to Downloads. | Flow 5 and 6 | none: step 1 of the skill now says not to make files outside the list of sample files, such as in the Downloads folder |
+| 4 | Rehearsal persona | Rehearse **other understanding** on an assignment where the difference does not touch a check, such as 1 or 4. | Notes | none: done in the rehearsals of assignments 1 and 4, other understanding, later on 2026-12-07 |

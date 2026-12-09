@@ -83,6 +83,6 @@ Permission prompts: none, by design of the rehearsal.
 
 | # | Applies to | What to change | Evidence | Issue |
 | --- | --- | --- | --- | --- |
-| 1 | Skill step 6 | The line about the other steps says they are optional: the first steps are enough to judge whether it does what was asked. | Flow 4; maker reflection | none yet |
-| 2 | Skill step 6 | With a limit, say whether the sample file shows it, and what the maker does if they meet it. | Flow 4; maker reflection | none yet |
-| 3 | `AGENTS.md` | Within the turn that ends with the result, leave out updates that the result repeats. | Flow 4; maker reflection | none yet |
+| 1 | Skill step 6 | The line about the other steps says they are optional: the first steps are enough to judge whether it does what was asked. | Flow 4; maker reflection | #108 |
+| 2 | Skill step 6 | With a limit, say whether the sample file shows it, and what the maker does if they meet it. | Flow 4; maker reflection | #108 |
+| 3 | `AGENTS.md` | Within the turn that ends with the result, leave out updates that the result repeats. | Flow 4; maker reflection | #106 |
