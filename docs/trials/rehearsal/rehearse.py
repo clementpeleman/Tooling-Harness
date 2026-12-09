@@ -17,6 +17,7 @@ import argparse
 import json
 import os
 import re
+import shutil
 import signal
 import subprocess
 import threading
@@ -487,6 +488,18 @@ def write_transcript(
     )
 
 
+def keep_awake() -> None:
+    """Keep the computer from going to sleep until this script ends (#114).
+
+    A rehearsal runs for minutes without input. If the computer sleeps during
+    the agent's turn, the agent app's error reaches the simulated maker and
+    the run is spoiled. `caffeinate -w` ends by itself when this process ends,
+    also after a crash. Only macOS has `caffeinate`; elsewhere this does nothing.
+    """
+    if shutil.which("caffeinate"):
+        subprocess.Popen(["caffeinate", "-i", "-w", str(os.getpid())])
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument(
@@ -502,6 +515,7 @@ def main() -> None:
     parser.add_argument("--agent-model", default="opus")
     parser.add_argument("--max-turns", type=int, default=12)
     args = parser.parse_args()
+    keep_awake()
 
     today = datetime.now().strftime("%Y-%m-%d")
     folder = (
