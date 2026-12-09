@@ -409,7 +409,9 @@ def without_private_paths(text: str, demo: Path) -> str:
     `<rehearsal folder>`, also when written as `/tmp/…` where macOS resolves
     it to `/private/tmp/…`. Output the agent app keeps of a tool or a task
     becomes `<agent tool output>` or `<agent task output>`: its path holds
-    the rehearsal folder, encoded. The home folder becomes `~`.
+    the rehearsal folder, encoded. A file the agent writes to the agent app's
+    scratchpad under `/tmp/claude-<user>/…/scratchpad` becomes
+    `<agent scratchpad>/…`. The home folder becomes `~`.
     """
     home = rf"(?:{re.escape(str(Path.home()))}|~)"
     text = re.sub(
@@ -429,6 +431,12 @@ def without_private_paths(text: str, demo: Path) -> str:
             spellings.add(str(folder).removeprefix("/private"))
         for spelling in sorted(spellings, key=len, reverse=True):
             text = text.replace(f"{spelling}/", f"{name}/").replace(spelling, name)
+    # After the rehearsal folder, which may itself lie in a scratchpad.
+    text = re.sub(
+        r"/(?:private/)?tmp/claude-\d+/[^/\s`\"']+/[^/\s`\"']+/scratchpad",
+        "<agent scratchpad>",
+        text,
+    )
     return text.replace(str(Path.home()), "~")
 
 
