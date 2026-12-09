@@ -1,5 +1,8 @@
 # Observation protocol
 
+> [!NOTE]
+> **Parked for V1 (2026-12-09):** This protocol belonged to the Phase 1 guided-maker trial track, which is now paused ([ADR-0003](../adr/0003-one-flow-over-two-maker-routes.md)). Kept as historical reference for the logs in [sessions/](sessions/).
+
 A template to fill in for every trial session: one session block, then one assignment block per assignment the maker worked on. Copy this file to `docs/trials/sessions/<date>-<maker>-a<numbers>.md` and fill it in during and right after the session.
 
 Write down what happened, and keep it apart from what you think it means: interpretations go under **Notes** and **Follow-ups**. Findings from a dress rehearsal with a simulated maker are hypotheses, not observations of real makers. Keep them in their own session files and say so in the session block.

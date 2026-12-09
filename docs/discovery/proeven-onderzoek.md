@@ -1,5 +1,8 @@
 # Voorbereiding van de twee proeven
 
+> [!NOTE]
+> **Geparkeerd voor V1 (9 december 2026):** De begeleide SSH-proef en de generale repetities met gesimuleerde makers zijn stopgezet ten gunste van een kant-en-klaar deel-, scan- en samenwerkingsplatform. Dit onderzoek blijft bewaard als referentie; zie [ADR-0003](../adr/0003-one-flow-over-two-maker-routes.md).
+
 Onderzocht op 29 november 2026, als voorbereiding op de proeven in [Bouwomgevingen en twee instaproutes](bouwomgevingen-onderzoek.md#volgende-proeven). Begrippen volgen de [woordenlijst](../../GLOSSARY.md). Er is niets geïnstalleerd of getest. Claude Desktop en de bijbehorende documentatie veranderen snel, dus versienummers en voorwaarden moeten vlak voor de proef opnieuw gecontroleerd worden.
 
 Elke bewering heeft een bron. **Feit** betekent een primaire bron: officiële documentatie, voorwaarden, een paper of een issue in de officiële repository. **Praktijk** betekent een anekdote uit een openbaar verslag (Reddit, YouTube, blog); dat zijn losse ervaringen, geen metingen. **Afweging** is onze eigen inschatting.

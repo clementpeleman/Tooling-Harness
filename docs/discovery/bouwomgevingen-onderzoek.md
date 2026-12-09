@@ -1,5 +1,8 @@
 # Bouwomgevingen en twee instaproutes
 
+> [!NOTE]
+> **Geparkeerd voor V1 (9 december 2026):** De splitsing in twee instaproutes, zelfgehoste bouwomgevingen (VM's, Coder, Eclipse Che), "Open in Claude" SSH-links en de bijbehorende Fase 1-proef zijn geparkeerd. Dit document blijft bewaard als achtergrondonderzoek; zie [ADR-0001](../adr/0001-turnkey-tool-hub-over-open-slots.md) en [ADR-0003](../adr/0003-one-flow-over-two-maker-routes.md).
+
 Onderzocht op 28 november 2026. Gebaseerd op primaire documentatie en de bevestigde behoeften in [de persona's](personas.md). Dit is een verkenning, geen architectuurbesluit of implementatieplan. Sindsdien is alleen Claude gekozen als eerste agentleverancier voor de begeleide route; voor de werkruimtes is geen leverancier gekozen. Er is niets geïnstalleerd of op de bedrijfsomgeving getest.
 
 ## Uitkomst

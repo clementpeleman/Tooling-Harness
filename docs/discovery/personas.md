@@ -1,5 +1,8 @@
 # Persona's voor het delen van interne tools
 
+> [!NOTE]
+> **Status (9 december 2026):** De vijf persona's blijven bruikbare achtergrondcontext. De productrichting in *Bevestigd vertrekpunt* is sindsdien aangescherpt: de splitsing in twee instaproutes (*eigen* vs. *begeleid*), de "doos met open plaatsen" en beheerde werkruimtes met SSH-links zijn geparkeerd voor V1. Zie [README.md](../../README.md) en [docs/adr/](../adr/) voor de actuele koers.
+
 Uitgewerkt op 27 november 2026; bijgewerkt op 28 november 2026. Werkdocument voor de verkenning van het productidee.
 
 Deze persona's beschrijven mensen, hun werk en hun behoeften. Bevestigde productafspraken zijn afzonderlijk opgenomen; een concrete distributievorm, architectuur en eerste versie zijn nog niet gekozen. Een webapp, executable, CLI, gedeeld platform en stagingomgeving blijven mogelijke oplossingen. De genoemde tools zijn cases om het denken concreet te maken, geen verplichte productscope.

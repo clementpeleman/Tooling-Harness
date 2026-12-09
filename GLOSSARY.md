@@ -1,6 +1,6 @@
 # Interne tools delen
 
-Werknemers van een bedrijf bouwen tools voor hun werk en willen die beschikbaar maken voor collega's. Het **Toolplatform** is bedoeld voor elk bedrijf waar vakexperts met AI tools bouwen. Centraal aangeboden tools en lokaal offlinegebruik zijn verkende gebruikssituaties; ze leggen de productscope nog niet vast.
+Werknemers van een bedrijf bouwen tools met AI voor hun werk en willen die gecontroleerd delen met collega's. Het **Toolplatform** is de gedeelde bedrijfsomgeving voor het scannen, uitproberen, vrijgeven, vinden, onderhouden en samen verbeteren van die **Tools**. Centraal aangeboden tools en lokaal offlinegebruik zijn gebruiksvormen die het platform kan ondersteunen.
 
 ## Language
 
@@ -18,22 +18,20 @@ De gezamenlijke ingang waar collega's bewust voor gebruik gedeelde **Tools** kun
 Een **Tool** uit het actieve **Tooloverzicht** halen met behoud van code, documentatie en geschiedenis. Dit blokkeert op zichzelf niet het uitvoeren van de tool door bestaande **Gebruikers**.
 
 **Maker**:
-Een werknemer die vanuit kennis van het werkprobleem een **Tool** bouwt of aanpast, bijvoorbeeld met hulp van AI, om die met collega's te delen.
-
-**Eigen werkwijze**:
-De instaproute waarbij een **Maker** de bestaande AI-codingaanpak behoudt en het **Toolplatform** vooral gebruikt om een tool volgens de bedrijfsafspraken beschikbaar te maken en te delen.
-
-**Begeleide werkwijze**:
-De instaproute waarbij een **Maker** in een door de **Bedrijfsinrichting** klaargezette omgeving werkt en vooral door een coding-agent begeleid wordt bij het ontwikkelen en delen van een **Tool**.
+Een werknemer die vanuit kennis van het werkprobleem een **Tool** bouwt of aanpast, bijvoorbeeld met hulp van een AI-coding-agent, om die met collega's te delen.
 
 **Gebruiker**:
-Een collega die een **Tool** gebruikt voor het werk. Dezelfde persoon kan voor een andere tool **Maker** zijn.
+Een collega die een **Tool** gebruikt voor het werk, problemen meldt of een **Suggestie** doet. Dezelfde persoon kan voor een andere tool **Maker** zijn.
 
 **Bijdragende maker**:
 Een **Maker** die een bestaande **Tool** van een collega uitbreidt of aanpast. Een bijdrage betekent niet automatisch dat die persoon het onderhoud overneemt.
 
 **Bedrijfsinrichting**:
-De door een organisatie ingerichte afspraken en gedeelde voorzieningen waarbinnen **Makers** tools bouwen en delen. Hiermee kiest het bedrijf zelf wat het **Toolplatform** gebruikt voor onder meer identiteit, codeopslag, werkruimtes en uitvoering.
+De afspraken en koppelingen van een organisatie binnen het **Toolplatform**, zoals bedrijfslogin, toegangsbeleid, scanregels en een eventuele koppeling met eigen codeopslag.
+
+**Controlepoort**:
+Het geheel van automatische controles en beveiligingsscans waaraan een **Conceptversie** moet voldoen voordat een bevoegde **Maker** die kan **vrijgeven**.
+_Avoid_: Pipeline, CI-check (als naam voor de hele poort)
 
 **Toolverantwoordelijke**:
 De persoon of het team dat aanspreekbaar is voor de continuïteit van een gedeelde **Tool** en zo nodig opvolging organiseert. Deze rol is niet hetzelfde als de **Maker** van iedere wijziging en houdt geen exclusief recht op vrijgave in.
@@ -42,12 +40,16 @@ De persoon of het team dat aanspreekbaar is voor de continuïteit van een gedeel
 De bevoegdheden die een persoon of team voor een specifieke **Tool** heeft, zoals gebruiken of bijdragen. Een **Maker** kan daardoor bij een andere tool alleen **Gebruiker** zijn.
 
 **Conceptversie**:
-Een versie van een **Tool** die een **Maker** of coding-agent klaarzet om uit te proberen. Ze is nog niet **vrijgegeven** en staat niet in het **Tooloverzicht**. Kort: concept.
+Een versie van een **Tool** die een **Maker** of coding-agent aanlevert om via de **Controlepoort** te controleren en uit te proberen. Ze is nog niet **vrijgegeven** en staat niet in het **Tooloverzicht**. Kort: concept.
 _Avoid_: Proefversie, staging, preview
 
 **Vrijgeven**:
-De bewuste handeling waarmee een bevoegde **Maker** een versie van een **Tool** beschikbaar stelt aan **Gebruikers**. Een coding-agent geeft nooit zelf vrij.
+De bewuste handeling waarmee een bevoegde **Maker** een goedgekeurde **Conceptversie** van een **Tool** beschikbaar stelt aan **Gebruikers**. Een coding-agent geeft nooit zelf vrij.
 _Avoid_: Publiceren, deployen (als naam voor deze handeling)
+
+**Suggestie**:
+Een verbetervoorstel of melding van een **Gebruiker** bij een gedeelde **Tool**, dat een **Maker** of **Bijdragende maker** kan oppakken voor een volgende versie.
+_Avoid_: Ticket, feature request
 
 **Offlinegebruik**:
 Het gebruiken van een lokaal beschikbare **Tool** zonder internetverbinding. Een verbinding met apparatuur op het lokale netwerk kan daarbij wel beschikbaar zijn.

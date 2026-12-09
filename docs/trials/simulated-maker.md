@@ -1,5 +1,8 @@
 # Dress rehearsal with a simulated maker
 
+> [!NOTE]
+> **Parked for V1 (2026-12-09):** Simulated-maker dress rehearsals are paused after 22 runs ([ADR-0003](../adr/0003-one-flow-over-two-maker-routes.md)). Kept as historical reference and reusable harness if needed later.
+
 Before real makers try an assignment, a simulated maker rehearses it. A persona agent plays a beginning maker and talks to the coding agent in a fresh copy of the demo tool, through text only. This tests the assignments, `AGENTS.md`, the skill `prepare-draft-version` and the checks. It does not test how real people understand dialogs, the interface or the result. The research behind this choice is in [proeven-onderzoek.md, section 1](../discovery/proeven-onderzoek.md) (Dutch).
 
 ## What a rehearsal can and cannot show
