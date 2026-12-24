@@ -1,0 +1,115 @@
+/* ==========================================================================
+   Tooling Harness — Variant A (De Index-snede) · Crisp Alabaster Tokens
+   Name-agnostic visual signature: 45° precision chamfer + parallel hairline.
+   ========================================================================== */
+
+:root {
+  /* Surfaces — Crisp Alabaster (Light) */
+  --bg-canvas: #fcfcfd;
+  --bg-sidebar: #f4f5f7;
+  --bg-surface: #ffffff;
+  --bg-active: #e9ecf1;
+  --bg-badge: #f2f4f7;
+  --bg-brand-dark: #14171f;
+
+  /* Borders */
+  --border: #e4e7ec;
+  --border-strong: #d3d8e2;
+
+  /* Ink */
+  --ink: #14171f;
+  --ink-muted: #5a6270;
+  --ink-faint: #858e9e;
+  --ink-subtle: #9aa2b1;
+
+  /* Accents */
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #e8f0fe;
+  --accent-edge: #9dbdf5;
+  --accent-on-dark: #4f8ff0;
+  --signal: #c25e28;
+
+  /* Brand mark */
+  --mark-bg: #14171f;
+  --mark-fg: #fcfcfd;
+
+  /* Tool chamfer tile palettes (Fill / 45° Edge / Icon) */
+  --tile-blue-bg: #e8f0fe;
+  --tile-blue-edge: #9dbdf5;
+  --tile-blue-ink: #2563eb;
+
+  --tile-sage-bg: #eaf3ee;
+  --tile-sage-edge: #a4cbb6;
+  --tile-sage-ink: #4d785b;
+
+  --tile-sand-bg: #fbf2e1;
+  --tile-sand-edge: #dfc08a;
+  --tile-sand-ink: #92773b;
+
+  --tile-mint-bg: #e6f4ec;
+  --tile-mint-edge: #9bc9b0;
+  --tile-mint-ink: #4d785b;
+
+  --tile-lavender-bg: #f1ecfb;
+  --tile-lavender-edge: #c1b1ea;
+  --tile-lavender-ink: #80649c;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Radii (non-signature controls stay crisp & standard) */
+  --radius-sm: 4px;
+  --radius-md: 5px;
+  --radius-lg: 6px;
+}
+
+/* Matching Graphite Dark Mode */
+[data-theme='dark'] {
+  --bg-canvas: #111317;
+  --bg-sidebar: #17191f;
+  --bg-surface: #1a1d24;
+  --bg-active: #232730;
+  --bg-badge: #1e222b;
+  --bg-brand-dark: #1a1d24;
+
+  --border: #272b35;
+  --border-strong: #353b49;
+
+  --ink: #f2f4f8;
+  --ink-muted: #9098a8;
+  --ink-faint: #6f7787;
+  --ink-subtle: #596070;
+
+  --accent: #4f8ff0;
+  --accent-hover: #3b7ee6;
+  --accent-soft: #1a2538;
+  --accent-edge: #4776b8;
+  --accent-on-dark: #6ba1f5;
+  --signal: #e08b55;
+
+  --mark-bg: #f2f4f8;
+  --mark-fg: #111317;
+
+  --tile-blue-bg: #1a2538;
+  --tile-blue-edge: #4776b8;
+  --tile-blue-ink: #7bb0fa;
+
+  --tile-sage-bg: #1c2924;
+  --tile-sage-edge: #467461;
+  --tile-sage-ink: #82c3a7;
+
+  --tile-sand-bg: #2a251b;
+  --tile-sand-edge: #7a6741;
+  --tile-sand-ink: #d6b97d;
+
+  --tile-mint-bg: #1a2a23;
+  --tile-mint-edge: #427860;
+  --tile-mint-ink: #7ec7a6;
+
+  --tile-lavender-bg: #262033;
+  --tile-lavender-edge: #6f5a99;
+  --tile-lavender-ink: #bfa8e8;
+}

@@ -2,3 +2,6 @@
 # Keep only the filled-in protocol and the transcript, in docs/trials/sessions/.
 rehearsal-*/
 __pycache__/
+node_modules/
+web/dist/
+
