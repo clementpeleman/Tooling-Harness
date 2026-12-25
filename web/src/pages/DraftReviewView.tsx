@@ -13,12 +13,10 @@ import {
   ShieldAlert,
   ShieldCheck,
 } from 'lucide-react';
-import { ChamferTile } from '../components/signature/ChamferTile';
-import { SectionAnchorRule } from '../components/signature/SectionAnchorRule';
+import { ToolTile } from '../components/ToolTile';
 import { MEASUREMENT_TOOL_TEMPLATE } from '../data/tools';
 
 export interface DraftReviewViewProps {
-  serifTitles: boolean;
   isReleased: boolean;
   itRiskApproved: boolean;
   onApproveItRisk: () => void;
@@ -41,86 +39,86 @@ interface GateCheckRow {
 const GATE_CHECKS: Record<GateScenario, GateCheckRow[]> = {
   passed: [
     {
-      stage: 'Secrets',
+      stage: 'Secrets scan',
       tool: 'Gitleaks',
       status: 'pass',
       summary:
         'No API keys, passwords, or tokens found in submitted files. (.env and .venv/ excluded before upload.)',
     },
     {
-      stage: 'Dependencies',
+      stage: 'Dependency vulnerabilities',
       tool: 'OSV-Scanner',
       status: 'pass',
-      summary: 'All 14 Python packages in uv.lock have no blocking vulnerabilities.',
+      summary: 'All 14 Python packages in uv.lock passed offline vulnerability checks.',
     },
     {
-      stage: 'Static security & scope',
+      stage: 'Static security & declared scope',
       tool: 'Ruff & Opengrep',
       status: 'pass',
       summary:
         'No unsafe shell execution or new outbound domains; stays within already-approved isolated scope.',
     },
     {
-      stage: 'Smoke check',
+      stage: 'Container smoke check',
       tool: 'HTTP probe & AppTest',
       status: 'pass',
       summary:
-        'App started in isolated container on clean sample /data and rendered valid.csv and semicolon.csv without errors.',
+        'App booted on isolated sample /data and rendered valid.csv and semicolon.csv without errors.',
     },
   ],
   it_approval: [
     {
-      stage: 'Secrets',
+      stage: 'Secrets scan',
       tool: 'Gitleaks',
       status: 'pass',
-      summary: 'No hardcoded credentials found; uses platform secretless proxy declaration.',
+      summary: 'No hardcoded credentials found in repository files.',
     },
     {
-      stage: 'Dependencies',
+      stage: 'Dependency vulnerabilities',
       tool: 'OSV-Scanner',
       status: 'pass',
-      summary: 'All 14 Python packages in uv.lock have no blocking vulnerabilities.',
+      summary: 'All 14 Python packages in uv.lock passed offline vulnerability checks.',
     },
     {
-      stage: 'Static security & scope',
+      stage: 'Static security & declared scope',
       tool: 'Ruff & Opengrep',
       status: 'warn',
       summary:
-        'New capability declared in tool.toml: persistent /data storage (SQLite) — requires one-time IT approval before first Release.',
+        'New capability declared in tool.toml: persistent /data storage (SQLite). Requires one-time IT approval before first Release.',
     },
     {
-      stage: 'Smoke check',
+      stage: 'Container smoke check',
       tool: 'HTTP probe & AppTest',
       status: 'pass',
       summary:
-        'App started on isolated sample /data (never touches live production data) and passed all checks.',
+        'App booted on clean sample /data (never touches live production data) and passed all checks.',
     },
   ],
   blocked: [
     {
-      stage: 'Secrets',
+      stage: 'Secrets scan',
       tool: 'Gitleaks',
       status: 'block',
       summary:
-        'Hardcoded API token found in measurements/export.py (line 14). Use the secretless proxy instead of keys in code.',
+        'Hardcoded API token found in measurements/export.py (line 14). Route external calls through the secretless proxy instead.',
       agentPrompt:
         'Gate blocked (Secrets): remove the hardcoded token in measurements/export.py:14. Keep real credentials out of the repository and use sample data only.',
     },
     {
-      stage: 'Dependencies',
+      stage: 'Dependency vulnerabilities',
       tool: 'OSV-Scanner',
       status: 'pass',
       summary: 'No malware or fixable high-severity vulnerabilities found.',
     },
     {
-      stage: 'Static security & scope',
+      stage: 'Static security & declared scope',
       tool: 'Ruff & Opengrep',
       status: 'warn',
       summary:
         'Advisory: raw outbound HTTP call detected in measurements/export.py. Direct internet egress is blocked by default.',
     },
     {
-      stage: 'Smoke check',
+      stage: 'Container smoke check',
       tool: 'HTTP probe & AppTest',
       status: 'block',
       summary:
@@ -132,7 +130,6 @@ const GATE_CHECKS: Record<GateScenario, GateCheckRow[]> = {
 };
 
 export const DraftReviewView: React.FC<DraftReviewViewProps> = ({
-  serifTitles,
   isReleased,
   itRiskApproved,
   onApproveItRisk,
@@ -165,86 +162,110 @@ export const DraftReviewView: React.FC<DraftReviewViewProps> = ({
   };
 
   return (
-    <div className="mx-auto w-full max-w-[1032px] px-6 sm:px-12 lg:px-16 pt-[54px] pb-14 flex flex-col gap-7">
+    <div className="view-settle mx-auto w-full max-w-[1100px] px-5 sm:px-9 lg:px-12 pt-8 pb-14 flex flex-col gap-6">
       {/* Header */}
-      <div className="flex flex-col gap-2.5">
-        <p className="text-[12px] leading-[1.45] text-[var(--ink-muted)]">
-          Workspace <span className="mx-1 text-[var(--ink-subtle)]">/</span> Draft version review
-        </p>
-
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
-            <ChamferTile tone="blue" size={36} cut={8} radius={5}>
-              <ShieldCheck size={19} strokeWidth={1.75} />
-            </ChamferTile>
-            <h1
-              className={`text-[30px] font-semibold leading-[1.2] tracking-[-0.02em] text-[var(--ink)] ${
-                serifTitles ? 'font-heading-serif' : ''
-              }`}
-            >
-              Draft version review
-            </h1>
-          </div>
-
-          {/* Calm 3-state toggle to demonstrate everyday update, one-time IT approval, and Gate block */}
-          {!isReleased && (
-            <div className="inline-flex flex-wrap items-center rounded-[5px] border border-[var(--border)] bg-[var(--bg-sidebar)] p-0.5 text-[12px]">
-              <button
-                type="button"
-                onClick={() => setScenario('passed')}
-                className={`rounded-[4px] px-2.5 py-1.5 transition-colors cursor-pointer ${
-                  scenario === 'passed'
-                    ? 'bg-[var(--bg-surface)] font-medium text-[var(--ink)] shadow-xs'
-                    : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
-                }`}
-              >
-                Everyday update
-              </button>
-              <button
-                type="button"
-                onClick={() => setScenario('it_approval')}
-                className={`rounded-[4px] px-2.5 py-1.5 transition-colors cursor-pointer ${
-                  scenario === 'it_approval'
-                    ? 'bg-[var(--bg-surface)] font-medium text-[var(--accent)] shadow-xs'
-                    : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
-                }`}
-              >
-                New tool / IT approval
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setScenario('blocked');
-                  setShowPreview(false);
-                }}
-                className={`rounded-[4px] px-2.5 py-1.5 transition-colors cursor-pointer ${
-                  scenario === 'blocked'
-                    ? 'bg-[var(--bg-surface)] font-medium text-[var(--signal)] shadow-xs'
-                    : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
-                }`}
-              >
-                Gate blocked
-              </button>
-            </div>
-          )}
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="flex flex-col gap-1.5 max-w-[65ch]">
+          <h1 className="text-[28px] font-bold leading-[1.18] tracking-[-0.025em] text-[var(--ink)]">
+            Draft version review
+          </h1>
+          <p className="text-[14px] leading-[1.5] text-[var(--ink-muted)]">
+            Inspect automated Gate checks, approve new storage or connector scope once, and release deliberately to colleagues.
+          </p>
         </div>
 
-        <p className="text-[14px] leading-[1.45] text-[var(--ink-muted)]">
-          Inspect automated Gate checks, verify new storage or connector requests, and release deliberately to colleagues.
-        </p>
+        {!isReleased && (
+          <div className="inline-flex flex-wrap items-center gap-1 rounded-[8px] border border-[var(--border)] bg-[var(--bg-surface)] p-1 text-[12px]">
+            <button
+              type="button"
+              onClick={() => setScenario('passed')}
+              className={`rounded-[6px] px-3 py-1.5 transition-colors cursor-pointer whitespace-nowrap ${
+                scenario === 'passed'
+                  ? 'bg-[var(--bg-active)] font-semibold text-[var(--ink)]'
+                  : 'font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]'
+              }`}
+            >
+              Everyday update
+            </button>
+            <button
+              type="button"
+              onClick={() => setScenario('it_approval')}
+              className={`rounded-[6px] px-3 py-1.5 transition-colors cursor-pointer whitespace-nowrap ${
+                scenario === 'it_approval'
+                  ? 'bg-[var(--accent-soft)] font-semibold text-[var(--accent-ink)]'
+                  : 'font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]'
+              }`}
+            >
+              New tool / IT approval
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setScenario('blocked');
+                setShowPreview(false);
+              }}
+              className={`rounded-[6px] px-3 py-1.5 transition-colors cursor-pointer whitespace-nowrap ${
+                scenario === 'blocked'
+                  ? 'bg-[var(--signal-soft)] font-semibold text-[var(--signal)]'
+                  : 'font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]'
+              }`}
+            >
+              Gate blocked
+            </button>
+          </div>
+        )}
       </div>
 
-      {/* Released confirmation banner */}
+      {/* Signature Move: Connected 4-Stage Clearance Pipeline */}
+      <div className="grid grid-cols-1 sm:grid-cols-4 rounded-[12px] border border-[var(--border)] bg-[var(--bg-surface)] divide-y sm:divide-y-0 sm:divide-x divide-[var(--border)] overflow-hidden text-[12px]">
+        <div className="px-4 py-3 flex items-center justify-between gap-2">
+          <span className="font-semibold text-[var(--ink)]">1. Git intake</span>
+          <span className="font-mono text-[11px] text-[var(--pass)]">draft-042</span>
+        </div>
+        <div className="px-4 py-3 flex items-center justify-between gap-2">
+          <span className="font-semibold text-[var(--ink)]">2. Automated Gate</span>
+          <span
+            className={`text-[12px] font-semibold tabular-nums ${
+              isBlocked ? 'text-[var(--signal)]' : 'text-[var(--pass)]'
+            }`}
+          >
+            {isBlocked ? '2 blocked' : '4/4 passed'}
+          </span>
+        </div>
+        <div className="px-4 py-3 flex items-center justify-between gap-2">
+          <span className="font-semibold text-[var(--ink)]">3. IT risk scope</span>
+          <span
+            className={`text-[12px] font-semibold ${
+              needsItSignoff ? 'text-[var(--accent-ink)]' : 'text-[var(--pass)]'
+            }`}
+          >
+            {needsItSignoff ? 'Pending IT' : 'Approved'}
+          </span>
+        </div>
+        <div className="px-4 py-3 flex items-center justify-between gap-2">
+          <span className="font-semibold text-[var(--ink)]">4. Human Release</span>
+          <span
+            className={`text-[12px] font-medium ${
+              isReleased ? 'font-mono text-[11px] text-[var(--pass)]' : 'text-[var(--ink-faint)]'
+            }`}
+          >
+            {isReleased ? 'v1.0' : 'Awaiting click'}
+          </span>
+        </div>
+      </div>
+
       {isReleased ? (
-        <div className="rounded-[6px] border border-[var(--border)] bg-[var(--bg-surface)] p-6 flex flex-col gap-4">
-          <div className="flex items-start gap-3">
-            <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-[var(--tile-sage-ink)]" />
+        <div className="rounded-[12px] border border-[var(--pass-border)] bg-[var(--bg-surface)] p-6 flex flex-col gap-4">
+          <div className="flex items-start gap-3.5">
+            <ToolTile tone="mint" size={40}>
+              <CheckCircle2 size={20} />
+            </ToolTile>
             <div className="flex flex-col gap-1">
-              <h2 className="text-[16px] font-semibold text-[var(--ink)]">
+              <h2 className="text-[17px] font-semibold text-[var(--ink)]">
                 {MEASUREMENT_TOOL_TEMPLATE.name} v1.0 is now live in the Tool catalog
               </h2>
-              <p className="text-[13px] text-[var(--ink-muted)]">
-                Pre-release /data snapshot saved, registered in the Tool register, and available via Company SSO to Quality Lab &amp; Field Ops.
+              <p className="text-[13px] text-[var(--ink-muted)] max-w-[65ch]">
+                Pre-release /data snapshot saved, added to the NIS2 Tool register, and available via Company SSO to Quality Lab and Field Ops.
               </p>
             </div>
           </div>
@@ -253,7 +274,7 @@ export const DraftReviewView: React.FC<DraftReviewViewProps> = ({
             <button
               type="button"
               onClick={onOpenReleasedTool}
-              className="inline-flex items-center gap-1.5 rounded-[5px] bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-3.5 py-2 text-[12px] font-medium text-white transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-[8px] bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-4 py-2 text-[13px] font-semibold text-white transition-colors cursor-pointer whitespace-nowrap"
             >
               <span>Open Tool page</span>
               <ArrowRight size={14} />
@@ -261,14 +282,14 @@ export const DraftReviewView: React.FC<DraftReviewViewProps> = ({
             <button
               type="button"
               onClick={onOpenCatalog}
-              className="inline-flex items-center gap-1.5 rounded-[5px] border border-[var(--border)] bg-[var(--bg-canvas)] hover:border-[var(--border-strong)] px-3.5 py-2 text-[12px] font-medium text-[var(--ink)] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] px-4 py-2 text-[13px] font-medium text-[var(--ink)] transition-colors cursor-pointer whitespace-nowrap"
             >
               <span>View in Tool catalog</span>
             </button>
             <button
               type="button"
               onClick={onOpenRegister}
-              className="inline-flex items-center gap-1.5 rounded-[5px] border border-[var(--border)] bg-[var(--bg-canvas)] hover:border-[var(--border-strong)] px-3.5 py-2 text-[12px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-[8px] border border-[var(--border)] bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] px-4 py-2 text-[13px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors cursor-pointer whitespace-nowrap"
             >
               <span>View in Tool register</span>
             </button>
@@ -276,38 +297,43 @@ export const DraftReviewView: React.FC<DraftReviewViewProps> = ({
         </div>
       ) : (
         <>
-          {/* Draft metadata card */}
-          <div className="rounded-[6px] border border-[var(--border)] bg-[var(--bg-surface)] p-5 flex flex-col gap-3">
+          {/* Draft Summary Panel */}
+          <div className="rounded-[12px] border border-[var(--border)] bg-[var(--bg-surface)] p-5 flex flex-col gap-3.5">
             <div className="flex flex-wrap items-start justify-between gap-3">
-              <div className="flex flex-col gap-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h2 className="text-[16px] font-semibold text-[var(--ink)]">
-                    {MEASUREMENT_TOOL_TEMPLATE.name}
-                  </h2>
-                  <span className="rounded-[4px] bg-[var(--bg-badge)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink-muted)]">
-                    draft-042
-                  </span>
-                  <span className="rounded-[4px] bg-[var(--bg-badge)] px-2 py-0.5 text-[11px] text-[var(--ink-muted)]">
-                    Not in Tool catalog
-                  </span>
+              <div className="flex items-start gap-3.5 min-w-0">
+                <ToolTile tone="blue" size={40}>
+                  <ShieldCheck size={19} />
+                </ToolTile>
+                <div className="flex flex-col gap-1 min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h2 className="text-[17px] font-semibold text-[var(--ink)]">
+                      {MEASUREMENT_TOOL_TEMPLATE.name}
+                    </h2>
+                    <span className="rounded-[6px] bg-[var(--bg-badge)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink-muted)]">
+                      draft-042
+                    </span>
+                    <span className="rounded-[6px] bg-[var(--bg-badge)] px-2 py-0.5 text-[11px] font-medium text-[var(--ink-muted)]">
+                      Hidden until Release
+                    </span>
+                  </div>
+                  <p className="text-[13px] text-[var(--ink-muted)]">
+                    {MEASUREMENT_TOOL_TEMPLATE.description}
+                  </p>
                 </div>
-                <p className="text-[13px] text-[var(--ink-muted)]">
-                  {MEASUREMENT_TOOL_TEMPLATE.description}
-                </p>
               </div>
 
               {isBlocked ? (
-                <span className="inline-flex items-center gap-1.5 rounded-[4px] border border-[var(--signal)]/30 bg-[var(--signal)]/10 px-2.5 py-1 text-[11px] font-medium text-[var(--signal)]">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--signal-border)] bg-[var(--signal-soft)] px-3 py-1 text-[12px] font-semibold text-[var(--signal)]">
                   <ShieldAlert size={13} />
                   <span>Gate blocked (2 findings)</span>
                 </span>
               ) : needsItSignoff ? (
-                <span className="inline-flex items-center gap-1.5 rounded-[4px] bg-[var(--accent-soft)] px-2.5 py-1 text-[11px] font-medium text-[var(--accent)]">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-3 py-1 text-[12px] font-semibold text-[var(--accent-ink)]">
                   <Lock size={13} />
-                  <span>Awaiting one-time IT approval</span>
+                  <span>Awaiting IT scope approval</span>
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1.5 rounded-[4px] bg-[var(--tile-sage-bg)] px-2.5 py-1 text-[11px] font-medium text-[var(--tile-sage-ink)]">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--pass-border)] bg-[var(--pass-soft)] px-3 py-1 text-[12px] font-semibold text-[var(--pass)]">
                   <CheckCircle2 size={13} />
                   <span>Ready to Release</span>
                 </span>
@@ -318,7 +344,7 @@ export const DraftReviewView: React.FC<DraftReviewViewProps> = ({
               <span className="inline-flex items-center gap-1.5">
                 <GitBranch size={13} className="text-[var(--ink-faint)]" />
                 <span>
-                  CLI/MCP or Git push (<span className="font-mono text-[11px]">refs/drafts/draft-042</span>)
+                  Branch <code className="font-mono text-[11px]">refs/drafts/draft-042</code>
                 </span>
               </span>
               <span className="inline-flex items-center gap-1.5">
@@ -330,31 +356,31 @@ export const DraftReviewView: React.FC<DraftReviewViewProps> = ({
                 <span>Persistent /data (SQLite)</span>
               </span>
               <span>
-                Owner: <strong className="font-medium text-[var(--ink)]">Anouk Vermeulen</strong>
+                Tool owner: <strong className="font-semibold text-[var(--ink)]">Anouk Vermeulen</strong>
               </span>
             </div>
           </div>
 
-          {/* Two-step IT Risk Approval Banner (only when scenario === 'it_approval') */}
+          {/* Step 1 of 2: One-time IT Risk Approval */}
           {scenario === 'it_approval' && (
-            <div className="rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-surface)] p-5 flex flex-wrap items-center justify-between gap-4">
-              <div className="flex flex-col gap-1 max-w-[600px]">
-                <div className="flex items-center gap-2">
-                  <span className="text-[13px] font-semibold text-[var(--ink)]">
-                    Step 1 of 2 · One-time IT risk approval
-                  </span>
+            <div className="rounded-[12px] border border-[var(--accent-border)] bg-[var(--bg-surface)] p-5 flex flex-wrap items-center justify-between gap-4">
+              <div className="flex flex-col gap-1 max-w-[62ch]">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3 className="text-[14px] font-semibold text-[var(--ink)]">
+                    One-time IT scope approval
+                  </h3>
                   {itRiskApproved ? (
-                    <span className="rounded-[4px] bg-[var(--tile-sage-bg)] px-2 py-0.5 text-[11px] font-medium text-[var(--tile-sage-ink)]">
+                    <span className="rounded-full border border-[var(--pass-border)] bg-[var(--pass-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--pass)]">
                       Approved by Koen Maes (IT)
                     </span>
                   ) : (
-                    <span className="rounded-[4px] bg-[var(--accent-soft)] px-2 py-0.5 text-[11px] font-medium text-[var(--accent)]">
+                    <span className="rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent-ink)]">
                       Pending IT Admin
                     </span>
                   )}
                 </div>
-                <p className="text-[12px] text-[var(--ink-muted)]">
-                  First release requests <strong>persistent /data storage (SQLite)</strong> with No personal data and default-deny egress. Once approved, future code updates within this scope will not wait on IT.
+                <p className="text-[13px] text-[var(--ink-muted)]">
+                  First release declares <strong>persistent /data storage (SQLite)</strong> with no personal data and default-deny egress. Future code updates within this scope will not wait on IT.
                 </p>
               </div>
 
@@ -362,7 +388,7 @@ export const DraftReviewView: React.FC<DraftReviewViewProps> = ({
                 <button
                   type="button"
                   onClick={onApproveItRisk}
-                  className="inline-flex items-center gap-1.5 rounded-[5px] border border-[var(--accent)] bg-[var(--accent-soft)] hover:bg-[var(--accent)] hover:text-white px-3.5 py-2 text-[12px] font-medium text-[var(--accent)] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-[8px] bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-4 py-2 text-[13px] font-semibold text-white transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <Check size={14} />
                   <span>Approve as IT Admin</span>
@@ -371,52 +397,46 @@ export const DraftReviewView: React.FC<DraftReviewViewProps> = ({
             </div>
           )}
 
-          {/* Gate Checks */}
-          <div className="flex flex-col">
-            <div className="flex items-center justify-between gap-2.5 pb-2">
-              <div className="flex items-center gap-2.5">
-                <span className="text-[10px] font-medium uppercase tracking-[1px] text-[var(--ink-muted)]">
-                  GATE CHECKS
-                </span>
-                <span className="text-[11px] text-[var(--ink-muted)]">
-                  {isBlocked ? '2 blocking findings' : '4 of 4 passed'}
-                </span>
-              </div>
-              <span className="text-[11px] text-[var(--ink-faint)]">
-                Automated security, scope &amp; smoke scan
+          {/* Automated Gate Checks */}
+          <section className="rounded-[12px] border border-[var(--border)] bg-[var(--bg-surface)] overflow-hidden">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--bg-subtle)] px-5 py-3">
+              <h3 className="text-[14px] font-semibold text-[var(--ink)]">
+                Automated Gate checks
+              </h3>
+              <span className="text-[12px] font-medium text-[var(--ink-muted)] tabular-nums">
+                {isBlocked ? '2 blocking findings' : '4 of 4 passed'}
               </span>
             </div>
-            <SectionAnchorRule accentWidth={64} />
 
             <div className="divide-y divide-[var(--border)]">
               {checks.map((check) => (
-                <div key={check.stage} className="py-4 flex flex-col gap-2">
+                <div key={check.stage} className="px-5 py-4 flex flex-col gap-1.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       {check.status === 'pass' && (
-                        <CheckCircle2 size={15} className="shrink-0 text-[var(--tile-sage-ink)]" />
+                        <CheckCircle2 size={15} className="shrink-0 text-[var(--pass)]" />
                       )}
                       {check.status === 'warn' && (
-                        <AlertTriangle size={15} className="shrink-0 text-[var(--tile-sand-ink)]" />
+                        <AlertTriangle size={15} className="shrink-0 text-[var(--warn)]" />
                       )}
                       {check.status === 'block' && (
                         <ShieldAlert size={15} className="shrink-0 text-[var(--signal)]" />
                       )}
-                      <span className="text-[13px] font-medium text-[var(--ink)]">
+                      <span className="text-[13px] font-semibold text-[var(--ink)]">
                         {check.stage}
                       </span>
-                      <span className="text-[11px] text-[var(--ink-faint)]">
-                        · {check.tool}
+                      <span className="text-[12px] text-[var(--ink-faint)]">
+                        ({check.tool})
                       </span>
                     </div>
 
                     <span
-                      className={`rounded-[4px] px-2 py-0.5 text-[11px] font-medium ${
+                      className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
                         check.status === 'pass'
-                          ? 'bg-[var(--tile-sage-bg)] text-[var(--tile-sage-ink)]'
+                          ? 'border-[var(--pass-border)] bg-[var(--pass-soft)] text-[var(--pass)]'
                           : check.status === 'warn'
-                            ? 'bg-[var(--tile-sand-bg)] text-[var(--tile-sand-ink)]'
-                            : 'bg-[var(--signal)]/10 text-[var(--signal)]'
+                            ? 'border-[var(--warn-border)] bg-[var(--warn-soft)] text-[var(--warn)]'
+                            : 'border-[var(--signal-border)] bg-[var(--signal-soft)] text-[var(--signal)]'
                       }`}
                     >
                       {check.status === 'pass'
@@ -427,7 +447,7 @@ export const DraftReviewView: React.FC<DraftReviewViewProps> = ({
                     </span>
                   </div>
 
-                  <p className="pl-[23px] text-[13px] text-[var(--ink-muted)]">
+                  <p className="pl-[23px] text-[13px] text-[var(--ink-muted)] max-w-[72ch]">
                     {check.summary}
                   </p>
                 </div>
@@ -435,43 +455,43 @@ export const DraftReviewView: React.FC<DraftReviewViewProps> = ({
             </div>
 
             {isBlocked && (
-              <div className="mt-3 rounded-[6px] border border-[var(--border)] bg-[var(--bg-sidebar)] p-4 flex flex-col gap-3">
+              <div className="border-t border-[var(--border)] bg-[var(--bg-subtle)] p-5 flex flex-col gap-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[12px] font-medium text-[var(--ink)]">
+                  <span className="text-[13px] font-semibold text-[var(--ink)]">
                     Plain-language fix prompt for your coding agent
                   </span>
                   <button
                     type="button"
                     onClick={handleCopyPrompt}
-                    className="inline-flex items-center gap-1.5 rounded-[5px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--ink)] hover:border-[var(--accent)] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 text-[12px] font-semibold text-[var(--ink)] hover:border-[var(--accent)] transition-colors cursor-pointer whitespace-nowrap"
                   >
                     {copiedPrompt ? <Check size={13} /> : <Copy size={13} />}
                     <span>{copiedPrompt ? 'Copied' : 'Copy for coding agent'}</span>
                   </button>
                 </div>
-                <pre className="whitespace-pre-wrap rounded-[4px] border border-[var(--border)] bg-[var(--bg-surface)] p-3 font-mono text-[11px] leading-[1.55] text-[var(--ink-muted)]">
+                <pre className="whitespace-pre-wrap rounded-[8px] border border-[var(--border)] bg-[var(--bg-surface)] p-3.5 font-mono text-[12px] leading-[1.55] text-[var(--ink-muted)]">
                   {combinedAgentPrompt}
                 </pre>
               </div>
             )}
-          </div>
+          </section>
 
-          {/* Live Draft Preview (only when Gate passed) */}
+          {/* Isolated Sample Preview */}
           {!isBlocked && (
-            <div className="rounded-[6px] border border-[var(--border)] bg-[var(--bg-surface)] p-5 flex flex-col gap-4">
+            <div className="rounded-[12px] border border-[var(--border)] bg-[var(--bg-surface)] p-5 flex flex-col gap-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-col gap-0.5">
-                  <span className="text-[13px] font-medium text-[var(--ink)]">
+                  <h3 className="text-[14px] font-semibold text-[var(--ink)]">
                     Isolated Draft version preview
-                  </span>
-                  <span className="text-[12px] text-[var(--ink-muted)]">
-                    Runs on clean sample /data (<span className="font-mono text-[11px]">draft-042.preview</span>) — never touches live production data.
-                  </span>
+                  </h3>
+                  <p className="text-[13px] text-[var(--ink-muted)]">
+                    Runs on clean sample <code className="font-mono text-[12px]">/data</code> and never touches live production files.
+                  </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setShowPreview((v) => !v)}
-                  className="inline-flex items-center gap-1.5 rounded-[5px] border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:border-[var(--accent)] px-3 py-2 text-[12px] font-medium text-[var(--ink)] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] px-3.5 py-2 text-[13px] font-semibold text-[var(--ink)] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <Eye size={14} />
                   <span>{showPreview ? 'Hide preview' : 'Try Draft preview'}</span>
@@ -479,22 +499,22 @@ export const DraftReviewView: React.FC<DraftReviewViewProps> = ({
               </div>
 
               {showPreview && (
-                <div className="rounded-[5px] border border-[var(--border)] bg-[var(--bg-canvas)] p-4 flex flex-col gap-3">
+                <div className="rounded-[8px] border border-[var(--border)] bg-[var(--bg-subtle)] p-4 flex flex-col gap-3 overflow-x-auto">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-3">
-                    <span className="text-[12px] font-medium text-[var(--ink)]">
-                      Measurement File Checker · Sample /data preview
+                    <span className="text-[13px] font-semibold text-[var(--ink)]">
+                      Measurement File Checker (sample preview)
                     </span>
-                    <div className="flex items-center gap-1.5 text-[11px]">
-                      <span className="text-[var(--ink-faint)]">Sample file:</span>
+                    <div className="flex items-center gap-1.5 text-[12px]">
+                      <span className="text-[var(--ink-muted)]">Sample file:</span>
                       {(['valid.csv', 'semicolon.csv'] as const).map((f) => (
                         <button
                           key={f}
                           type="button"
                           onClick={() => setSampleFile(f)}
-                          className={`rounded-[4px] px-2 py-1 font-mono transition-colors cursor-pointer ${
+                          className={`rounded-[6px] px-2.5 py-1 font-mono text-[11px] transition-colors cursor-pointer ${
                             sampleFile === f
-                              ? 'bg-[var(--bg-active)] font-medium text-[var(--ink)]'
-                              : 'text-[var(--ink-muted)] hover:bg-[var(--bg-sidebar)]'
+                              ? 'bg-[var(--bg-surface)] font-semibold text-[var(--ink)] border border-[var(--border-strong)]'
+                              : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
                           }`}
                         >
                           {f}
@@ -503,41 +523,41 @@ export const DraftReviewView: React.FC<DraftReviewViewProps> = ({
                     </div>
                   </div>
 
-                  <table className="w-full text-left text-[12px] border-collapse">
+                  <table className="w-full min-w-[460px] text-left text-[13px] border-collapse">
                     <thead>
-                      <tr className="border-b border-[var(--border)] text-[var(--ink-faint)]">
-                        <th className="py-2 font-medium">Measurement</th>
-                        <th className="py-2 font-medium">Readings</th>
-                        <th className="py-2 font-medium">Average</th>
-                        <th className="py-2 font-medium">Threshold</th>
-                        <th className="py-2 font-medium">Above threshold</th>
+                      <tr className="border-b border-[var(--border)] text-[var(--ink-muted)]">
+                        <th className="py-2 font-semibold">Measurement</th>
+                        <th className="py-2 text-right font-semibold">Readings</th>
+                        <th className="py-2 text-right font-semibold">Average</th>
+                        <th className="py-2 text-right font-semibold">Threshold</th>
+                        <th className="py-2 text-right font-semibold">Above threshold</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[var(--border)] text-[var(--ink)]">
+                    <tbody className="divide-y divide-[var(--border)] text-[var(--ink)] tabular-nums">
                       <tr>
                         <td className="py-2">Temperature (°C)</td>
-                        <td className="py-2">48</td>
-                        <td className="py-2">
+                        <td className="py-2 text-right">48</td>
+                        <td className="py-2 text-right">
                           {sampleFile === 'valid.csv' ? '20.4 °C' : '20.1 °C'}
                         </td>
-                        <td className="py-2">25.0 °C</td>
-                        <td className="py-2">0</td>
+                        <td className="py-2 text-right">25.0 °C</td>
+                        <td className="py-2 text-right">0</td>
                       </tr>
                       <tr>
                         <td className="py-2">Humidity (%)</td>
-                        <td className="py-2">48</td>
-                        <td className="py-2">
+                        <td className="py-2 text-right">48</td>
+                        <td className="py-2 text-right">
                           {sampleFile === 'valid.csv' ? '54.2 %' : '55.8 %'}
                         </td>
-                        <td className="py-2">60.0 %</td>
-                        <td className="py-2">2</td>
+                        <td className="py-2 text-right">60.0 %</td>
+                        <td className="py-2 text-right">2</td>
                       </tr>
                       <tr>
                         <td className="py-2">Air pressure (hPa)</td>
-                        <td className="py-2">48</td>
-                        <td className="py-2">1014.8 hPa</td>
-                        <td className="py-2">1030.0 hPa</td>
-                        <td className="py-2">0</td>
+                        <td className="py-2 text-right">48</td>
+                        <td className="py-2 text-right">1014.8 hPa</td>
+                        <td className="py-2 text-right">1030.0 hPa</td>
+                        <td className="py-2 text-right">0</td>
                       </tr>
                     </tbody>
                   </table>
@@ -547,22 +567,20 @@ export const DraftReviewView: React.FC<DraftReviewViewProps> = ({
           )}
 
           {/* Deliberate Human Release Bar */}
-          <div className="rounded-[6px] border border-[var(--border)] bg-[var(--bg-surface)] p-5 flex flex-wrap items-center justify-between gap-4">
-            <div className="flex items-start gap-2.5 max-w-[580px]">
-              <Lock size={15} className="mt-0.5 shrink-0 text-[var(--ink-faint)]" />
+          <div className="rounded-[12px] border border-[var(--border)] bg-[var(--bg-surface)] p-5 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex items-start gap-3 max-w-[60ch]">
+              <Lock size={16} className="mt-0.5 shrink-0 text-[var(--ink-faint)]" />
               <div className="flex flex-col gap-0.5">
-                <span className="text-[13px] font-medium text-[var(--ink)]">
-                  {scenario === 'it_approval'
-                    ? 'Step 2 of 2 · Deliberate Tool owner Release'
-                    : 'Deliberate human Release'}
-                </span>
-                <span className="text-[12px] text-[var(--ink-muted)]">
+                <h3 className="text-[14px] font-semibold text-[var(--ink)]">
+                  Deliberate human Release
+                </h3>
+                <p className="text-[13px] text-[var(--ink-muted)]">
                   {isBlocked
-                    ? 'Release is disabled until blocking Gate findings are resolved. Coding agents can never bypass the Gate.'
+                    ? 'Release is locked until blocking Gate findings are fixed. Coding agents cannot bypass the Gate.'
                     : needsItSignoff
-                      ? 'Waiting on one-time IT approval for persistent /data storage above before the Tool owner can click Release.'
-                      : 'An automatic /data snapshot is saved before Release. Coding agents hold submit-only tokens and can never click Release.'}
-                </span>
+                      ? 'Waiting on one-time IT approval for persistent /data storage above before the Tool owner can release.'
+                      : 'An automatic /data snapshot is saved before Release. Coding agents hold submit-only tokens and never release.'}
+                </p>
               </div>
             </div>
 
@@ -570,9 +588,9 @@ export const DraftReviewView: React.FC<DraftReviewViewProps> = ({
               type="button"
               disabled={releaseDisabled}
               onClick={onRelease}
-              className={`inline-flex items-center gap-2 rounded-[5px] px-4 py-2.5 text-[12px] font-medium transition-colors ${
+              className={`inline-flex items-center gap-2 rounded-[8px] px-4 py-2.5 text-[13px] font-semibold transition-colors whitespace-nowrap ${
                 releaseDisabled
-                  ? 'border border-[var(--border)] bg-[var(--bg-badge)] text-[var(--ink-faint)] cursor-not-allowed'
+                  ? 'border border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--ink-faint)] cursor-not-allowed'
                   : 'bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white cursor-pointer'
               }`}
             >

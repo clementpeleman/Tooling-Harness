@@ -2,31 +2,18 @@ import React from 'react';
 
 export interface BrandMarkProps {
   size?: number;
-  variant?: 'auto' | 'dark' | 'light';
+  variant?: 'spine' | 'surface';
   className?: string;
 }
 
-/**
- * Variant A (De Index-snede) — Name-agnostic brand mark.
- * Combines a 45° top-right chamfer with a parallel 45° stepped meridian line.
- */
 export const BrandMark: React.FC<BrandMarkProps> = ({
-  size = 20,
-  variant = 'auto',
+  size = 24,
+  variant = 'spine',
   className = '',
 }) => {
-  const fill =
-    variant === 'dark'
-      ? '#14171F'
-      : variant === 'light'
-        ? '#FCFCFD'
-        : 'var(--mark-bg)';
-  const stroke =
-    variant === 'dark'
-      ? '#FCFCFD'
-      : variant === 'light'
-        ? '#14171F'
-        : 'var(--mark-fg)';
+  const bg = variant === 'spine' ? '#2563EB' : 'var(--accent)';
+  const bar = '#FFFFFF';
+  const subBar = variant === 'spine' ? '#93C5FD' : '#BFDBFE';
 
   return (
     <svg
@@ -38,17 +25,10 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
       className={className}
       aria-hidden="true"
     >
-      <path
-        d="M3 1H15.5L23 8.5V21C23 22.1046 22.1046 23 21 23H3C1.89543 23 1 22.1046 1 21V3C1 1.89543 1.89543 1 3 1Z"
-        fill={fill}
-      />
-      <path
-        d="M10 5.5V10.4L14 14.4V18.5"
-        stroke={stroke}
-        strokeWidth={size <= 18 ? 2.1 : 1.9}
-        strokeLinecap="square"
-        strokeLinejoin="miter"
-      />
+      <rect x="1" y="1" width="22" height="22" rx="6" fill={bg} />
+      <rect x="6" y="6.5" width="12" height="2.6" rx="1.3" fill={bar} />
+      <rect x="10.7" y="9.1" width="2.6" height="8.4" rx="1.3" fill={bar} />
+      <rect x="6" y="14.9" width="3.2" height="2.6" rx="1.3" fill={subBar} />
     </svg>
   );
 };

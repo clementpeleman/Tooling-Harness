@@ -1,4 +1,4 @@
-import type { ChamferTone } from '../components/signature/ChamferTile';
+import type { TileTone } from '../components/ToolTile';
 
 export type ToolCategory = 'Operations' | 'Legal' | 'People' | 'Finance' | 'Sales';
 export type ToolIconKind = 'folder' | 'shield' | 'check' | 'calc' | 'doc' | 'activity';
@@ -12,7 +12,7 @@ export interface CatalogTool {
   name: string;
   description: string;
   category: ToolCategory;
-  tone: ChamferTone;
+  tone: TileTone;
   icon: ToolIconKind;
   owner: string;
   backupOwner: string;
@@ -94,7 +94,7 @@ export const CATALOG_TOOLS: CatalogTool[] = [
     version: 'v1.4',
     gateSummary: '4/4 Gate checks passed',
     accessLabel: 'Operations & Finance · SSO group',
-    egressSummary: 'Secretless proxy: Exact Online (read-only)',
+    egressSummary: 'Proxy: Exact Online (RO)',
     persistentStorage: false,
     dataClassification: 'No personal data',
     visibility: 'discoverable',
@@ -112,7 +112,7 @@ export const CATALOG_TOOLS: CatalogTool[] = [
     version: 'v2.1',
     gateSummary: '4/4 checks · 1 advisory',
     accessLabel: 'Legal & Sales · SSO group',
-    egressSummary: 'Secretless proxy: EU Claude Gateway',
+    egressSummary: 'Proxy: EU Claude Gateway',
     persistentStorage: false,
     dataClassification: 'AI + Confidential',
     visibility: 'discoverable',
@@ -130,7 +130,7 @@ export const CATALOG_TOOLS: CatalogTool[] = [
     version: 'v1.2',
     gateSummary: '4/4 Gate checks passed',
     accessLabel: 'People & Team Leads · SSO group',
-    egressSummary: 'Secretless proxy: AFAS Profit (read-only)',
+    egressSummary: 'Proxy: AFAS Profit (RO)',
     persistentStorage: true,
     dataClassification: 'Personal data (GDPR)',
     visibility: 'hidden',
@@ -168,7 +168,7 @@ export const CATALOG_TOOLS: CatalogTool[] = [
     version: 'v1.5',
     gateSummary: '4/4 Gate checks passed',
     accessLabel: 'Sales · SSO group',
-    egressSummary: 'Secretless proxy: Teamleader (read-only)',
+    egressSummary: 'Proxy: Teamleader (RO)',
     persistentStorage: false,
     dataClassification: 'No personal data',
     visibility: 'discoverable',

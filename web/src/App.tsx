@@ -3,18 +3,17 @@ import {
   Archive,
   Bell,
   Box,
-  ChevronDown,
   ClipboardList,
   FileText,
   LayoutGrid,
+  Menu,
   Moon,
   RotateCcw,
-  Search,
   ShieldCheck,
   Sun,
+  X,
 } from 'lucide-react';
 import { BrandMark } from './components/signature/BrandMark';
-import { MeridianNavBar } from './components/signature/MeridianNavBar';
 import {
   ARCHIVED_TOOLS,
   CATALOG_TOOLS,
@@ -61,10 +60,9 @@ const PAGE_LABELS: Record<NavPage, string> = {
 export const App: React.FC = () => {
   const [page, setPage] = useState<NavPage>('catalog');
   const [darkMode, setDarkMode] = useState(false);
-  const [serifTitles, setSerifTitles] = useState(false);
   const [showDesignSystem, setShowDesignSystem] = useState(false);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
-  // Live prototype state across Draft -> IT Approval -> Catalog -> Tool page -> Signals -> Tool register
   const [tools, setTools] = useState<CatalogTool[]>(CATALOG_TOOLS);
   const [archivedTools, setArchivedTools] = useState<CatalogTool[]>(ARCHIVED_TOOLS);
   const [draftReleased, setDraftReleased] = useState(false);
@@ -83,6 +81,11 @@ export const App: React.FC = () => {
   const selectedTool = allTools.find((t) => t.id === selectedToolId) ?? tools[0];
   const openSignalCount = signals.filter((s) => s.status === 'open').length;
 
+  const navigateTo = (target: NavPage) => {
+    setPage(target);
+    setMobileNavOpen(false);
+  };
+
   const appendAudit = (actor: string, action: string, toolName: string, detail: string) => {
     setAuditLog((prev) => [
       {
@@ -99,12 +102,12 @@ export const App: React.FC = () => {
 
   const handleOpenTool = (tool: CatalogTool) => {
     setSelectedToolId(tool.id);
-    setPage('tool');
+    navigateTo('tool');
   };
 
   const handleOpenToolById = (toolId: string) => {
     setSelectedToolId(toolId);
-    setPage('tool');
+    navigateTo('tool');
   };
 
   const handleApproveItRisk = () => {
@@ -255,265 +258,303 @@ export const App: React.FC = () => {
     setSignals(INITIAL_SIGNALS);
     setAuditLog(INITIAL_AUDIT_LOG);
     setRequestedAccessIds([]);
-    setPage('draft');
+    navigateTo('draft');
   };
 
-  const navItemClass = (active: boolean) =>
-    `relative flex w-full items-center gap-[9px] rounded-[4px] py-[7px] pr-2 text-left text-[12px] leading-[1.45] transition-colors cursor-pointer ${
+  const spineItemClass = (active: boolean) =>
+    `flex w-full items-center gap-2.5 rounded-[8px] border px-3 py-2 text-left text-[13px] transition-colors cursor-pointer ${
       active
-        ? 'bg-[var(--bg-active)] pl-[11px] font-medium text-[var(--ink)]'
-        : 'pl-[7px] font-normal text-[var(--ink-muted)] hover:bg-[var(--bg-active)]/60'
+        ? 'border-[var(--spine-border)] bg-[var(--spine-active)] font-semibold text-[var(--spine-ink)]'
+        : 'border-transparent font-medium text-[var(--spine-muted)] hover:bg-[var(--spine-surface)] hover:text-[var(--spine-ink)]'
     }`;
 
-  return (
-    <div className="flex min-h-screen w-full bg-[var(--bg-canvas)] text-[var(--ink)]">
-      {/* Workspace Sidebar (248px) */}
-      <aside className="hidden md:flex w-[248px] shrink-0 flex-col justify-between border-r border-[var(--border)] bg-[var(--bg-sidebar)] px-3 py-4">
-        <div className="flex flex-col gap-[18px]">
-          {/* Workspace Switcher */}
-          <div className="flex items-center gap-2.5 px-0.5">
-            <BrandMark size={20} />
-            <span className="text-[13px] font-medium text-[var(--ink)]">
-              Meridian Ops
-            </span>
-            <ChevronDown size={12} className="text-[var(--ink-muted)]" />
-          </div>
+  const renderNavigationLinks = () => (
+    <>
+      <div className="flex flex-col gap-1">
+        <button
+          type="button"
+          onClick={() => navigateTo('catalog')}
+          className={spineItemClass(page === 'catalog')}
+        >
+          <LayoutGrid size={15} className="shrink-0" />
+          <span className="flex-1 truncate">Tool catalog</span>
+          <span className="rounded-full bg-[var(--spine-surface)] px-2 py-0.5 font-mono text-[11px] text-[var(--spine-muted)] tabular-nums">
+            {tools.filter((t) => t.visibility !== 'hidden').length}
+          </span>
+        </button>
 
-          {/* Sidebar Search */}
+        <button
+          type="button"
+          onClick={() => navigateTo('draft')}
+          className={spineItemClass(page === 'draft')}
+        >
+          <ShieldCheck size={15} className="shrink-0" />
+          <span className="flex-1 truncate">Draft review</span>
+          {!draftReleased && (
+            <span className="rounded-full bg-[#2563EB] px-2 py-0.5 font-mono text-[11px] font-semibold text-white tabular-nums">
+              1
+            </span>
+          )}
+        </button>
+
+        <button
+          type="button"
+          onClick={() => navigateTo('tool')}
+          className={spineItemClass(page === 'tool')}
+        >
+          <FileText size={15} className="shrink-0" />
+          <span className="flex-1 truncate">Tool page</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => navigateTo('signals')}
+          className={spineItemClass(page === 'signals')}
+        >
+          <Bell size={15} className="shrink-0" />
+          <span className="flex-1 truncate">Signals</span>
+          {openSignalCount > 0 && (
+            <span className="rounded-full bg-[#9A3412] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#FFEDD5] tabular-nums">
+              {openSignalCount}
+            </span>
+          )}
+        </button>
+
+        <button
+          type="button"
+          onClick={() => navigateTo('register')}
+          className={spineItemClass(page === 'register')}
+        >
+          <ClipboardList size={15} className="shrink-0" />
+          <span className="flex-1 truncate">Tool register</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => navigateTo('archived')}
+          className={spineItemClass(page === 'archived')}
+        >
+          <Archive size={15} className="shrink-0" />
+          <span className="flex-1 truncate">Archived tools</span>
+        </button>
+      </div>
+
+      <div className="mt-4 border-t border-[var(--spine-border)] pt-4 flex flex-col gap-1">
+        <div className="px-3 pb-1 text-[12px] font-semibold text-[var(--spine-faint)]">
+          My tools
+        </div>
+        {tools
+          .filter((t) => t.isMine)
+          .map((t) => {
+            const isSelected = page === 'tool' && selectedTool?.id === t.id;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => handleOpenTool(t)}
+                className={spineItemClass(isSelected)}
+              >
+                <span
+                  className={`h-1.5 w-1.5 shrink-0 rounded-full ${
+                    isSelected ? 'bg-[var(--spine-dot)]' : 'bg-[var(--spine-faint)]'
+                  }`}
+                />
+                <span className="truncate">{t.name}</span>
+              </button>
+            );
+          })}
+      </div>
+
+      {showDesignSystem && (
+        <div className="mt-4 border-t border-[var(--spine-border)] pt-4 flex flex-col gap-1">
+          <div className="px-3 pb-1 text-[12px] font-semibold text-[var(--spine-faint)]">
+            Design tokens
+          </div>
           <button
             type="button"
-            onClick={() => setPage('catalog')}
-            className="flex w-full items-center gap-2 rounded-[4px] border border-[var(--border)] bg-[var(--bg-canvas)] px-2 py-[7px] text-left text-[12px] text-[var(--ink-muted)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+            onClick={() => navigateTo('foundations')}
+            className={spineItemClass(page === 'foundations')}
           >
-            <Search size={14} strokeWidth={1.75} />
-            <span className="flex-1">Search</span>
-            <span className="text-[11px] text-[var(--ink-faint)]">⌘K</span>
+            <FileText size={15} />
+            <span>Foundations</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => navigateTo('components')}
+            className={spineItemClass(page === 'components')}
+          >
+            <Box size={15} />
+            <span>Components</span>
+          </button>
+        </div>
+      )}
+    </>
+  );
+
+  return (
+    <div className="flex min-h-[100dvh] w-full flex-col md:flex-row bg-[var(--bg-canvas)] text-[var(--ink)]">
+      {/* Mobile Midnight-Cobalt Top Bar */}
+      <header className="flex md:hidden items-center justify-between border-b border-[var(--spine-border)] bg-[var(--spine-bg)] px-4 py-3 text-[var(--spine-ink)]">
+        <button
+          type="button"
+          onClick={() => navigateTo('catalog')}
+          className="flex items-center gap-2.5 text-left cursor-pointer"
+        >
+          <BrandMark size={22} variant="spine" />
+          <span className="text-[14px] font-bold tracking-[-0.01em]">
+            Tooling Harness
+          </span>
+        </button>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setDarkMode((v) => !v)}
+            aria-label="Toggle color theme"
+            className="rounded-[8px] border border-[var(--spine-border)] bg-[var(--spine-surface)] p-2 text-[var(--spine-muted)] hover:text-[var(--spine-ink)] cursor-pointer"
+          >
+            {darkMode ? <Moon size={15} /> : <Sun size={15} />}
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileNavOpen((v) => !v)}
+            aria-label={mobileNavOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className="inline-flex items-center gap-1.5 rounded-[8px] border border-[var(--spine-border)] bg-[var(--spine-surface)] px-2.5 py-1.5 text-[12px] font-semibold text-[var(--spine-ink)] cursor-pointer"
+          >
+            {mobileNavOpen ? <X size={15} /> : <Menu size={15} />}
+            <span>Menu</span>
+          </button>
+        </div>
+      </header>
+
+      {mobileNavOpen && (
+        <nav
+          aria-label="Mobile workspace navigation"
+          className="flex md:hidden flex-col border-b border-[var(--spine-border)] bg-[var(--spine-bg)] px-4 py-4 text-[var(--spine-ink)]"
+        >
+          {renderNavigationLinks()}
+          <div className="mt-4 flex items-center justify-between border-t border-[var(--spine-border)] pt-3 text-[12px] text-[var(--spine-muted)]">
+            <button
+              type="button"
+              onClick={handleResetDemo}
+              className="inline-flex items-center gap-1.5 hover:text-[var(--spine-ink)] cursor-pointer"
+            >
+              <RotateCcw size={13} />
+              <span>Reset demo</span>
+            </button>
+            <span>EU-Sovereign SaaS · SSO</span>
+          </div>
+        </nav>
+      )}
+
+      {/* Desktop Midnight-Cobalt Navigation Spine (256px) */}
+      <aside className="hidden md:flex w-[256px] shrink-0 flex-col justify-between border-r border-[var(--spine-border)] bg-[var(--spine-bg)] px-3.5 py-5 text-[var(--spine-ink)]">
+        <div className="flex flex-col">
+          <button
+            type="button"
+            onClick={() => navigateTo('catalog')}
+            className="mb-5 flex items-center gap-2.5 px-2 text-left cursor-pointer"
+          >
+            <BrandMark size={24} variant="spine" />
+            <div className="min-w-0">
+              <div className="truncate text-[15px] font-bold tracking-[-0.015em] text-[var(--spine-ink)]">
+                Tooling Harness
+              </div>
+              <div className="truncate text-[11px] text-[var(--spine-faint)]">
+                EU-Sovereign Workspace
+              </div>
+            </div>
           </button>
 
-          {/* WORKSPACE */}
-          <div className="flex flex-col gap-[3px]">
-            <span className="px-1 pb-0.5 text-[10px] uppercase tracking-[1px] text-[var(--ink-faint)]">
-              WORKSPACE
-            </span>
-            <button
-              type="button"
-              onClick={() => setPage('catalog')}
-              className={navItemClass(page === 'catalog')}
-            >
-              {page === 'catalog' && <MeridianNavBar />}
-              <LayoutGrid size={15} strokeWidth={1.7} />
-              <span>Tool catalog</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setPage('tool')}
-              className={navItemClass(page === 'tool')}
-            >
-              {page === 'tool' && <MeridianNavBar />}
-              <FileText size={15} strokeWidth={1.7} />
-              <span>Tool page</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setPage('draft')}
-              className={navItemClass(page === 'draft')}
-            >
-              {page === 'draft' && <MeridianNavBar />}
-              <ShieldCheck size={15} strokeWidth={1.7} />
-              <span className="flex-1">Draft version review</span>
-              {!draftReleased && (
-                <span className="text-[11px] font-medium text-[var(--accent)]">1</span>
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={() => setPage('signals')}
-              className={navItemClass(page === 'signals')}
-            >
-              {page === 'signals' && <MeridianNavBar />}
-              <Bell size={15} strokeWidth={1.7} />
-              <span className="flex-1">Signals</span>
-              {openSignalCount > 0 && (
-                <span className="text-[11px] font-medium text-[var(--signal)]">
-                  {openSignalCount}
-                </span>
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={() => setPage('register')}
-              className={navItemClass(page === 'register')}
-            >
-              {page === 'register' && <MeridianNavBar />}
-              <ClipboardList size={15} strokeWidth={1.7} />
-              <span>Tool register</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setPage('archived')}
-              className={navItemClass(page === 'archived')}
-            >
-              {page === 'archived' && <MeridianNavBar />}
-              <Archive size={15} strokeWidth={1.7} />
-              <span>Archived tools</span>
-            </button>
-          </div>
-
-          {/* MY TOOLS */}
-          <div className="flex flex-col gap-[3px]">
-            <span className="px-1 pb-0.5 text-[10px] uppercase tracking-[1px] text-[var(--ink-faint)]">
-              MY TOOLS
-            </span>
-            {tools
-              .filter((t) => t.isMine)
-              .map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => handleOpenTool(t)}
-                  className={navItemClass(page === 'tool' && selectedTool?.id === t.id)}
-                >
-                  {page === 'tool' && selectedTool?.id === t.id && <MeridianNavBar />}
-                  <FileText size={15} strokeWidth={1.7} className="shrink-0" />
-                  <span className="truncate">{t.name}</span>
-                </button>
-              ))}
-          </div>
-
-          {/* Optional DESIGN SYSTEM section (hidden during interviews unless toggled) */}
-          {showDesignSystem && (
-            <div className="flex flex-col gap-[3px]">
-              <span className="px-1 pb-0.5 text-[10px] uppercase tracking-[1px] text-[var(--ink-faint)]">
-                DESIGN SYSTEM
-              </span>
-              <button
-                type="button"
-                onClick={() => setPage('foundations')}
-                className={navItemClass(page === 'foundations')}
-              >
-                {page === 'foundations' && <MeridianNavBar />}
-                <FileText size={15} strokeWidth={1.7} />
-                <span>Foundations</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setPage('components')}
-                className={navItemClass(page === 'components')}
-              >
-                {page === 'components' && <MeridianNavBar />}
-                <Box size={15} strokeWidth={1.7} />
-                <span>Components</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setPage('empty')}
-                className={navItemClass(page === 'empty')}
-              >
-                {page === 'empty' && <MeridianNavBar />}
-                <FileText size={15} strokeWidth={1.7} />
-                <span>Empty state</span>
-              </button>
-            </div>
-          )}
+          {renderNavigationLinks()}
         </div>
 
-        {/* Footer */}
-        <div className="mt-6 flex items-center gap-2 border-t border-[var(--border)] pt-3 text-[11px] text-[var(--ink-faint)]">
+        {/* Spine Footer */}
+        <div className="mt-6 flex items-center justify-between border-t border-[var(--spine-border)] pt-3.5 px-1 text-[12px] text-[var(--spine-muted)]">
           <button
             type="button"
             onClick={handleResetDemo}
             title="Reset demo state"
-            className="inline-flex items-center gap-1 text-[11px] text-[var(--ink-faint)] hover:text-[var(--ink)] cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-[12px] text-[var(--spine-muted)] hover:text-[var(--spine-ink)] cursor-pointer"
           >
-            <RotateCcw size={12} />
+            <RotateCcw size={13} />
             <span>Reset</span>
           </button>
-          <span className="flex-1" />
-          <button
-            type="button"
-            onClick={() => setShowDesignSystem((v) => !v)}
-            title="Toggle Design System reference pages"
-            className={`text-[11px] cursor-pointer ${
-              showDesignSystem
-                ? 'font-medium text-[var(--accent)]'
-                : 'text-[var(--ink-faint)] hover:text-[var(--ink)]'
-            }`}
-          >
-            DS
-          </button>
-          <button
-            type="button"
-            onClick={() => setSerifTitles((v) => !v)}
-            title="Toggle Sans / Serif headings"
-            className="text-[12px] text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer"
-          >
-            T
-          </button>
-          <button
-            type="button"
-            onClick={() => setDarkMode((v) => !v)}
-            title="Toggle Light / Dark mode"
-            className="text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer"
-          >
-            {darkMode ? <Moon size={14} /> : <Sun size={14} />}
-          </button>
+
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setShowDesignSystem((v) => !v)}
+              title="Toggle design tokens reference"
+              className={`rounded-[6px] px-1.5 py-0.5 text-[11px] font-semibold cursor-pointer ${
+                showDesignSystem
+                  ? 'bg-[var(--spine-active)] text-[var(--spine-ink)]'
+                  : 'text-[var(--spine-faint)] hover:text-[var(--spine-ink)]'
+              }`}
+            >
+              Tokens
+            </button>
+            <button
+              type="button"
+              onClick={() => setDarkMode((v) => !v)}
+              aria-label="Toggle color theme"
+              title="Toggle Light / Dark mode"
+              className="rounded-[6px] p-1 text-[var(--spine-muted)] hover:text-[var(--spine-ink)] cursor-pointer"
+            >
+              {darkMode ? <Moon size={14} /> : <Sun size={14} />}
+            </button>
+          </div>
         </div>
       </aside>
 
-      {/* Main Column */}
+      {/* Operational Main Column */}
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* Top Breadcrumb Bar (48px) */}
-        <header className="flex h-[48px] shrink-0 items-center gap-3 border-b border-[var(--border)] bg-[var(--bg-canvas)] px-6 text-[12px]">
-          <button
-            type="button"
-            onClick={() => setPage('catalog')}
-            className="text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer"
-          >
-            Workspace
-          </button>
-          <span className="text-[var(--ink-subtle)]">/</span>
-          <span className="flex-1 truncate text-[var(--ink)]">
-            {page === 'tool' && selectedTool ? selectedTool.name : PAGE_LABELS[page]}
-          </span>
+        {/* Top Context Bar */}
+        <header className="hidden md:flex h-[52px] shrink-0 items-center justify-between gap-4 border-b border-[var(--border)] bg-[var(--bg-surface)] px-8 lg:px-12 text-[13px]">
+          <div className="flex items-center gap-2 min-w-0">
+            <button
+              type="button"
+              onClick={() => navigateTo('catalog')}
+              className="font-medium text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer"
+            >
+              Workspace
+            </button>
+            <span className="text-[var(--ink-faint)]">/</span>
+            <span className="truncate font-semibold text-[var(--ink)]">
+              {page === 'tool' && selectedTool ? selectedTool.name : PAGE_LABELS[page]}
+            </span>
+          </div>
 
-          <button
-            type="button"
-            onClick={() => setSerifTitles((v) => !v)}
-            className="inline-flex items-center gap-1.5 text-[11px] text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors cursor-pointer"
-          >
-            <span className={serifTitles ? 'font-heading-serif text-[13px]' : ''}>T</span>
-            <span>{serifTitles ? 'Serif titles' : 'Sans titles'}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setDarkMode((v) => !v)}
-            className="inline-flex items-center gap-1.5 text-[11px] text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors cursor-pointer"
-          >
-            {darkMode ? <Moon size={13} /> : <Sun size={13} />}
-            <span>{darkMode ? 'Dark' : 'Light'}</span>
-          </button>
+          <div className="flex items-center gap-4 text-[12px] text-[var(--ink-muted)]">
+            <span>Entra ID SSO active</span>
+            <span className="h-3.5 w-[1px] bg-[var(--border)]" aria-hidden="true" />
+            <button
+              type="button"
+              onClick={() => setDarkMode((v) => !v)}
+              className="inline-flex items-center gap-1.5 font-medium text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors cursor-pointer"
+            >
+              {darkMode ? <Moon size={13} /> : <Sun size={13} />}
+              <span>{darkMode ? 'Dark surface' : 'Light surface'}</span>
+            </button>
+          </div>
         </header>
 
-        {/* Active View */}
         <main className="flex-1 overflow-y-auto">
           {page === 'draft' ? (
             <DraftReviewView
-              serifTitles={serifTitles}
               isReleased={draftReleased}
               itRiskApproved={itRiskApproved}
               onApproveItRisk={handleApproveItRisk}
               onRelease={handleReleaseDraft}
-              onOpenCatalog={() => setPage('catalog')}
+              onOpenCatalog={() => navigateTo('catalog')}
               onOpenReleasedTool={() => {
                 setSelectedToolId(MEASUREMENT_TOOL_TEMPLATE.id);
-                setPage('tool');
+                navigateTo('tool');
               }}
-              onOpenRegister={() => setPage('register')}
+              onOpenRegister={() => navigateTo('register')}
             />
           ) : page === 'register' ? (
             <ToolRegisterView
-              serifTitles={serifTitles}
               tools={tools}
               archivedTools={archivedTools}
               auditLog={auditLog}
@@ -523,49 +564,51 @@ export const App: React.FC = () => {
           ) : page === 'tool' && selectedTool ? (
             <ToolPageView
               tool={selectedTool}
-              serifTitles={serifTitles}
               suggestions={suggestions.filter((s) => s.toolId === selectedTool.id)}
-              onBack={() => setPage('catalog')}
+              onBack={() => navigateTo('catalog')}
               onAddSuggestion={handleAddSuggestion}
               onArchiveTool={handleArchiveTool}
               onToggleDisableTool={handleToggleDisableTool}
               onRequestAccess={handleRequestAccess}
               accessRequested={requestedAccessIds.includes(selectedTool.id)}
-              onOpenSignals={() => setPage('signals')}
+              onOpenSignals={() => navigateTo('signals')}
             />
           ) : page === 'signals' ? (
             <SignalsView
-              serifTitles={serifTitles}
               signals={signals}
               onOpenTool={handleOpenToolById}
               onResolveSignal={handleResolveSignal}
               onHandoverOwner={handleHandoverOwner}
             />
           ) : page === 'foundations' ? (
-            <FoundationsView serifTitles={serifTitles} darkMode={darkMode} />
+            <FoundationsView darkMode={darkMode} />
           ) : page === 'components' ? (
-            <ComponentsView serifTitles={serifTitles} />
+            <ComponentsView />
           ) : page === 'archived' ? (
             <ToolCatalogView
-              serifTitles={serifTitles}
               tools={tools}
               archivedTools={archivedTools}
               initialTab="archived"
               hasPendingDraft={!draftReleased}
+              openSignalCount={openSignalCount}
               onSelectTool={handleOpenTool}
-              onOpenDraftReview={() => setPage('draft')}
+              onOpenDraftReview={() => navigateTo('draft')}
+              onOpenRegister={() => navigateTo('register')}
+              onOpenSignals={() => navigateTo('signals')}
             />
           ) : page === 'empty' ? (
-            <ToolCatalogView serifTitles={serifTitles} forceEmpty />
+            <ToolCatalogView forceEmpty />
           ) : (
             <ToolCatalogView
-              serifTitles={serifTitles}
               tools={tools}
               archivedTools={archivedTools}
               initialTab="all"
               hasPendingDraft={!draftReleased}
+              openSignalCount={openSignalCount}
               onSelectTool={handleOpenTool}
-              onOpenDraftReview={() => setPage('draft')}
+              onOpenDraftReview={() => navigateTo('draft')}
+              onOpenRegister={() => navigateTo('register')}
+              onOpenSignals={() => navigateTo('signals')}
             />
           )}
         </main>

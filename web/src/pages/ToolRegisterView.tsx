@@ -2,19 +2,15 @@ import React, { useState } from 'react';
 import {
   Ban,
   CheckCircle2,
-  ClipboardList,
   Database,
   Download,
   EyeOff,
   GlobeLock,
   RotateCcw,
 } from 'lucide-react';
-import { ChamferTile } from '../components/signature/ChamferTile';
-import { SectionAnchorRule } from '../components/signature/SectionAnchorRule';
 import type { AuditLogEntry, CatalogTool } from '../data/tools';
 
 export interface ToolRegisterViewProps {
-  serifTitles: boolean;
   tools: CatalogTool[];
   archivedTools: CatalogTool[];
   auditLog: AuditLogEntry[];
@@ -23,7 +19,6 @@ export interface ToolRegisterViewProps {
 }
 
 export const ToolRegisterView: React.FC<ToolRegisterViewProps> = ({
-  serifTitles,
   tools,
   archivedTools,
   auditLog,
@@ -74,89 +69,75 @@ export const ToolRegisterView: React.FC<ToolRegisterViewProps> = ({
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'meridian-ops-tool-register.csv';
+    link.download = 'tooling-harness-register.csv';
     link.click();
     URL.revokeObjectURL(url);
   };
 
   return (
-    <div className="mx-auto w-full max-w-[1032px] px-6 sm:px-12 lg:px-16 pt-[54px] pb-14 flex flex-col gap-7">
+    <div className="view-settle mx-auto w-full max-w-[1100px] px-5 sm:px-9 lg:px-12 pt-8 pb-14 flex flex-col gap-6">
       {/* Header */}
-      <div className="flex flex-col gap-2.5">
-        <p className="text-[12px] leading-[1.45] text-[var(--ink-muted)]">
-          Workspace <span className="mx-1 text-[var(--ink-subtle)]">/</span> Tool register
-        </p>
-
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3 min-w-0">
-            <ChamferTile tone="sage" size={36} cut={8} radius={5}>
-              <ClipboardList size={19} strokeWidth={1.75} />
-            </ChamferTile>
-            <h1
-              className={`text-[30px] font-semibold leading-[1.2] tracking-[-0.02em] text-[var(--ink)] ${
-                serifTitles ? 'font-heading-serif' : ''
-              }`}
-            >
-              Tool register
-            </h1>
-          </div>
-
-          <button
-            type="button"
-            onClick={handleExportCsv}
-            className="inline-flex items-center gap-1.5 rounded-[5px] border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--accent)] px-3 py-2 text-[12px] font-medium text-[var(--ink)] transition-colors cursor-pointer"
-          >
-            <Download size={14} />
-            <span>Export CSV (NIS2 / AI Act)</span>
-          </button>
+      <div className="flex flex-wrap items-start justify-between gap-4">
+        <div className="flex flex-col gap-1.5 max-w-[65ch]">
+          <h1 className="text-[28px] font-bold leading-[1.18] tracking-[-0.025em] text-[var(--ink)]">
+            Tool register
+          </h1>
+          <p className="text-[14px] leading-[1.5] text-[var(--ink-muted)]">
+            Automatically maintained inventory of internal tools, owners, external connectors, persistent storage, and release audit history.
+          </p>
         </div>
 
-        <p className="text-[14px] leading-[1.45] text-[var(--ink-muted)]">
-          Automatically maintained inventory of internal tools, owners, external connectors, persistent storage, and release audit history.
-        </p>
+        <button
+          type="button"
+          onClick={handleExportCsv}
+          className="inline-flex items-center gap-2 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--accent)] px-4 py-2.5 text-[13px] font-semibold text-[var(--ink)] transition-colors cursor-pointer whitespace-nowrap"
+        >
+          <Download size={14} />
+          <span>Export CSV (NIS2 / AI Act)</span>
+        </button>
       </div>
 
-      {/* Posture summary strip */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div className="rounded-[6px] border border-[var(--border)] bg-[var(--bg-surface)] px-4 py-3.5 flex flex-col gap-1">
-          <span className="text-[11px] uppercase tracking-[0.6px] text-[var(--ink-faint)]">
-            Runtime &amp; Sovereignty
+      {/* Connected Posture Bar */}
+      <div className="grid grid-cols-1 md:grid-cols-3 rounded-[12px] border border-[var(--border)] bg-[var(--bg-surface)] divide-y md:divide-y-0 md:divide-x divide-[var(--border)] overflow-hidden">
+        <div className="px-4 py-3.5 flex flex-col gap-0.5">
+          <span className="text-[12px] font-medium text-[var(--ink-muted)]">
+            Runtime &amp; legal sovereignty
           </span>
           <span className="text-[14px] font-semibold text-[var(--ink)]">
             EU-sovereign microVMs
           </span>
-          <span className="text-[12px] text-[var(--ink-muted)]">
+          <span className="text-[12px] text-[var(--ink-faint)]">
             Centrally patched base images · Outside US CLOUD Act
           </span>
         </div>
 
-        <div className="rounded-[6px] border border-[var(--border)] bg-[var(--bg-surface)] px-4 py-3.5 flex flex-col gap-1">
-          <span className="text-[11px] uppercase tracking-[0.6px] text-[var(--ink-faint)]">
-            Network &amp; Secrets
+        <div className="px-4 py-3.5 flex flex-col gap-0.5">
+          <span className="text-[12px] font-medium text-[var(--ink-muted)]">
+            Network &amp; credentials
           </span>
-          <span className="text-[14px] font-semibold text-[var(--ink)]">
+          <span className="text-[14px] font-semibold text-[var(--ink)] tabular-nums">
             {isolatedCount} isolated · {proxyCount} secretless proxy
           </span>
-          <span className="text-[12px] text-[var(--ink-muted)]">
+          <span className="text-[12px] text-[var(--ink-faint)]">
             Default-deny egress · Zero plaintext .env keys
           </span>
         </div>
 
-        <div className="rounded-[6px] border border-[var(--border)] bg-[var(--bg-surface)] px-4 py-3.5 flex flex-col gap-1">
-          <span className="text-[11px] uppercase tracking-[0.6px] text-[var(--ink-faint)]">
-            Access &amp; Continuity
+        <div className="px-4 py-3.5 flex flex-col gap-0.5">
+          <span className="text-[12px] font-medium text-[var(--ink-muted)]">
+            Access &amp; emergency control
           </span>
           <span className="text-[14px] font-semibold text-[var(--ink)]">
             100% behind Company SSO
           </span>
-          <span className="text-[12px] text-[var(--ink-muted)]">
+          <span className="text-[12px] text-[var(--ink-faint)]">
             Named Tool owner + backup · Instant kill-switch
           </span>
         </div>
       </div>
 
       {/* Tabs */}
-      <div className="flex items-center gap-1">
+      <div className="inline-flex self-start items-center gap-1 rounded-[8px] border border-[var(--border)] bg-[var(--bg-surface)] p-1">
         {(
           [
             ['register', 'Tool inventory', allTools.length],
@@ -167,124 +148,123 @@ export const ToolRegisterView: React.FC<ToolRegisterViewProps> = ({
             key={id}
             type="button"
             onClick={() => setTab(id)}
-            className={`inline-flex items-center gap-2 rounded-[4px] px-3 py-[7px] text-[12px] leading-[1.45] transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-2 rounded-[6px] px-3 py-1.5 text-[12px] transition-colors cursor-pointer whitespace-nowrap ${
               tab === id
-                ? 'bg-[var(--bg-active)] font-medium text-[var(--ink)]'
-                : 'text-[var(--ink-muted)] hover:bg-[var(--bg-sidebar)]'
+                ? 'bg-[var(--bg-active)] font-semibold text-[var(--ink)]'
+                : 'font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]'
             }`}
           >
             <span>{label}</span>
-            <span className="text-[11px] font-normal text-[var(--ink-muted)]">{count}</span>
+            <span className="font-mono text-[11px] text-[var(--ink-faint)] tabular-nums">
+              {count}
+            </span>
           </button>
         ))}
       </div>
 
       {tab === 'register' ? (
-        <div className="flex flex-col">
-          <div className="flex items-center justify-between gap-2.5 pb-2">
-            <div className="flex items-center gap-2.5">
-              <span className="text-[10px] font-medium uppercase tracking-[1px] text-[var(--ink-muted)]">
-                REGISTERED TOOLS
-              </span>
-              <span className="text-[11px] text-[var(--ink-muted)]">
-                {allTools.length} tools
-              </span>
-            </div>
-            <span className="text-[11px] text-[var(--ink-faint)]">
-              Updated automatically on every Gate scan and Release
-            </span>
+        <div className="rounded-[12px] border border-[var(--border)] bg-[var(--bg-surface)] overflow-hidden">
+          <div className="hidden lg:grid lg:grid-cols-[1.8fr_1.45fr_1.15fr_120px] items-center gap-4 border-b border-[var(--border)] bg-[var(--bg-subtle)] px-5 py-2.5 text-[12px] font-semibold text-[var(--ink-muted)]">
+            <span>Tool &amp; classification</span>
+            <span>Network &amp; storage scope</span>
+            <span>Tool owner &amp; backup</span>
+            <span className="text-right">Emergency control</span>
           </div>
-          <SectionAnchorRule accentWidth={64} />
-
           <div className="divide-y divide-[var(--border)]">
             {allTools.map((t) => (
               <div
                 key={t.id}
-                className="py-4 flex flex-wrap items-start justify-between gap-4"
+                className="px-5 py-4 grid grid-cols-1 lg:grid-cols-[1.8fr_1.45fr_1.15fr_120px] items-start lg:items-center gap-3 lg:gap-4"
               >
-                <div className="flex flex-col gap-1.5 min-w-0 flex-1">
+                <div className="flex flex-col gap-1.5 min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <button
                       type="button"
                       onClick={() => onSelectTool(t)}
-                      className="text-[14px] font-medium text-[var(--ink)] hover:text-[var(--accent)] hover:underline cursor-pointer text-left"
+                      className="text-[14px] font-semibold text-[var(--ink)] hover:text-[var(--accent-ink)] hover:underline cursor-pointer text-left"
                     >
                       {t.name}
                     </button>
-                    <span className="rounded-[4px] bg-[var(--bg-badge)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink-muted)]">
+                    <span className="rounded-[6px] bg-[var(--bg-badge)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink-muted)]">
                       {t.version}
                     </span>
 
                     {t.isDisabled ? (
-                      <span className="rounded-[4px] bg-[var(--signal)]/15 px-2 py-0.5 text-[11px] font-medium text-[var(--signal)]">
-                        Disabled (kill-switch)
+                      <span className="rounded-full border border-[var(--signal-border)] bg-[var(--signal-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--signal)]">
+                        Disabled
                       </span>
                     ) : t.isArchived ? (
-                      <span className="rounded-[4px] bg-[var(--tile-sand-bg)] px-2 py-0.5 text-[11px] font-medium text-[var(--tile-sand-ink)]">
+                      <span className="rounded-full border border-[var(--warn-border)] bg-[var(--warn-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--warn)]">
                         Archived
                       </span>
                     ) : (
-                      <span className="rounded-[4px] bg-[var(--tile-sage-bg)] px-2 py-0.5 text-[11px] font-medium text-[var(--tile-sage-ink)]">
+                      <span className="rounded-full border border-[var(--pass-border)] bg-[var(--pass-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--pass)]">
                         Active
                       </span>
                     )}
+                  </div>
 
-                    {t.visibility === 'hidden' && (
-                      <span className="inline-flex items-center gap-1 rounded-[4px] bg-[var(--bg-badge)] px-2 py-0.5 text-[11px] text-[var(--ink-muted)]">
-                        <EyeOff size={11} />
-                        <span>Hidden from general catalog</span>
-                      </span>
-                    )}
-
+                  <div className="flex flex-wrap items-center gap-1.5">
                     <span
-                      className={`rounded-[4px] px-2 py-0.5 text-[11px] ${
+                      className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
                         t.dataClassification === 'No personal data'
-                          ? 'bg-[var(--bg-badge)] text-[var(--ink-muted)]'
-                          : 'bg-[var(--accent-soft)] text-[var(--accent)] font-medium'
+                          ? 'border-[var(--border)] bg-[var(--bg-badge)] text-[var(--ink-muted)]'
+                          : 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-ink)] font-semibold'
                       }`}
                     >
                       {t.dataClassification}
                     </span>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[12px] text-[var(--ink-muted)]">
-                    <span>
-                      Owner:{' '}
-                      <strong className="font-medium text-[var(--ink)]">{t.owner}</strong>
-                      {t.ownerMissing && (
-                        <span className="ml-1 text-[var(--signal)] font-medium">
-                          (inactive)
-                        </span>
-                      )}{' '}
-                      <span className="text-[var(--ink-faint)]">
-                        (backup: {t.backupOwner})
+                    {t.visibility === 'hidden' && (
+                      <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--ink-muted)]">
+                        <EyeOff size={11} />
+                        <span>Hidden</span>
                       </span>
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <GlobeLock size={12} className="text-[var(--ink-faint)]" />
-                      <span>{t.egressSummary}</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <Database size={12} className="text-[var(--ink-faint)]" />
-                      <span>
-                        {t.persistentStorage
-                          ? 'Persistent /data (SQLite · snapshotted)'
-                          : 'Stateless'}
-                      </span>
-                    </span>
+                    )}
                   </div>
                 </div>
 
-                {/* IT Kill-switch (Disable vs Re-enable) */}
-                {!t.isArchived && (
-                  <div className="flex items-center gap-2 shrink-0">
+                <div className="flex flex-col gap-1 text-[12px] text-[var(--ink-muted)]">
+                  <span className="inline-flex items-center gap-1.5">
+                    <GlobeLock size={12} className="shrink-0 text-[var(--ink-faint)]" />
+                    <span>{t.egressSummary}</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Database size={12} className="shrink-0 text-[var(--ink-faint)]" />
+                    <span>
+                      {t.persistentStorage ? (
+                        <>
+                          Persistent <code className="font-mono text-[11px]">/data</code> + snapshot
+                        </>
+                      ) : (
+                        'Stateless'
+                      )}
+                    </span>
+                  </span>
+                </div>
+
+                <div className="text-[12px] text-[var(--ink-muted)]">
+                  <div>
+                    <strong className="font-semibold text-[var(--ink)]">{t.owner}</strong>
+                    {t.ownerMissing && (
+                      <span className="ml-1 font-semibold text-[var(--signal)]">
+                        (inactive)
+                      </span>
+                    )}
+                  </div>
+                  <div className="text-[11px] text-[var(--ink-faint)]">
+                    Backup: {t.backupOwner}
+                  </div>
+                </div>
+
+                <div className="flex items-center lg:justify-end">
+                  {!t.isArchived ? (
                     <button
                       type="button"
                       onClick={() => onToggleDisableTool(t.id)}
-                      className={`inline-flex items-center gap-1.5 rounded-[5px] border px-2.5 py-1.5 text-[12px] font-medium transition-colors cursor-pointer ${
+                      className={`inline-flex items-center gap-1.5 rounded-[8px] border px-3 py-1.5 text-[12px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                         t.isDisabled
                           ? 'border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--ink)] hover:border-[var(--accent)]'
-                          : 'border-[var(--border)] bg-[var(--bg-canvas)] text-[var(--ink-muted)] hover:border-[var(--signal)] hover:text-[var(--signal)]'
+                          : 'border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--ink-muted)] hover:border-[var(--signal)] hover:text-[var(--signal)]'
                       }`}
                     >
                       {t.isDisabled ? (
@@ -299,44 +279,38 @@ export const ToolRegisterView: React.FC<ToolRegisterViewProps> = ({
                         </>
                       )}
                     </button>
-                  </div>
-                )}
+                  ) : (
+                    <span className="text-[12px] text-[var(--ink-faint)]">Read-only</span>
+                  )}
+                </div>
               </div>
             ))}
           </div>
         </div>
       ) : (
-        <div className="flex flex-col">
-          <div className="flex items-center justify-between gap-2.5 pb-2">
-            <span className="text-[10px] font-medium uppercase tracking-[1px] text-[var(--ink-muted)]">
-              IMMUTABLE AUDIT LOG
-            </span>
-            <span className="text-[11px] text-[var(--ink-faint)]">
-              Releases, IT approvals, and offboarding events
-            </span>
-          </div>
-          <SectionAnchorRule accentWidth={64} />
-
+        <div className="rounded-[12px] border border-[var(--border)] bg-[var(--bg-surface)] overflow-hidden">
           <div className="divide-y divide-[var(--border)]">
             {auditLog.map((entry) => (
               <div
                 key={entry.id}
-                className="py-3.5 flex flex-wrap items-baseline justify-between gap-3 text-[12px]"
+                className="px-5 py-3.5 flex flex-wrap items-baseline justify-between gap-3 text-[13px]"
               >
                 <div className="flex flex-col gap-0.5 min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <CheckCircle2 size={13} className="shrink-0 text-[var(--ink-faint)]" />
-                    <span className="font-medium text-[var(--ink)]">{entry.action}</span>
-                    <span className="rounded-[4px] bg-[var(--bg-badge)] px-2 py-0.5 text-[11px] text-[var(--ink-muted)]">
+                    <CheckCircle2 size={14} className="shrink-0 text-[var(--pass)]" />
+                    <span className="font-semibold text-[var(--ink)]">{entry.action}</span>
+                    <span className="rounded-[6px] bg-[var(--bg-badge)] px-2 py-0.5 text-[11px] font-medium text-[var(--ink-muted)]">
                       {entry.toolName}
                     </span>
-                    <span className="text-[var(--ink-muted)]">by {entry.actor}</span>
+                    <span className="text-[12px] text-[var(--ink-muted)]">
+                      by {entry.actor}
+                    </span>
                   </div>
-                  <p className="pl-[21px] text-[12px] text-[var(--ink-muted)]">
+                  <p className="pl-[22px] text-[12px] text-[var(--ink-muted)]">
                     {entry.detail}
                   </p>
                 </div>
-                <span className="font-mono text-[11px] text-[var(--ink-faint)] shrink-0">
+                <span className="font-mono text-[11px] text-[var(--ink-faint)] shrink-0 tabular-nums">
                   {entry.timestamp}
                 </span>
               </div>

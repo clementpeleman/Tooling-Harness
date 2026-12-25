@@ -1,74 +1,60 @@
 import React from 'react';
-import { Calculator, ClipboardCheck, FileText, Folder, LayoutGrid, Plus, ShieldCheck } from 'lucide-react';
-import { BrandMark } from '../components/signature/BrandMark';
-import { ChamferTile } from '../components/signature/ChamferTile';
-import { MeridianNavBar } from '../components/signature/MeridianNavBar';
-import { SectionAnchorRule } from '../components/signature/SectionAnchorRule';
+import {
+  Activity,
+  Calculator,
+  ClipboardCheck,
+  FileText,
+  Folder,
+  Plus,
+  ShieldCheck,
+} from 'lucide-react';
+import { ToolTile } from '../components/ToolTile';
 
-export const ComponentsView: React.FC<{ serifTitles: boolean }> = ({ serifTitles }) => {
+export const ComponentsView: React.FC = () => {
   return (
-    <div className="mx-auto w-full max-w-[1032px] px-6 sm:px-12 lg:px-16 pt-[54px] pb-12 flex flex-col gap-8">
-      <div className="flex flex-col gap-2">
-        <span className="text-[10px] font-medium uppercase tracking-[1.2px] text-[var(--accent)]">
-          SIGNATURE PRIMITIVES
-        </span>
-        <h1
-          className={`text-[28px] font-semibold leading-[1.2] tracking-[-0.02em] text-[var(--ink)] ${
-            serifTitles ? 'font-heading-serif' : ''
-          }`}
-        >
-          Components
+    <div className="view-settle mx-auto w-full max-w-[1100px] px-5 sm:px-9 lg:px-12 pt-8 pb-14 flex flex-col gap-6">
+      <div className="flex flex-col gap-1.5 max-w-[65ch]">
+        <h1 className="text-[28px] font-bold leading-[1.18] tracking-[-0.025em] text-[var(--ink)]">
+          System components
         </h1>
-        <p className="text-[13px] text-[var(--ink-muted)]">
-          Herbruikbare Variant A-componenten naast rustige standaard UI-controls.
+        <p className="text-[14px] leading-[1.5] text-[var(--ink-muted)]">
+          Tinted tool tiles, cobalt action buttons, and high-contrast semantic status pills.
         </p>
       </div>
 
-      <SectionAnchorRule accentWidth={88} />
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <div className="rounded-[6px] border border-[var(--border)] bg-[var(--bg-surface)] p-5 flex flex-col gap-4">
-          <span className="text-[10px] font-medium uppercase tracking-[1px] text-[var(--ink-faint)]">
-            CHAMFER TOOL TILES (40×40)
-          </span>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="rounded-[12px] border border-[var(--border)] bg-[var(--bg-surface)] p-5 flex flex-col gap-4">
+          <h2 className="text-[15px] font-semibold text-[var(--ink)]">Tool icon tiles</h2>
           <div className="flex flex-wrap items-center gap-3">
-            <ChamferTile tone="blue" size={40}><LayoutGrid size={20} strokeWidth={1.7} /></ChamferTile>
-            <ChamferTile tone="sage" size={40}><Folder size={20} strokeWidth={1.7} /></ChamferTile>
-            <ChamferTile tone="sand" size={40}><ShieldCheck size={20} strokeWidth={1.7} /></ChamferTile>
-            <ChamferTile tone="mint" size={40}><ClipboardCheck size={20} strokeWidth={1.7} /></ChamferTile>
-            <ChamferTile tone="lavender" size={40}><FileText size={20} strokeWidth={1.7} /></ChamferTile>
-            <ChamferTile tone="blue" size={40}><Calculator size={20} strokeWidth={1.7} /></ChamferTile>
+            <ToolTile tone="blue"><Activity size={19} /></ToolTile>
+            <ToolTile tone="sage"><Folder size={19} /></ToolTile>
+            <ToolTile tone="sand"><ShieldCheck size={19} /></ToolTile>
+            <ToolTile tone="mint"><ClipboardCheck size={19} /></ToolTile>
+            <ToolTile tone="lavender"><FileText size={19} /></ToolTile>
+            <ToolTile tone="blue"><Calculator size={19} /></ToolTile>
           </div>
-          <p className="text-[12px] text-[var(--ink-muted)]">
-            Elke tegel draagt een strakke 45°-snede rechtsboven met een 1.25px toon-op-toon randlijn.
+          <p className="text-[13px] text-[var(--ink-muted)]">
+            10px rounded department tiles with subtle 1px hue-matched borders.
           </p>
         </div>
 
-        <div className="rounded-[6px] border border-[var(--border)] bg-[var(--bg-surface)] p-5 flex flex-col gap-4">
-          <span className="text-[10px] font-medium uppercase tracking-[1px] text-[var(--ink-faint)]">
-            NAVIGATION &amp; STANDARD CONTROLS
-          </span>
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="relative flex w-44 items-center gap-2 rounded-[4px] bg-[var(--bg-active)] py-[7px] pl-3 pr-2.5 text-[12px] font-medium text-[var(--ink)]">
-              <MeridianNavBar />
-              <LayoutGrid size={14} />
-              <span>Active nav item</span>
-            </div>
+        <div className="rounded-[12px] border border-[var(--border)] bg-[var(--bg-surface)] p-5 flex flex-col gap-4">
+          <h2 className="text-[15px] font-semibold text-[var(--ink)]">
+            Controls &amp; governance pills
+          </h2>
+          <div className="flex flex-wrap items-center gap-2.5">
             <button
               type="button"
-              className="inline-flex items-center gap-1.5 rounded-[5px] bg-[var(--accent)] px-3 py-[8px] text-[12px] font-medium text-white"
+              className="inline-flex items-center gap-1.5 rounded-[8px] bg-[var(--accent)] px-3.5 py-2 text-[13px] font-semibold text-white"
             >
               <Plus size={14} />
-              <span>Primary CTA</span>
+              <span>Primary action</span>
             </button>
-            <span className="inline-flex h-[26px] items-center rounded-[4px] bg-[var(--bg-badge)] px-3 text-[11px] text-[var(--ink-muted)]">
-              Category badge
+            <span className="rounded-full border border-[var(--pass-border)] bg-[var(--pass-soft)] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[var(--pass)]">
+              4/4 passed
             </span>
-          </div>
-          <div className="flex items-center gap-3 pt-1">
-            <BrandMark size={24} />
-            <span className="text-[12px] text-[var(--ink-muted)]">
-              Exportable SVGs staan klaar in <code className="font-mono text-[11px] text-[var(--ink)]">public/assets/</code>.
+            <span className="rounded-full border border-[var(--signal-border)] bg-[var(--signal-soft)] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[var(--signal)]">
+              3 open
             </span>
           </div>
         </div>

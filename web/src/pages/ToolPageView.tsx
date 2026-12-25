@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import {
   AlertCircle,
   Archive,
+  ArrowLeft,
   Ban,
   Check,
   CheckCircle2,
@@ -16,14 +17,12 @@ import {
   UserCheck,
   X,
 } from 'lucide-react';
-import { ChamferTile } from '../components/signature/ChamferTile';
-import { SectionAnchorRule } from '../components/signature/SectionAnchorRule';
 import { ToolIcon } from '../components/ToolIcon';
+import { ToolTile } from '../components/ToolTile';
 import type { CatalogTool, ToolSuggestion } from '../data/tools';
 
 export interface ToolPageViewProps {
   tool: CatalogTool;
-  serifTitles: boolean;
   suggestions: ToolSuggestion[];
   onBack: () => void;
   onAddSuggestion: (input: {
@@ -41,7 +40,6 @@ export interface ToolPageViewProps {
 
 export const ToolPageView: React.FC<ToolPageViewProps> = ({
   tool,
-  serifTitles,
   suggestions,
   onBack,
   onAddSuggestion,
@@ -87,49 +85,48 @@ export const ToolPageView: React.FC<ToolPageViewProps> = ({
   const canRun = !tool.isDisabled && !tool.requiresAccessRequest;
 
   return (
-    <div className="mx-auto w-full max-w-[1032px] px-6 sm:px-12 lg:px-16 pt-[54px] pb-14 flex flex-col gap-7">
+    <div className="view-settle mx-auto w-full max-w-[1100px] px-5 sm:px-9 lg:px-12 pt-8 pb-14 flex flex-col gap-6">
       {/* Header */}
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-3.5">
         <button
           type="button"
           onClick={onBack}
-          className="self-start text-[12px] text-[var(--accent)] hover:underline cursor-pointer"
+          className="inline-flex items-center gap-1.5 self-start text-[13px] font-medium text-[var(--accent-ink)] hover:underline cursor-pointer"
         >
-          ← Back to Tool catalog
+          <ArrowLeft size={14} />
+          <span>Back to Tool catalog</span>
         </button>
 
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-start gap-3.5 min-w-0">
-            <ChamferTile tone={tool.tone} size={42} cut={9} radius={5}>
-              <ToolIcon kind={tool.icon} size={20} />
-            </ChamferTile>
+            <ToolTile tone={tool.tone} size={44}>
+              <ToolIcon kind={tool.icon} size={21} />
+            </ToolTile>
             <div className="flex flex-col gap-1 min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h1
-                  className={`text-[28px] font-semibold leading-[1.2] tracking-[-0.02em] text-[var(--ink)] ${
-                    serifTitles ? 'font-heading-serif' : ''
-                  }`}
-                >
+                <h1 className="text-[28px] font-bold leading-[1.18] tracking-[-0.025em] text-[var(--ink)]">
                   {tool.name}
                 </h1>
-                <span className="rounded-[4px] bg-[var(--bg-badge)] px-2 py-0.5 text-[11px] text-[var(--ink-muted)]">
-                  {tool.category} · {tool.version}
+                <span className="rounded-[6px] bg-[var(--bg-badge)] px-2.5 py-0.5 font-mono text-[12px] text-[var(--ink-muted)]">
+                  {tool.version}
                 </span>
-                <span className="rounded-[4px] bg-[var(--bg-badge)] px-2 py-0.5 text-[11px] text-[var(--ink-muted)]">
+                <span className="rounded-[6px] bg-[var(--bg-badge)] px-2.5 py-0.5 text-[12px] font-medium text-[var(--ink-muted)]">
                   {tool.dataClassification}
                 </span>
                 {tool.isDisabled && (
-                  <span className="rounded-[4px] bg-[var(--signal)]/15 px-2 py-0.5 text-[11px] font-medium text-[var(--signal)]">
+                  <span className="rounded-full border border-[var(--signal-border)] bg-[var(--signal-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--signal)]">
                     Disabled by IT
                   </span>
                 )}
                 {tool.isArchived && (
-                  <span className="rounded-[4px] bg-[var(--tile-sand-bg)] px-2 py-0.5 text-[11px] font-medium text-[var(--tile-sand-ink)]">
+                  <span className="rounded-full border border-[var(--warn-border)] bg-[var(--warn-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--warn)]">
                     Archived
                   </span>
                 )}
               </div>
-              <p className="text-[14px] text-[var(--ink-muted)]">{tool.description}</p>
+              <p className="text-[14px] text-[var(--ink-muted)] max-w-[65ch]">
+                {tool.description}
+              </p>
             </div>
           </div>
 
@@ -139,23 +136,23 @@ export const ToolPageView: React.FC<ToolPageViewProps> = ({
                 type="button"
                 disabled={accessRequested}
                 onClick={() => onRequestAccess(tool.id)}
-                className={`inline-flex items-center gap-1.5 rounded-[5px] px-3.5 py-2 text-[12px] font-medium transition-colors ${
+                className={`inline-flex items-center gap-1.5 rounded-[8px] px-4 py-2.5 text-[13px] font-semibold transition-colors whitespace-nowrap ${
                   accessRequested
-                    ? 'border border-[var(--border)] bg-[var(--bg-badge)] text-[var(--ink-muted)] cursor-default'
+                    ? 'border border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--ink-muted)] cursor-default'
                     : 'bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white cursor-pointer'
                 }`}
               >
-                <Lock size={13} />
-                <span>{accessRequested ? 'Access requested (sent to owner)' : 'Request access'}</span>
+                <Lock size={14} />
+                <span>{accessRequested ? 'Access requested' : 'Request access'}</span>
               </button>
             ) : (
               <button
                 type="button"
                 disabled={Boolean(tool.isDisabled)}
                 onClick={() => setToolOpen((v) => !v)}
-                className={`inline-flex items-center gap-1.5 rounded-[5px] px-3.5 py-2 text-[12px] font-medium transition-colors ${
+                className={`inline-flex items-center gap-1.5 rounded-[8px] px-4 py-2.5 text-[13px] font-semibold transition-colors whitespace-nowrap ${
                   tool.isDisabled
-                    ? 'border border-[var(--border)] bg-[var(--bg-badge)] text-[var(--ink-faint)] cursor-not-allowed'
+                    ? 'border border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--ink-faint)] cursor-not-allowed'
                     : 'bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-white cursor-pointer'
                 }`}
               >
@@ -167,15 +164,15 @@ export const ToolPageView: React.FC<ToolPageViewProps> = ({
         </div>
 
         {/* Metadata & Governance bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-[6px] border border-[var(--border)] bg-[var(--bg-surface)] px-4 py-3 text-[12px]">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-[12px] border border-[var(--border)] bg-[var(--bg-surface)] px-4 py-3 text-[12px]">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[var(--ink-muted)]">
             <span className="inline-flex items-center gap-1.5">
               <UserCheck size={14} className="text-[var(--ink-faint)]" />
               <span>
                 Tool owner:{' '}
-                <strong className="font-medium text-[var(--ink)]">{tool.owner}</strong>
+                <strong className="font-semibold text-[var(--ink)]">{tool.owner}</strong>
                 {tool.ownerMissing && (
-                  <span className="ml-1 text-[var(--signal)] font-medium">(inactive)</span>
+                  <span className="ml-1 font-semibold text-[var(--signal)]">(inactive)</span>
                 )}{' '}
                 <span className="text-[var(--ink-faint)]">(backup: {tool.backupOwner})</span>
               </span>
@@ -188,88 +185,84 @@ export const ToolPageView: React.FC<ToolPageViewProps> = ({
               <Database size={14} className="text-[var(--ink-faint)]" />
               <span>{tool.persistentStorage ? 'Persistent /data + snapshot' : 'Stateless'}</span>
             </span>
-            <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck size={14} className="text-[var(--tile-sage-ink)]" />
+            <span className="inline-flex items-center gap-1.5 text-[var(--pass)] font-medium">
+              <ShieldCheck size={14} />
               <span>{tool.gateSummary}</span>
             </span>
           </div>
 
-          <div className="flex items-center gap-3">
-            {!tool.isArchived && (
+          {!tool.isArchived && (
+            <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => onToggleDisableTool(tool.id)}
-                className="inline-flex items-center gap-1.5 text-[12px] text-[var(--ink-faint)] hover:text-[var(--signal)] transition-colors cursor-pointer"
-                title="Immediate IT kill-switch"
+                className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[var(--ink-muted)] hover:text-[var(--signal)] transition-colors cursor-pointer whitespace-nowrap"
               >
                 {tool.isDisabled ? <RotateCcw size={13} /> : <Ban size={13} />}
                 <span>{tool.isDisabled ? 'Re-enable' : 'Disable'}</span>
               </button>
-            )}
-            {!tool.isArchived && (
               <button
                 type="button"
                 onClick={() => onArchiveTool(tool.id)}
-                className="inline-flex items-center gap-1.5 text-[12px] text-[var(--ink-faint)] hover:text-[var(--ink)] transition-colors cursor-pointer"
-                title="Hide from catalog without blocking existing users"
+                className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors cursor-pointer whitespace-nowrap"
               >
                 <Archive size={13} />
                 <span>Archive</span>
               </button>
-            )}
-          </div>
+            </div>
+          )}
         </div>
 
         {tool.isDisabled && (
-          <div className="rounded-[5px] border border-[var(--signal)]/30 bg-[var(--signal)]/10 px-4 py-2.5 text-[12px] text-[var(--signal)]">
-            <strong>Disabled (IT kill-switch):</strong> All incoming traffic is blocked at the SSO edge proxy until an administrator re-enables this tool. Code and audit logs are preserved.
+          <div className="rounded-[12px] border border-[var(--signal-border)] bg-[var(--signal-soft)] px-4 py-3 text-[13px] text-[var(--signal)]">
+            <strong>Disabled (IT kill-switch):</strong> Incoming traffic is blocked at the SSO edge proxy until an administrator re-enables this tool. Code and audit logs remain intact.
           </div>
         )}
 
         {tool.isArchived && !tool.isDisabled && (
-          <div className="rounded-[5px] border border-[var(--border)] bg-[var(--bg-sidebar)] px-4 py-2.5 text-[12px] text-[var(--ink-muted)]">
+          <div className="rounded-[12px] border border-[var(--border)] bg-[var(--bg-subtle)] px-4 py-3 text-[13px] text-[var(--ink-muted)]">
             <strong>Soft Archived:</strong> Hidden from the active Tool catalog while preserving code, history, and existing users&apos; access.
           </div>
         )}
 
         {tool.requiresAccessRequest && (
-          <div className="rounded-[5px] border border-[var(--border)] bg-[var(--bg-sidebar)] px-4 py-2.5 text-[12px] text-[var(--ink-muted)]">
-            This tool is discoverable in the company catalog, but restricted to the <strong>Finance</strong> SSO group. Request access above to notify the Tool owner.
+          <div className="rounded-[12px] border border-[var(--border)] bg-[var(--bg-subtle)] px-4 py-3 text-[13px] text-[var(--ink-muted)]">
+            Discoverable in the company catalog, restricted to the <strong>Finance</strong> SSO group. Request access above to notify the Tool owner.
           </div>
         )}
       </div>
 
-      {/* Embedded Running Tool Preview (Hosted behind SSO) */}
+      {/* Embedded Running Tool Preview */}
       {toolOpen && canRun && (
-        <div className="rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-surface)] overflow-hidden">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--bg-sidebar)] px-4 py-2.5 text-[12px]">
+        <div className="rounded-[12px] border border-[var(--border-strong)] bg-[var(--bg-surface)] overflow-hidden">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--bg-subtle)] px-4 py-2.5 text-[12px]">
             <span className="font-mono text-[11px] text-[var(--ink-muted)]">
-              https://{tool.id}.meridian-ops.eu
+              https://{tool.id}.apps.company.eu
             </span>
-            <span className="inline-flex items-center gap-1.5 text-[11px] text-[var(--tile-sage-ink)]">
-              <CheckCircle2 size={12} />
+            <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[var(--pass)]">
+              <CheckCircle2 size={13} />
               <span>EU-sovereign runtime · Identity-aware SSO</span>
             </span>
           </div>
 
           <div className="p-5 flex flex-col gap-4">
             {tool.id === 'measurement-file-demo' ? (
-              <>
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <span className="text-[13px] font-medium text-[var(--ink)]">
+              <div className="overflow-x-auto">
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-3">
+                  <h2 className="text-[14px] font-semibold text-[var(--ink)]">
                     Measurement summary
-                  </span>
-                  <div className="flex items-center gap-1.5 text-[11px]">
-                    <span className="text-[var(--ink-faint)]">CSV file:</span>
+                  </h2>
+                  <div className="flex items-center gap-1.5 text-[12px]">
+                    <span className="text-[var(--ink-muted)]">CSV file:</span>
                     {(['valid.csv', 'missing-values.csv'] as const).map((file) => (
                       <button
                         key={file}
                         type="button"
                         onClick={() => setSampleFile(file)}
-                        className={`rounded-[4px] px-2.5 py-1 font-mono transition-colors cursor-pointer ${
+                        className={`rounded-[6px] px-2.5 py-1 font-mono text-[11px] transition-colors cursor-pointer ${
                           sampleFile === file
-                            ? 'bg-[var(--bg-active)] font-medium text-[var(--ink)]'
-                            : 'text-[var(--ink-muted)] hover:bg-[var(--bg-sidebar)]'
+                            ? 'bg-[var(--bg-active)] font-semibold text-[var(--ink)]'
+                            : 'text-[var(--ink-muted)] hover:bg-[var(--bg-subtle)]'
                         }`}
                       >
                         {file}
@@ -278,66 +271,66 @@ export const ToolPageView: React.FC<ToolPageViewProps> = ({
                   </div>
                 </div>
 
-                <table className="w-full text-left text-[12px] border-collapse">
+                <table className="w-full min-w-[460px] text-left text-[13px] border-collapse">
                   <thead>
-                    <tr className="border-b border-[var(--border)] text-[var(--ink-faint)]">
-                      <th className="py-2 font-medium">Measurement</th>
-                      <th className="py-2 font-medium">Readings</th>
-                      <th className="py-2 font-medium">Average</th>
-                      <th className="py-2 font-medium">Threshold</th>
-                      <th className="py-2 font-medium">Above threshold</th>
+                    <tr className="border-b border-[var(--border)] text-[var(--ink-muted)]">
+                      <th className="py-2 font-semibold">Measurement</th>
+                      <th className="py-2 text-right font-semibold">Readings</th>
+                      <th className="py-2 text-right font-semibold">Average</th>
+                      <th className="py-2 text-right font-semibold">Threshold</th>
+                      <th className="py-2 text-right font-semibold">Above threshold</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[var(--border)] text-[var(--ink)]">
+                  <tbody className="divide-y divide-[var(--border)] text-[var(--ink)] tabular-nums">
                     <tr>
                       <td className="py-2">Temperature (°C)</td>
-                      <td className="py-2">{sampleFile === 'valid.csv' ? '48' : '44 (4 missing)'}</td>
-                      <td className="py-2">20.4 °C</td>
-                      <td className="py-2">25.0 °C</td>
-                      <td className="py-2">0</td>
+                      <td className="py-2 text-right">{sampleFile === 'valid.csv' ? '48' : '44 (4 missing)'}</td>
+                      <td className="py-2 text-right">20.4 °C</td>
+                      <td className="py-2 text-right">25.0 °C</td>
+                      <td className="py-2 text-right">0</td>
                     </tr>
                     <tr>
                       <td className="py-2">Humidity (%)</td>
-                      <td className="py-2">{sampleFile === 'valid.csv' ? '48' : '44 (4 missing)'}</td>
-                      <td className="py-2">54.2 %</td>
-                      <td className="py-2">60.0 %</td>
-                      <td className="py-2">2</td>
+                      <td className="py-2 text-right">{sampleFile === 'valid.csv' ? '48' : '44 (4 missing)'}</td>
+                      <td className="py-2 text-right">54.2 %</td>
+                      <td className="py-2 text-right">60.0 %</td>
+                      <td className="py-2 text-right">2</td>
                     </tr>
                     <tr>
                       <td className="py-2">Air pressure (hPa)</td>
-                      <td className="py-2">{sampleFile === 'valid.csv' ? '48' : '44 (4 missing)'}</td>
-                      <td className="py-2">1014.8 hPa</td>
-                      <td className="py-2">1030.0 hPa</td>
-                      <td className="py-2">0</td>
+                      <td className="py-2 text-right">{sampleFile === 'valid.csv' ? '48' : '44 (4 missing)'}</td>
+                      <td className="py-2 text-right">1014.8 hPa</td>
+                      <td className="py-2 text-right">1030.0 hPa</td>
+                      <td className="py-2 text-right">0</td>
                     </tr>
                   </tbody>
                 </table>
-              </>
+              </div>
             ) : (
-              <div className="flex flex-col gap-1.5 py-2">
-                <span className="text-[13px] font-medium text-[var(--ink)]">
-                  {tool.name} ({tool.version}) is running in an isolated EU microVM
-                </span>
-                <p className="text-[12px] text-[var(--ink-muted)]">
-                  Access: {tool.accessLabel} · Network: {tool.egressSummary}. Zero local Python, Node, or .env setup required.
+              <div className="flex flex-col gap-1.5 py-1">
+                <h2 className="text-[14px] font-semibold text-[var(--ink)]">
+                  {tool.name} ({tool.version}) running in isolated EU microVM
+                </h2>
+                <p className="text-[13px] text-[var(--ink-muted)] max-w-[65ch]">
+                  Access: {tool.accessLabel}. Network: {tool.egressSummary}. Colleagues run this tool directly in the browser with zero local Python, Node, or .env setup.
                 </p>
               </div>
             )}
 
             {/* Workplace Feedback Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-3.5 text-[12px]">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-3.5 text-[13px]">
               <span className="text-[var(--ink-muted)]">
-                Spot something missing or broken? Share it directly with{' '}
-                <strong className="font-medium text-[var(--ink)]">{tool.owner}</strong>.
+                Spot something missing or broken? Share it with{' '}
+                <strong className="font-semibold text-[var(--ink)]">{tool.owner}</strong>.
               </span>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={() => {
                     setComposerKind('suggestion');
                     setJustReportedProblem(false);
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-[5px] border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:border-[var(--accent)] px-3 py-1.5 text-[12px] font-medium text-[var(--ink)] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--accent)] px-3 py-1.5 text-[12px] font-semibold text-[var(--ink)] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <MessageSquarePlus size={13} />
                   <span>Submit suggestion</span>
@@ -348,7 +341,7 @@ export const ToolPageView: React.FC<ToolPageViewProps> = ({
                     setComposerKind('problem');
                     setJustReportedProblem(false);
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-[5px] border border-[var(--border-strong)] bg-[var(--bg-canvas)] hover:border-[var(--signal)] px-3 py-1.5 text-[12px] font-medium text-[var(--signal)] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 rounded-[8px] border border-[var(--signal-border)] bg-[var(--signal-soft)] px-3 py-1.5 text-[12px] font-semibold text-[var(--signal)] transition-colors cursor-pointer whitespace-nowrap"
                 >
                   <AlertCircle size={13} />
                   <span>Report problem</span>
@@ -359,76 +352,94 @@ export const ToolPageView: React.FC<ToolPageViewProps> = ({
         </div>
       )}
 
-      {/* Suggestions & Problem Composer */}
+      {/* Suggestions & Problem Composer (explicit labels above inputs) */}
       {composerKind && (
         <form
           onSubmit={handleSubmit}
-          className="rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-surface)] p-5 flex flex-col gap-3"
+          className="rounded-[12px] border border-[var(--border-strong)] bg-[var(--bg-surface)] p-5 flex flex-col gap-4"
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[13px] font-semibold text-[var(--ink)]">
+            <h2 className="text-[15px] font-semibold text-[var(--ink)]">
               {composerKind === 'problem'
                 ? 'Report a problem (raises a Signal for the Tool owner)'
                 : 'Submit a Suggestion for a future draft branch'}
-            </span>
+            </h2>
             <button
               type="button"
               onClick={() => setComposerKind(null)}
               className="text-[var(--ink-faint)] hover:text-[var(--ink)] cursor-pointer"
-              aria-label="Close form"
+              aria-label="Close feedback form"
             >
-              <X size={15} />
+              <X size={16} />
             </button>
           </div>
 
-          <input
-            type="text"
-            required
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            placeholder={
-              composerKind === 'problem'
-                ? 'e.g. Average air pressure looks too low on missing-values.csv'
-                : 'e.g. Show a separate chart per measurement'
-            }
-            className="w-full rounded-[5px] border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-2 text-[13px] text-[var(--ink)] placeholder:text-[var(--ink-faint)] focus:border-[var(--accent)] focus:outline-none"
-          />
+          <div className="flex flex-col gap-1.5">
+            <label
+              htmlFor="feedback-title"
+              className="text-[12px] font-semibold text-[var(--ink)]"
+            >
+              Summary
+            </label>
+            <input
+              id="feedback-title"
+              type="text"
+              required
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder={
+                composerKind === 'problem'
+                  ? 'Example: Average air pressure looks too low on missing-values.csv'
+                  : 'Example: Show a separate chart per measurement'
+              }
+              className="w-full rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-2 text-[13px] text-[var(--ink)] placeholder:text-[var(--ink-faint)] focus:border-[var(--accent)] focus:outline-none"
+            />
+          </div>
 
-          <textarea
-            rows={2}
-            value={detail}
-            onChange={(e) => setDetail(e.target.value)}
-            placeholder="Optional context or example file so a Maker or Contributing maker can pull this onto a draft branch."
-            className="w-full rounded-[5px] border border-[var(--border)] bg-[var(--bg-canvas)] px-3 py-2 text-[13px] text-[var(--ink)] placeholder:text-[var(--ink-faint)] focus:border-[var(--accent)] focus:outline-none"
-          />
+          <div className="flex flex-col gap-1.5">
+            <label
+              htmlFor="feedback-detail"
+              className="text-[12px] font-semibold text-[var(--ink)]"
+            >
+              Context or sample file (optional)
+            </label>
+            <textarea
+              id="feedback-detail"
+              rows={2}
+              value={detail}
+              onChange={(e) => setDetail(e.target.value)}
+              placeholder="Describe what happened so a Maker can pull this onto a draft branch."
+              className="w-full rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-3 py-2 text-[13px] text-[var(--ink)] placeholder:text-[var(--ink-faint)] focus:border-[var(--accent)] focus:outline-none"
+            />
+          </div>
 
           <div className="flex items-center justify-end gap-2">
             <button
               type="button"
               onClick={() => setComposerKind(null)}
-              className="rounded-[5px] border border-[var(--border)] px-3 py-1.5 text-[12px] text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer"
+              className="rounded-[8px] border border-[var(--border-strong)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="rounded-[5px] bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-3.5 py-1.5 text-[12px] font-medium text-white cursor-pointer"
+              className="rounded-[8px] bg-[var(--accent)] hover:bg-[var(--accent-hover)] px-4 py-1.5 text-[13px] font-semibold text-white cursor-pointer"
             >
-              {composerKind === 'problem' ? 'Report problem' : 'Submit suggestion'}
+              {composerKind === 'problem' ? 'Send problem report' : 'Save suggestion'}
             </button>
           </div>
         </form>
       )}
 
       {justReportedProblem && (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-[5px] border border-[var(--signal)]/30 bg-[var(--signal)]/10 px-4 py-2.5 text-[12px] text-[var(--ink)]">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-[12px] border border-[var(--signal-border)] bg-[var(--signal-soft)] px-4 py-3 text-[13px] text-[var(--ink)]">
           <span>
             Problem logged under Suggestions and notified via <strong>Signals</strong>.
           </span>
           <button
             type="button"
             onClick={onOpenSignals}
-            className="font-medium text-[var(--signal)] hover:underline cursor-pointer"
+            className="font-semibold text-[var(--signal)] hover:underline cursor-pointer"
           >
             View in Signals →
           </button>
@@ -436,61 +447,55 @@ export const ToolPageView: React.FC<ToolPageViewProps> = ({
       )}
 
       {/* Suggestions List */}
-      <div className="flex flex-col">
-        <div className="flex items-center justify-between gap-2.5 pb-2">
-          <div className="flex items-center gap-2.5">
-            <span className="text-[10px] font-medium uppercase tracking-[1px] text-[var(--ink-muted)]">
-              SUGGESTIONS
-            </span>
-            <span className="text-[11px] text-[var(--ink-muted)]">
-              {suggestions.length} {suggestions.length === 1 ? 'item' : 'items'}
-            </span>
-          </div>
-          <span className="text-[11px] text-[var(--ink-faint)]">
-            Pull via <span className="font-mono">th mcp</span> onto a draft branch and merge on Release
+      <section className="rounded-[12px] border border-[var(--border)] bg-[var(--bg-surface)] overflow-hidden">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--bg-subtle)] px-5 py-3">
+          <h2 className="text-[14px] font-semibold text-[var(--ink)]">
+            Workplace Suggestions ({suggestions.length})
+          </h2>
+          <span className="text-[12px] text-[var(--ink-muted)]">
+            Pull via <code className="font-mono text-[11px]">th mcp</code> onto a draft branch
           </span>
         </div>
-        <SectionAnchorRule accentWidth={64} />
 
         {suggestions.length === 0 ? (
-          <p className="py-8 text-[13px] text-[var(--ink-faint)]">
-            No suggestions yet. Colleagues can suggest improvements or report issues above without writing code.
+          <p className="px-5 py-8 text-[13px] text-[var(--ink-muted)]">
+            No suggestions yet. Colleagues can suggest improvements or report problems above without writing code.
           </p>
         ) : (
           <div className="divide-y divide-[var(--border)]">
             {suggestions.map((s) => (
-              <div key={s.id} className="py-4 flex flex-col gap-1.5">
+              <div key={s.id} className="px-5 py-4 flex flex-col gap-1.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[13px] font-medium text-[var(--ink)]">{s.title}</span>
+                  <span className="text-[14px] font-semibold text-[var(--ink)]">{s.title}</span>
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() => handleCopyBranchPrompt(s)}
-                      className="inline-flex items-center gap-1 rounded-[4px] border border-[var(--border)] bg-[var(--bg-canvas)] hover:border-[var(--accent)] px-2 py-0.5 text-[11px] text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1 rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--accent)] px-2.5 py-1 text-[11px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors cursor-pointer whitespace-nowrap"
                     >
                       {copiedSugId === s.id ? <Check size={11} /> : <Copy size={11} />}
                       <span>{copiedSugId === s.id ? 'Copied' : 'Copy branch prompt'}</span>
                     </button>
                     <span
-                      className={`rounded-[4px] px-2 py-0.5 text-[11px] font-medium ${
+                      className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
                         s.kind === 'problem'
-                          ? 'bg-[var(--signal)]/10 text-[var(--signal)]'
-                          : 'bg-[var(--bg-badge)] text-[var(--ink-muted)]'
+                          ? 'border-[var(--signal-border)] bg-[var(--signal-soft)] text-[var(--signal)]'
+                          : 'border-[var(--border)] bg-[var(--bg-badge)] text-[var(--ink-muted)]'
                       }`}
                     >
                       {s.kind === 'problem' ? 'Problem' : 'Suggestion'}
                     </span>
                   </div>
                 </div>
-                <p className="text-[13px] text-[var(--ink-muted)]">{s.detail}</p>
-                <span className="text-[11px] text-[var(--ink-faint)]">
+                <p className="text-[13px] text-[var(--ink-muted)] max-w-[70ch]">{s.detail}</p>
+                <span className="text-[12px] text-[var(--ink-faint)]">
                   By {s.author} · {s.createdAt}
                 </span>
               </div>
             ))}
           </div>
         )}
-      </div>
+      </section>
     </div>
   );
 };
