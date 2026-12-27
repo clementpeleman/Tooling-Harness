@@ -1,0 +1,684 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-25T09:50:00Z",
+  "title": "Design System: Tooling Harness",
+  "extensions": {
+    "colorMeta": {
+      "cobalt-action": {
+        "role": "primary",
+        "displayName": "Cobalt Action",
+        "canonical": "#1d4ed8",
+        "tonalRamp": [
+          "#0b1d52",
+          "#132f82",
+          "#1e40af",
+          "#1d4ed8",
+          "#3b82f6",
+          "#93c5fd",
+          "#dbeafe",
+          "#eff6ff"
+        ]
+      },
+      "cobalt-deep": {
+        "role": "primary",
+        "displayName": "Cobalt Deep",
+        "canonical": "#1e40af",
+        "tonalRamp": [
+          "#091845",
+          "#112970",
+          "#1e3a8a",
+          "#1e40af",
+          "#2563eb",
+          "#60a5fa",
+          "#bfdbfe",
+          "#eff6ff"
+        ]
+      },
+      "beacon-blue": {
+        "role": "primary",
+        "displayName": "Beacon Blue",
+        "canonical": "#2563eb",
+        "tonalRamp": [
+          "#0c1f59",
+          "#163594",
+          "#1d4ed8",
+          "#2563eb",
+          "#3b82f6",
+          "#93c5fd",
+          "#dbeafe",
+          "#f0f7ff"
+        ]
+      },
+      "cobalt-wash": {
+        "role": "primary",
+        "displayName": "Cobalt Wash",
+        "canonical": "#e8f0fe",
+        "tonalRamp": [
+          "#102452",
+          "#1d3f8a",
+          "#2b5cc2",
+          "#5282e8",
+          "#8ab0f5",
+          "#bfd6fb",
+          "#e8f0fe",
+          "#f5f9ff"
+        ]
+      },
+      "cobalt-edge": {
+        "role": "primary",
+        "displayName": "Cobalt Edge",
+        "canonical": "#b8cffc",
+        "tonalRamp": [
+          "#102554",
+          "#1c3f8c",
+          "#2b5ec7",
+          "#4f81e8",
+          "#85acf7",
+          "#b8cffc",
+          "#dde8fe",
+          "#f3f7ff"
+        ]
+      },
+      "midnight-spine": {
+        "role": "secondary",
+        "displayName": "Midnight Spine",
+        "canonical": "#0c1526",
+        "tonalRamp": [
+          "#0c1526",
+          "#132038",
+          "#1b2d4f",
+          "#263f6e",
+          "#3b5b96",
+          "#6d8bc2",
+          "#b5c6e3",
+          "#f0f5ff"
+        ]
+      },
+      "spine-surface": {
+        "role": "secondary",
+        "displayName": "Spine Surface",
+        "canonical": "#132038",
+        "tonalRamp": [
+          "#0a1221",
+          "#132038",
+          "#1b2d4f",
+          "#284170",
+          "#3f609c",
+          "#7290c7",
+          "#b8c9e6",
+          "#f0f5ff"
+        ]
+      },
+      "spine-active": {
+        "role": "secondary",
+        "displayName": "Spine Active",
+        "canonical": "#1b2d4f",
+        "tonalRamp": [
+          "#0c1526",
+          "#14223d",
+          "#1b2d4f",
+          "#294375",
+          "#4164a1",
+          "#7594cc",
+          "#bacbe8",
+          "#f1f6ff"
+        ]
+      },
+      "spine-rule": {
+        "role": "secondary",
+        "displayName": "Spine Rule",
+        "canonical": "#213459",
+        "tonalRamp": [
+          "#0d1629",
+          "#162542",
+          "#213459",
+          "#304b80",
+          "#496ca8",
+          "#7c9bd1",
+          "#bfd0eb",
+          "#f2f6ff"
+        ]
+      },
+      "spine-ice": {
+        "role": "secondary",
+        "displayName": "Spine Ice",
+        "canonical": "#f0f5ff",
+        "tonalRamp": [
+          "#111c33",
+          "#1e3157",
+          "#2f4b82",
+          "#4d6fa8",
+          "#7b9bd1",
+          "#b5c8eb",
+          "#dce7fa",
+          "#f0f5ff"
+        ]
+      },
+      "spine-mist": {
+        "role": "secondary",
+        "displayName": "Spine Mist",
+        "canonical": "#b5c6e3",
+        "tonalRamp": [
+          "#101b30",
+          "#1c2e52",
+          "#2c467a",
+          "#4667a1",
+          "#7493c7",
+          "#b5c6e3",
+          "#d8e2f3",
+          "#f2f6fc"
+        ]
+      },
+      "spine-slate": {
+        "role": "secondary",
+        "displayName": "Spine Slate",
+        "canonical": "#8fa5ca",
+        "tonalRamp": [
+          "#111c30",
+          "#1e3052",
+          "#2f4978",
+          "#48689e",
+          "#6b89bd",
+          "#8fa5ca",
+          "#c7d4ea",
+          "#f1f5fb"
+        ]
+      },
+      "spine-dot": {
+        "role": "secondary",
+        "displayName": "Spine Dot",
+        "canonical": "#60a5fa",
+        "tonalRamp": [
+          "#0d2247",
+          "#163b7a",
+          "#1e56b0",
+          "#2f74e0",
+          "#60a5fa",
+          "#93c5fd",
+          "#cce3fe",
+          "#f0f7ff"
+        ]
+      },
+      "gate-teal": {
+        "role": "tertiary",
+        "displayName": "Gate Teal",
+        "canonical": "#0f766e",
+        "tonalRamp": [
+          "#082f2c",
+          "#0c4f4a",
+          "#0f766e",
+          "#14968c",
+          "#2bb8ad",
+          "#72dad0",
+          "#c2f0eb",
+          "#eefaf8"
+        ]
+      },
+      "gate-teal-wash": {
+        "role": "tertiary",
+        "displayName": "Gate Teal Wash",
+        "canonical": "#e6f6f4",
+        "tonalRamp": [
+          "#0a2e2b",
+          "#11524d",
+          "#187870",
+          "#2a9e95",
+          "#5ec4bc",
+          "#9ee0d8",
+          "#e6f6f4",
+          "#f4fbfa"
+        ]
+      },
+      "gate-teal-edge": {
+        "role": "tertiary",
+        "displayName": "Gate Teal Edge",
+        "canonical": "#9ee0d8",
+        "tonalRamp": [
+          "#092e2b",
+          "#10524c",
+          "#167870",
+          "#289e94",
+          "#5bc4ba",
+          "#9ee0d8",
+          "#d5f3ef",
+          "#f2fbf9"
+        ]
+      },
+      "scope-amber": {
+        "role": "tertiary",
+        "displayName": "Scope Amber",
+        "canonical": "#9a4a06",
+        "tonalRamp": [
+          "#361902",
+          "#5e2c04",
+          "#9a4a06",
+          "#c2610c",
+          "#e58722",
+          "#f5b85b",
+          "#fde4b4",
+          "#fff8e7"
+        ]
+      },
+      "scope-amber-wash": {
+        "role": "tertiary",
+        "displayName": "Scope Amber Wash",
+        "canonical": "#fef3c7",
+        "tonalRamp": [
+          "#381c04",
+          "#633208",
+          "#964d0d",
+          "#c7721c",
+          "#eaa144",
+          "#f7c96e",
+          "#fef3c7",
+          "#fffbeb"
+        ]
+      },
+      "scope-amber-edge": {
+        "role": "tertiary",
+        "displayName": "Scope Amber Edge",
+        "canonical": "#f7c96e",
+        "tonalRamp": [
+          "#381b04",
+          "#633107",
+          "#964c0c",
+          "#c7701a",
+          "#ea9e3f",
+          "#f7c96e",
+          "#fce6b6",
+          "#fff9eb"
+        ]
+      },
+      "signal-terracotta": {
+        "role": "tertiary",
+        "displayName": "Signal Terracotta",
+        "canonical": "#b9380c",
+        "tonalRamp": [
+          "#3b1104",
+          "#6e2007",
+          "#9a2e0a",
+          "#b9380c",
+          "#e05624",
+          "#f58d62",
+          "#fccab3",
+          "#fff3ed"
+        ]
+      },
+      "signal-peach-wash": {
+        "role": "tertiary",
+        "displayName": "Signal Peach Wash",
+        "canonical": "#ffedd5",
+        "tonalRamp": [
+          "#3b1506",
+          "#6b260b",
+          "#9e3911",
+          "#cf5623",
+          "#ed8553",
+          "#f9b584",
+          "#ffedd5",
+          "#fff7ed"
+        ]
+      },
+      "signal-peach-edge": {
+        "role": "tertiary",
+        "displayName": "Signal Peach Edge",
+        "canonical": "#f9b584",
+        "tonalRamp": [
+          "#3b1405",
+          "#6b250a",
+          "#9e3810",
+          "#cf5521",
+          "#ed8350",
+          "#f9b584",
+          "#fedcc2",
+          "#fff6ed"
+        ]
+      },
+      "ice-canvas": {
+        "role": "neutral",
+        "displayName": "Ice Canvas",
+        "canonical": "#f4f7fb",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#52637a",
+          "#7e90a8",
+          "#b8c6d9",
+          "#e2eaf4",
+          "#f4f7fb"
+        ]
+      },
+      "crisp-surface": {
+        "role": "neutral",
+        "displayName": "Crisp Surface",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#384659",
+          "#596a86",
+          "#8797b0",
+          "#c2cde0",
+          "#edf2f9",
+          "#ffffff"
+        ]
+      },
+      "frost-subtle": {
+        "role": "neutral",
+        "displayName": "Frost Subtle",
+        "canonical": "#edf2f9",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e2b40",
+          "#354660",
+          "#556885",
+          "#8194b0",
+          "#b6c5dc",
+          "#dce5f2",
+          "#edf2f9"
+        ]
+      },
+      "frost-active": {
+        "role": "neutral",
+        "displayName": "Frost Active",
+        "canonical": "#e2ebf8",
+        "tonalRamp": [
+          "#0f182b",
+          "#1d2d4a",
+          "#32486e",
+          "#506a94",
+          "#7b95bf",
+          "#b0c4e3",
+          "#cedcf0",
+          "#e2ebf8"
+        ]
+      },
+      "badge-wash": {
+        "role": "neutral",
+        "displayName": "Badge Wash",
+        "canonical": "#eef3fa",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e2b42",
+          "#354663",
+          "#556887",
+          "#8295b3",
+          "#b7c6de",
+          "#dde6f4",
+          "#eef3fa"
+        ]
+      },
+      "slate-rule": {
+        "role": "neutral",
+        "displayName": "Slate Rule",
+        "canonical": "#d8e1ef",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e2b42",
+          "#354766",
+          "#54688a",
+          "#7f93b5",
+          "#aebdd6",
+          "#d8e1ef",
+          "#f3f6fb"
+        ]
+      },
+      "slate-rule-strong": {
+        "role": "neutral",
+        "displayName": "Slate Rule Strong",
+        "canonical": "#bcc9de",
+        "tonalRamp": [
+          "#0f172a",
+          "#1d2a40",
+          "#334563",
+          "#516587",
+          "#798eb0",
+          "#9eb0cc",
+          "#bcc9de",
+          "#f0f4fa"
+        ]
+      },
+      "harbor-ink": {
+        "role": "neutral",
+        "displayName": "Harbor Ink",
+        "canonical": "#0f172a",
+        "tonalRamp": [
+          "#0f172a",
+          "#1e293b",
+          "#334155",
+          "#475569",
+          "#64748b",
+          "#94a3b8",
+          "#cbd5e1",
+          "#f1f5f9"
+        ]
+      },
+      "slate-muted": {
+        "role": "neutral",
+        "displayName": "Slate Muted",
+        "canonical": "#42526b",
+        "tonalRamp": [
+          "#111927",
+          "#232f42",
+          "#42526b",
+          "#596a86",
+          "#7889a3",
+          "#a3b1c6",
+          "#d0d9e8",
+          "#f2f5fa"
+        ]
+      },
+      "slate-faint": {
+        "role": "neutral",
+        "displayName": "Slate Faint",
+        "canonical": "#596a86",
+        "tonalRamp": [
+          "#121a29",
+          "#253247",
+          "#3d4d66",
+          "#596a86",
+          "#7a8ba6",
+          "#a5b3c9",
+          "#d2dbe9",
+          "#f3f6fb"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline / Page Title",
+        "purpose": "Top-level view headings (Tool catalog, Draft version review, Signals, Tool register, and active tool titles)."
+      },
+      "title": {
+        "displayName": "Title / Panel Banner",
+        "purpose": "Primary subject headers inside draft summary and release confirmation cards."
+      },
+      "subhead": {
+        "displayName": "Subhead / Row & Section Title",
+        "purpose": "Directory tool titles, card section headers, and posture-bar primary values."
+      },
+      "lead": {
+        "displayName": "Lead Body",
+        "purpose": "View-level introductory descriptions directly beneath the 28px page title."
+      },
+      "body": {
+        "displayName": "Operational Body",
+        "purpose": "Tool descriptions, Gate check summaries, buttons, inputs, navigation links, and table cells."
+      },
+      "label": {
+        "displayName": "UI Label",
+        "purpose": "Table column headers, form field labels, segmented tab items, and posture-bar captions."
+      },
+      "mono-code": {
+        "displayName": "Monospace Code",
+        "purpose": "Copyable coding-agent fix prompts and inline CLI or storage path references."
+      },
+      "mono-ref": {
+        "displayName": "Monospace Reference",
+        "purpose": "Git branch refs, semantic version tags, sample filenames, runtime URLs, shortcut keycaps, and tabular counters."
+      }
+    },
+    "shadows": [
+      {
+        "name": "none",
+        "value": "none",
+        "purpose": "Border-only elevation: panels, tables, posture bars, and controls rely on 1px solid cool-slate rules (#d8e1ef / #bcc9de) and tonal background steps rather than drop shadows."
+      }
+    ],
+    "motion": [
+      {
+        "name": "view-settle",
+        "value": "180ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Gentle 4px upward settle and 0.92-to-1 opacity entrance when switching primary workspace views; disabled under prefers-reduced-motion."
+      },
+      {
+        "name": "control-press",
+        "value": "translateY(0.5px)",
+        "purpose": "Tactile active press micro-shift on enabled buttons; disabled under prefers-reduced-motion."
+      },
+      {
+        "name": "color-transition",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Crisp background, border, and ink transitions across interactive rows, buttons, and spine items."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "High-contrast Cobalt Action trigger reserved for the primary progression on an operational view (New tool, Approve as IT Admin, Release).",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"M12 5v14\"/></svg><span>New tool</span></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 8px; border-radius: var(--radius-control, 8px); background: var(--accent, #1d4ed8); color: #ffffff; border: 1px solid transparent; padding: 10px 16px; font-family: var(--font-sans, 'Public Sans', sans-serif); font-size: 13px; font-weight: 600; line-height: 1.35; cursor: pointer; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-primary:hover { background: var(--accent-hover, #1e40af); } .ds-btn-primary:focus-visible { outline: 2px solid var(--accent, #1d4ed8); outline-offset: 2px; } .ds-btn-primary:active { transform: translateY(0.5px); }"
+    },
+    {
+      "name": "Secondary Surface Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Border-crisp white control for secondary actions such as Export CSV (NIS2 / AI Act), Try Draft preview, and Copy for coding agent.",
+      "html": "<button type=\"button\" class=\"ds-btn-secondary\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"7 10 12 15 17 10\"/><line x1=\"12\" y1=\"15\" x2=\"12\" y2=\"3\"/></svg><span>Export CSV (NIS2 / AI Act)</span></button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 8px; border-radius: var(--radius-control, 8px); background: var(--bg-surface, #ffffff); color: var(--ink, #0f172a); border: 1px solid var(--border-strong, #bcc9de); padding: 10px 16px; font-family: var(--font-sans, 'Public Sans', sans-serif); font-size: 13px; font-weight: 600; line-height: 1.35; cursor: pointer; transition: border-color 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-secondary:hover { background: var(--bg-subtle, #edf2f9); border-color: var(--accent, #1d4ed8); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--accent, #1d4ed8); outline-offset: 2px; } .ds-btn-secondary:active { transform: translateY(0.5px); }"
+    },
+    {
+      "name": "Midnight Spine Navigation Rail",
+      "kind": "nav",
+      "refersTo": "spine-nav-item-active",
+      "description": "Authoritative midnight-cobalt wayfinding rail with BrandMark lockup, active bordered destination, and live monospace counter pills.",
+      "html": "<nav class=\"ds-spine\" aria-label=\"Workspace navigation\"><div class=\"ds-spine-brand\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><rect x=\"1\" y=\"1\" width=\"22\" height=\"22\" rx=\"6\" fill=\"#2563EB\"/><rect x=\"6\" y=\"6.5\" width=\"12\" height=\"2.6\" rx=\"1.3\" fill=\"#FFFFFF\"/><rect x=\"10.7\" y=\"9.1\" width=\"2.6\" height=\"8.4\" rx=\"1.3\" fill=\"#FFFFFF\"/><rect x=\"6\" y=\"14.9\" width=\"3.2\" height=\"2.6\" rx=\"1.3\" fill=\"#93C5FD\"/></svg><div><div class=\"ds-spine-title\">Tooling Harness</div><div class=\"ds-spine-sub\">EU-Sovereign Workspace</div></div></div><button type=\"button\" class=\"ds-spine-item ds-spine-item--active\"><span>Tool catalog</span><span class=\"ds-spine-count\">6</span></button><button type=\"button\" class=\"ds-spine-item\"><span>Draft review</span><span class=\"ds-spine-count ds-spine-count--draft\">1</span></button></nav>",
+      "css": ".ds-spine { width: 256px; background: var(--spine-bg, #0c1526); border: 1px solid var(--spine-border, #213459); border-radius: 12px; padding: 16px 14px; display: flex; flex-direction: column; gap: 4px; font-family: var(--font-sans, 'Public Sans', sans-serif); } .ds-spine-brand { display: flex; align-items: center; gap: 10px; padding: 0 8px 14px; } .ds-spine-title { font-size: 15px; font-weight: 700; letter-spacing: -0.015em; color: var(--spine-ink, #f0f5ff); } .ds-spine-sub { font-size: 11px; color: var(--spine-faint, #8fa5ca); } .ds-spine-item { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 10px; border-radius: var(--radius-control, 8px); border: 1px solid transparent; background: transparent; color: var(--spine-muted, #b5c6e3); padding: 8px 12px; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer; transition: background-color 150ms, color 150ms; } .ds-spine-item:hover { background: var(--spine-surface, #132038); color: var(--spine-ink, #f0f5ff); } .ds-spine-item:focus-visible { outline: 2px solid var(--spine-dot, #60a5fa); outline-offset: 2px; } .ds-spine-item:active { transform: translateY(0.5px); } .ds-spine-item--active { background: var(--spine-active, #1b2d4f); border-color: var(--spine-border, #213459); color: var(--spine-ink, #f0f5ff); font-weight: 600; } .ds-spine-count { border-radius: 9999px; background: var(--spine-surface, #132038); color: var(--spine-muted, #b5c6e3); padding: 2px 8px; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; font-variant-numeric: tabular-nums; } .ds-spine-count--draft { background: #2563eb; color: #ffffff; font-weight: 600; }"
+    },
+    {
+      "name": "Interactive Governance Posture Bar",
+      "kind": "card",
+      "refersTo": "posture-bar",
+      "description": "Signature 3-segment connected hairline bar surfacing waiting Draft reviews, secretless connector posture, and open continuity Signals.",
+      "html": "<div class=\"ds-posture-bar\"><button type=\"button\" class=\"ds-posture-seg\"><div><div class=\"ds-posture-label\">Draft clearance queue</div><div class=\"ds-posture-val\">Measurement File Checker</div></div><span class=\"ds-pill ds-pill--cobalt\">draft-042</span></button><button type=\"button\" class=\"ds-posture-seg\"><div><div class=\"ds-posture-label\">Network &amp; secretless posture</div><div class=\"ds-posture-val\">2 proxy · 4 isolated</div></div><span class=\"ds-pill ds-pill--pass\">0 .env keys</span></button><button type=\"button\" class=\"ds-posture-seg\"><div><div class=\"ds-posture-label\">Continuity &amp; Signals</div><div class=\"ds-posture-val\">SCIM owner &amp; user reports</div></div><span class=\"ds-pill ds-pill--signal\">3 open</span></button></div>",
+      "css": ".ds-posture-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: var(--radius-panel, 12px); border: 1px solid var(--border, #d8e1ef); background: var(--bg-surface, #ffffff); overflow: hidden; font-family: var(--font-sans, 'Public Sans', sans-serif); } .ds-posture-seg { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; background: transparent; border: 0; border-right: 1px solid var(--border, #d8e1ef); text-align: left; cursor: pointer; transition: background-color 150ms; } .ds-posture-seg:last-child { border-right: 0; } .ds-posture-seg:hover { background: var(--bg-subtle, #edf2f9); } .ds-posture-seg:focus-visible { outline: 2px solid var(--accent, #1d4ed8); outline-offset: -2px; } .ds-posture-seg:active { background: var(--bg-active, #e2ebf8); } .ds-posture-label { font-size: 12px; font-weight: 500; color: var(--ink-muted, #42526b); } .ds-posture-val { margin-top: 2px; font-size: 14px; font-weight: 600; color: var(--ink, #0f172a); font-variant-numeric: tabular-nums; } .ds-pill { border-radius: 9999px; padding: 2px 10px; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; } .ds-pill--cobalt { background: var(--accent-soft, #e8f0fe); border: 1px solid var(--accent-border, #b8cffc); color: var(--accent-ink, #1d4ed8); } .ds-pill--pass { background: var(--pass-soft, #e6f6f4); border: 1px solid var(--pass-border, #9ee0d8); color: var(--pass, #0f766e); } .ds-pill--signal { background: var(--signal-soft, #ffedd5); border: 1px solid var(--signal-border, #f9b584); color: var(--signal, #b9380c); }"
+    },
+    {
+      "name": "Search Input with Shortcut Keycap",
+      "kind": "input",
+      "refersTo": "search-input",
+      "description": "High-clarity catalog filter input with stronger resting border, leading search glyph, and 4px-rounded monospace keyboard shortcut hint.",
+      "html": "<label class=\"ds-search\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"ds-search-icon\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg><input type=\"search\" class=\"ds-search-field\" placeholder=\"Search tools, owners, or connectors...\" aria-label=\"Search tools, owners, or connectors\" /><kbd class=\"ds-search-kbd\">⌘K</kbd></label>",
+      "css": ".ds-search { display: flex; align-items: center; gap: 10px; border-radius: var(--radius-control, 8px); border: 1px solid var(--border-strong, #bcc9de); background: var(--bg-surface, #ffffff); padding: 10px 14px; font-family: var(--font-sans, 'Public Sans', sans-serif); transition: border-color 150ms; } .ds-search:hover { border-color: var(--ink-faint, #596a86); } .ds-search:focus-within { border-color: var(--accent, #1d4ed8); outline: 2px solid var(--accent, #1d4ed8); outline-offset: 2px; } .ds-search-icon { color: var(--ink-faint, #596a86); flex-shrink: 0; } .ds-search-field { flex: 1; border: 0; background: transparent; color: var(--ink, #0f172a); font-family: inherit; font-size: 13px; outline: none; } .ds-search-field::placeholder { color: var(--ink-faint, #596a86); } .ds-search-kbd { border-radius: 4px; border: 1px solid var(--border, #d8e1ef); background: var(--bg-subtle, #edf2f9); padding: 2px 6px; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; color: var(--ink-faint, #596a86); }"
+    },
+    {
+      "name": "Segmented View Switcher",
+      "kind": "nav",
+      "refersTo": "segmented-tabs",
+      "description": "8px-rounded bordered tab track containing 6px-rounded view segments with tabular monospace item counts.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button type=\"button\" role=\"tab\" aria-selected=\"true\" class=\"ds-tab ds-tab--active\"><span>Discoverable</span><span class=\"ds-tab-count\">5</span></button><button type=\"button\" role=\"tab\" aria-selected=\"false\" class=\"ds-tab\"><span>My tools</span><span class=\"ds-tab-count\">2</span></button><button type=\"button\" role=\"tab\" aria-selected=\"false\" class=\"ds-tab\"><span>Archived</span><span class=\"ds-tab-count\">1</span></button></div>",
+      "css": ".ds-tabs { display: inline-flex; align-items: center; gap: 4px; border-radius: var(--radius-control, 8px); border: 1px solid var(--border, #d8e1ef); background: var(--bg-surface, #ffffff); padding: 4px; font-family: var(--font-sans, 'Public Sans', sans-serif); } .ds-tab { display: inline-flex; align-items: center; gap: 8px; border-radius: 6px; border: 0; background: transparent; color: var(--ink-muted, #42526b); padding: 6px 12px; font-family: inherit; font-size: 12px; font-weight: 500; cursor: pointer; transition: color 150ms, background-color 150ms; } .ds-tab:hover { color: var(--ink, #0f172a); } .ds-tab:focus-visible { outline: 2px solid var(--accent, #1d4ed8); outline-offset: 2px; } .ds-tab:active { transform: translateY(0.5px); } .ds-tab--active { background: var(--bg-active, #e2ebf8); color: var(--ink, #0f172a); font-weight: 600; } .ds-tab-count { font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; color: var(--ink-faint, #596a86); font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Semantic Governance Status Pills",
+      "kind": "chip",
+      "refersTo": "status-pill-pass",
+      "description": "Three-channel governance posture pills pairing soft wash fills, 1px hue-matched borders, and AA-compliant semantic ink.",
+      "html": "<div class=\"ds-chip-row\"><span class=\"ds-status ds-status--pass\">4/4 passed</span><span class=\"ds-status ds-status--warn\">Scope notice</span><span class=\"ds-status ds-status--signal\">Blocking</span></div>",
+      "css": ".ds-chip-row { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; font-family: var(--font-sans, 'Public Sans', sans-serif); } .ds-status { display: inline-flex; align-items: center; border-radius: 9999px; padding: 2px 10px; font-size: 11px; font-weight: 600; line-height: 1.35; font-variant-numeric: tabular-nums; } .ds-status--pass { background: var(--pass-soft, #e6f6f4); border: 1px solid var(--pass-border, #9ee0d8); color: var(--pass, #0f766e); font-family: var(--font-mono, 'JetBrains Mono', monospace); } .ds-status--warn { background: var(--warn-soft, #fef3c7); border: 1px solid var(--warn-border, #f7c96e); color: var(--warn, #9a4a06); } .ds-status--signal { background: var(--signal-soft, #ffedd5); border: 1px solid var(--signal-border, #f9b584); color: var(--signal, #b9380c); }"
+    },
+    {
+      "name": "Catalog Directory Row & Department ToolTile",
+      "kind": "custom",
+      "refersTo": "tool-tile",
+      "description": "12px-rounded bordered directory row pairing a 10px-rounded department ToolTile, category chip, egress scope badge, and passing version pill.",
+      "html": "<button type=\"button\" class=\"ds-tool-row\"><div class=\"ds-tool-main\"><span class=\"ds-tile ds-tile--blue\" aria-hidden=\"true\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10\"/><path d=\"m9 12 2 2 4-4\"/></svg></span><div><div class=\"ds-tool-head\"><span class=\"ds-tool-name\">Measurement File Checker</span><span class=\"ds-tool-cat\">Operations</span></div><div class=\"ds-tool-desc\">Validates lab CSV uploads for temperature, humidity, and air pressure thresholds.</div></div></div><div class=\"ds-tool-meta\"><span class=\"ds-scope-chip\">Isolated (no internet)</span><span class=\"ds-scope-chip ds-scope-chip--mono\">/data</span><span class=\"ds-ver-pill\">v1.0</span></div></button>",
+      "css": ".ds-tool-row { display: flex; width: 100%; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; border-radius: var(--radius-panel, 12px); border: 1px solid var(--border, #d8e1ef); background: var(--bg-surface, #ffffff); padding: 16px 20px; text-align: left; font-family: var(--font-sans, 'Public Sans', sans-serif); cursor: pointer; transition: background-color 150ms, border-color 150ms; } .ds-tool-row:hover { background: var(--bg-subtle, #edf2f9); } .ds-tool-row:hover .ds-tool-name { color: var(--accent-ink, #1d4ed8); } .ds-tool-row:focus-visible { outline: 2px solid var(--accent, #1d4ed8); outline-offset: 2px; } .ds-tool-row:active { transform: translateY(0.5px); } .ds-tool-main { display: flex; align-items: flex-start; gap: 14px; min-width: 0; } .ds-tile { display: inline-flex; width: 38px; height: 38px; flex-shrink: 0; align-items: center; justify-content: center; border-radius: var(--radius-tile, 10px); } .ds-tile--blue { background: var(--tile-blue-bg, #e8f0fe); border: 1px solid var(--tile-blue-border, #bfd3fb); color: var(--tile-blue-ink, #1d4ed8); } .ds-tool-head { display: flex; align-items: center; gap: 8px; } .ds-tool-name { font-size: 14px; font-weight: 600; color: var(--ink, #0f172a); transition: color 150ms; } .ds-tool-cat { border-radius: 6px; background: var(--bg-badge, #eef3fa); padding: 2px 8px; font-size: 11px; font-weight: 500; color: var(--ink-muted, #42526b); } .ds-tool-desc { margin-top: 2px; font-size: 13px; line-height: 1.45; color: var(--ink-muted, #42526b); } .ds-tool-meta { display: flex; align-items: center; gap: 8px; } .ds-scope-chip { border-radius: 6px; border: 1px solid var(--border, #d8e1ef); background: var(--bg-subtle, #edf2f9); padding: 2px 8px; font-size: 11px; font-weight: 500; color: var(--ink-muted, #42526b); } .ds-scope-chip--mono { font-family: var(--font-mono, 'JetBrains Mono', monospace); } .ds-ver-pill { border-radius: 9999px; border: 1px solid var(--pass-border, #9ee0d8); background: var(--pass-soft, #e6f6f4); padding: 2px 10px; font-family: var(--font-mono, 'JetBrains Mono', monospace); font-size: 11px; font-weight: 500; color: var(--pass, #0f766e); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Cobalt Spine",
+    "overview": "Tooling Harness speaks in a modern European wayfinding register: an authoritative midnight-cobalt navigation spine anchored beside an airy, daylight-clear operational workspace. The split frame signals institutional IT governance on the rail while keeping day-to-day tool discovery, Draft review, and workplace Suggestions approachable for lab technicians, finance leads, and legal counsel alike.\n\nEvery surface favors calm structural legibility over visual theatrics. The system explicitly rejects washed-out all-grey SaaS clones where navigation bleeds into content, dark SOC/NOC cyber-dashboards drenched in neon alarms, and nostalgic paper or vintage hardware costumes. Motion stays functional and brief: primary views settle upward by 4px over 180ms (`cubic-bezier(0.16, 1, 0.3, 1)`), active controls press down by 0.5px, and both effects step aside immediately under `prefers-reduced-motion`.",
+    "keyCharacteristics": [
+      "Anchored 256px midnight-cobalt navigation spine paired with a bright ice-slate operational canvas and crisp white data panels.",
+      "Connected hairline posture and clearance bars that summarize draft queues, network isolation, and continuity Signals at the top of operational views.",
+      "Border-only elevation using 1px cool-slate structural rules and tonal surface shifts without drop shadows.",
+      "Self-hosted `Public Sans` for clear institutional prose paired with `JetBrains Mono` reserved strictly for Git refs, version tags, file paths, shortcut keycaps, and tabular metrics.",
+      "Three disciplined semantic governance channels: deep teal for verified Gate clearance, warm amber for scope notices and archived states, and burnt terracotta for blocking findings, kill-switches, and open Signals."
+    ],
+    "rules": [
+      {
+        "name": "The Spine-Workspace Split Rule",
+        "body": "Keep the deep midnight-cobalt palette (`#0c1526` through `#213459`) confined exclusively to the navigation spine and mobile header bar; operational workspaces remain bright (`#f4f7fb` canvas with `#ffffff` panels) in light mode and shift cleanly via `[data-theme=\"dark\"]` tokens when toggled.",
+        "section": "colors"
+      },
+      {
+        "name": "The Semantic Posture Rule",
+        "body": "Reserve Cobalt (`#1d4ed8`) for interactive actions and pending human decisions, Gate Teal (`#0f766e`) for verified automated checks and healthy posture, Scope Amber (`#9a4a06`) for non-blocking notices and soft archives, and Signal Terracotta (`#b9380c`) for hard blocks, disabled kill-switches, and open operational Signals.",
+        "section": "colors"
+      },
+      {
+        "name": "The Monospace Restraint Rule",
+        "body": "Set prose, navigation, buttons, and table headers in `Public Sans`; apply `JetBrains Mono` strictly to Git branches, draft/version identifiers, file paths, CLI commands, domain URLs, shortcut keycaps, and numeric badge counters.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Alignment Rule",
+        "body": "Enforce `font-variant-numeric: tabular-nums` on every table, posture metric, badge counter, and timestamp so vertically stacked readings, counts, and versions align to the pixel.",
+        "section": "typography"
+      },
+      {
+        "name": "The Border-Only Elevation Rule",
+        "body": "Separate panels, rows, and controls with `1px` solid borders and tonal background steps; never pair a structural border with a soft box-shadow or floating card blur.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the `256px` left navigation spine in Midnight Spine (`#0c1526`) paired with the bright Ice Canvas (`#f4f7fb`) and Crisp Surface (`#ffffff`) workspace so wayfinding and operational content maintain an unmistakable boundary.",
+      "Do group top-of-page governance metrics and release stages into a single `12px`-rounded container divided by `1px` `#d8e1ef` hairlines rather than scattering detached stat cards.",
+      "Do restrict `JetBrains Mono` (`11px`–`12px`) to Git refs, version numbers, filenames, CLI commands, runtime URLs, keycaps, and `tabular-nums` counters, keeping all headings and prose in `Public Sans`.",
+      "Do pair every semantic status pill with its matching three-part token triad (wash fill + `1px` edge border + ≥ 4.5:1 foreground ink) and a clear text label or icon, never color alone.",
+      "Do place explicit `12px` semibold `<label>` elements above every text input and textarea, using Ice Canvas (`#f4f7fb`) field backgrounds when nested inside white (`#ffffff`) form panels."
+    ],
+    "donts": [
+      "Don't add drop shadows, ambient glows, or glassmorphism blurs to bordered panels, buttons, or tables; elevation is strictly `1px` border and surface-tone driven.",
+      "Don't introduce uppercase tracked eyebrow kickers above page `h1` titles; lead operational views directly with the `28px` bold `Public Sans` heading and `14px` muted subtitle.",
+      "Don't use Signal Terracotta (`#b9380c`) for routine advisories or pending IT approvals; reserve terracotta for hard Gate blocks, kill-switch disables, SCIM missing owners, and reported problems.",
+      "Don't mix arbitrary corner radii on sibling elements; adhere strictly to `12px` panels, `10px` tool tiles, `8px` controls, `6px` inner segments/chips, and `9999px` semantic pills.",
+      "Don't style the operational workspace as a dark neon cyber-dashboard by default or flatten the navigation rail into the same light grey as the canvas."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "46d959b821fc24e6f6a050e887e67f52405c145e062fbb686c8d59b7adc23f55"
+  }
+}

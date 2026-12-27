@@ -1,0 +1,178 @@
+@font-face {
+  font-family: "Public Sans";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/fonts/public-sans-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Public Sans";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/assets/fonts/public-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("/assets/fonts/jetbrains-mono-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("/assets/fonts/jetbrains-mono-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Midnight-Cobalt Navigation Spine */
+  --spine-bg: #0c1526;
+  --spine-surface: #132038;
+  --spine-active: #1b2d4f;
+  --spine-border: #213459;
+  --spine-ink: #f0f5ff;
+  --spine-muted: #b5c6e3;
+  --spine-faint: #8fa5ca;
+  --spine-dot: #60a5fa;
+
+  /* Operational Workspace Surfaces */
+  --bg-canvas: #f4f7fb;
+  --bg-surface: #ffffff;
+  --bg-subtle: #edf2f9;
+  --bg-active: #e2ebf8;
+  --bg-badge: #eef3fa;
+
+  /* Borders (elevation is border-only, never border + soft shadow) */
+  --border: #d8e1ef;
+  --border-strong: #bcc9de;
+
+  /* Ink (all >= 4.5:1 against --bg-surface and --bg-canvas) */
+  --ink: #0f172a;
+  --ink-muted: #42526b;
+  --ink-faint: #596a86;
+
+  /* Primary Cobalt Action */
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-ink: #1d4ed8;
+  --accent-soft: #e8f0fe;
+  --accent-border: #b8cffc;
+
+  /* Semantic States */
+  --pass: #0f766e;
+  --pass-soft: #e6f6f4;
+  --pass-border: #9ee0d8;
+
+  --warn: #9a4a06;
+  --warn-soft: #fef3c7;
+  --warn-border: #f7c96e;
+
+  --signal: #b9380c;
+  --signal-soft: #ffedd5;
+  --signal-border: #f9b584;
+
+  /* Tool Icon Badges */
+  --tile-blue-bg: #e8f0fe;
+  --tile-blue-border: #bfd3fb;
+  --tile-blue-ink: #1d4ed8;
+
+  --tile-sage-bg: #e6f5f1;
+  --tile-sage-border: #b4dfd4;
+  --tile-sage-ink: #0f6b58;
+
+  --tile-sand-bg: #fef4e2;
+  --tile-sand-border: #f2d59f;
+  --tile-sand-ink: #8f4f08;
+
+  --tile-mint-bg: #e5f6f3;
+  --tile-mint-border: #aedfd6;
+  --tile-mint-ink: #0f766e;
+
+  --tile-lavender-bg: #eef0fd;
+  --tile-lavender-border: #c9cff9;
+  --tile-lavender-ink: #3730a3;
+
+  /* Typography */
+  --font-sans: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Shape Lock */
+  --radius-panel: 12px;
+  --radius-control: 8px;
+  --radius-tile: 10px;
+  --radius-pill: 9999px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --spine-bg: #070d18;
+  --spine-surface: #0e1729;
+  --spine-active: #172542;
+  --spine-border: #1d2e4f;
+  --spine-ink: #f1f5fd;
+  --spine-muted: #b6c6e2;
+  --spine-faint: #8ea3c7;
+  --spine-dot: #60a5fa;
+
+  --bg-canvas: #0c1322;
+  --bg-surface: #121b2e;
+  --bg-subtle: #17223a;
+  --bg-active: #1e2d4d;
+  --bg-badge: #19253f;
+
+  --border: #233252;
+  --border-strong: #31456e;
+
+  --ink: #eef3fc;
+  --ink-muted: #b4c3de;
+  --ink-faint: #92a5c7;
+
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-ink: #93c5fd;
+  --accent-soft: #152340;
+  --accent-border: #2a4780;
+
+  --pass: #2dd4bf;
+  --pass-soft: #112e2f;
+  --pass-border: #1c5352;
+
+  --warn: #fbbf24;
+  --warn-soft: #2e2310;
+  --warn-border: #634815;
+
+  --signal: #fb923c;
+  --signal-soft: #321b12;
+  --signal-border: #6e351c;
+
+  --tile-blue-bg: #17294d;
+  --tile-blue-border: #294882;
+  --tile-blue-ink: #93c5fd;
+
+  --tile-sage-bg: #112c2b;
+  --tile-sage-border: #1f524e;
+  --tile-sage-ink: #5eead4;
+
+  --tile-sand-bg: #2e2312;
+  --tile-sand-border: #5c441c;
+  --tile-sand-ink: #fcd34d;
+
+  --tile-mint-bg: #112e2e;
+  --tile-mint-border: #1f5654;
+  --tile-mint-ink: #5eead4;
+
+  --tile-lavender-bg: #1c2045;
+  --tile-lavender-border: #333b7a;
+  --tile-lavender-ink: #a5b4fc;
+}
