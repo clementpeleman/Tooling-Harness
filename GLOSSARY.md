@@ -17,6 +17,12 @@ De gezamenlijke ingang waar collega's bewust voor gebruik gedeelde **Tools** kun
 **Archiveren**:
 Een **Tool** uit het actieve **Tooloverzicht** halen met behoud van code, documentatie en geschiedenis. Dit blokkeert op zichzelf niet het uitvoeren van de tool door bestaande **Gebruikers**.
 
+**Uitschakelen**:
+De directe noodrem waarmee een beheerder een **Tool** of versie onmiddellijk ontoegankelijk maakt voor alle **Gebruikers** (bijvoorbeeld bij een beveiligingsincident of kritieke fout), met behoud van code en logboek. Onderscheiden van zacht **Archiveren**.
+
+**Toolregister**:
+Het automatisch bijgehouden, exporteerbare overzicht voor IT en compliance van alle gedeelde **Tools**, inclusief doel, **Toolverantwoordelijke** en vervanger, gebruikte externe domeinen of connectoren, persistente opslag, AI-/persoonsgegevenslabel en laatste status van de **Controlepoort**.
+
 **Maker**:
 Een werknemer die vanuit kennis van het werkprobleem een **Tool** bouwt of aanpast, bijvoorbeeld met hulp van een AI-coding-agent, om die met collega's te delen.
 
@@ -50,6 +56,10 @@ _Avoid_: Publiceren, deployen (als naam voor deze handeling)
 **Suggestie**:
 Een verbetervoorstel of melding van een **Gebruiker** bij een gedeelde **Tool**, dat een **Maker** of **Bijdragende maker** kan oppakken voor een volgende versie.
 _Avoid_: Ticket, feature request
+
+**Signaal**:
+Een melding bij een gedeelde **Tool** die wijst op aandacht voor onderhoud, zoals een gemeld probleem door een **Gebruiker**, een falende controle of een ontbrekende **Toolverantwoordelijke**.
+_Avoid_: Alert, incident
 
 **Offlinegebruik**:
 Het gebruiken van een lokaal beschikbare **Tool** zonder internetverbinding. Een verbinding met apparatuur op het lokale netwerk kan daarbij wel beschikbaar zijn.
