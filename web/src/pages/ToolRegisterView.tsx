@@ -1,14 +1,24 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
+  Archive,
   Ban,
+  Check,
   CheckCircle2,
+  Copy,
   Database,
   Download,
   EyeOff,
   GlobeLock,
+  History,
+  KeyRound,
   RotateCcw,
+  Search,
+  ShieldCheck,
+  UserX,
 } from 'lucide-react';
-import type { AuditLogEntry, CatalogTool } from '../data/tools';
+import { DirectionAwareTabs } from '../components/ui/direction-aware-tabs';
+import { TextureButton } from '../components/ui/texture-button';
+import type { AuditCategory, AuditLogEntry, CatalogTool } from '../data/tools';
 
 export interface ToolRegisterViewProps {
   tools: CatalogTool[];
@@ -16,6 +26,38 @@ export interface ToolRegisterViewProps {
   auditLog: AuditLogEntry[];
   onSelectTool: (tool: CatalogTool) => void;
   onToggleDisableTool: (toolId: string) => void;
+}
+
+type AuditFilter = 'all' | AuditCategory;
+
+const AUDIT_CATEGORY_LABELS: Record<AuditCategory, string> = {
+  release: 'Release & rollback',
+  approval: 'IT approval',
+  access: 'Access & SCIM',
+  lifecycle: 'Lifecycle',
+};
+
+function renderAuditIcon(action: string) {
+  const lower = action.toLowerCase();
+  if (lower.includes('deactivated')) {
+    return <UserX size={14} className="mt-0.5 shrink-0 text-[var(--signal)]" />;
+  }
+  if (lower.includes('disabled')) {
+    return <Ban size={14} className="mt-0.5 shrink-0 text-[var(--signal)]" />;
+  }
+  if (lower.includes('rolled back')) {
+    return <History size={14} className="mt-0.5 shrink-0 text-[var(--warn)]" />;
+  }
+  if (lower.includes('archived')) {
+    return <Archive size={14} className="mt-0.5 shrink-0 text-[var(--warn)]" />;
+  }
+  if (lower.includes('approved')) {
+    return <ShieldCheck size={14} className="mt-0.5 shrink-0 text-[var(--accent-ink)]" />;
+  }
+  if (lower.includes('requested')) {
+    return <KeyRound size={14} className="mt-0.5 shrink-0 text-[var(--ink-muted)]" />;
+  }
+  return <CheckCircle2 size={14} className="mt-0.5 shrink-0 text-[var(--pass)]" />;
 }
 
 export const ToolRegisterView: React.FC<ToolRegisterViewProps> = ({
@@ -26,12 +68,71 @@ export const ToolRegisterView: React.FC<ToolRegisterViewProps> = ({
   onToggleDisableTool,
 }) => {
   const [tab, setTab] = useState<'register' | 'audit'>('register');
+  const [auditFilter, setAuditFilter] = useState<AuditFilter>('all');
+  const [auditQuery, setAuditQuery] = useState('');
+  const [selectedAuditId, setSelectedAuditId] = useState<string | null>(
+    auditLog[0]?.id ?? null
+  );
+  const [copyJsonState, setCopyJsonState] = useState<'idle' | 'copied' | 'error'>('idle');
 
   const allTools = [...tools, ...archivedTools];
+  const activeCount = tools.filter((t) => !t.isDisabled).length;
+  const disabledCount = tools.filter((t) => t.isDisabled).length;
+  const archivedCount = archivedTools.length;
   const isolatedCount = allTools.filter((t) =>
     t.egressSummary.toLowerCase().startsWith('isolated')
   ).length;
   const proxyCount = allTools.length - isolatedCount;
+  const persistentCount = allTools.filter((t) => t.persistentStorage).length;
+
+  const filteredAudit = useMemo(() => {
+    return auditLog.filter((entry) => {
+      if (auditFilter !== 'all' && entry.category !== auditFilter) return false;
+      if (!auditQuery.trim()) return true;
+      const q = auditQuery.toLowerCase();
+      return (
+        entry.action.toLowerCase().includes(q) ||
+        entry.toolName.toLowerCase().includes(q) ||
+        entry.actor.toLowerCase().includes(q) ||
+        entry.detail.toLowerCase().includes(q)
+      );
+    });
+  }, [auditLog, auditFilter, auditQuery]);
+
+  const selectedEntry =
+    filteredAudit.find((e) => e.id === selectedAuditId) ?? filteredAudit[0] ?? null;
+
+  const selectedPayloadJson = useMemo(() => {
+    if (!selectedEntry) return '';
+    return JSON.stringify(
+      {
+        event_id: selectedEntry.id,
+        timestamp: selectedEntry.timestamp,
+        category: selectedEntry.category,
+        action: selectedEntry.action,
+        tool: selectedEntry.toolName,
+        actor: selectedEntry.actor,
+        details: selectedEntry.metadata ?? {},
+      },
+      null,
+      2
+    );
+  }, [selectedEntry]);
+
+  const handleCopyEventJson = async () => {
+    if (!selectedPayloadJson || !navigator.clipboard?.writeText) {
+      setCopyJsonState('error');
+      setTimeout(() => setCopyJsonState('idle'), 2200);
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(selectedPayloadJson);
+      setCopyJsonState('copied');
+    } catch {
+      setCopyJsonState('error');
+    }
+    setTimeout(() => setCopyJsonState('idle'), 1800);
+  };
 
   const handleExportCsv = () => {
     const headers = [
@@ -75,98 +176,67 @@ export const ToolRegisterView: React.FC<ToolRegisterViewProps> = ({
   };
 
   return (
-    <div className="view-settle mx-auto w-full max-w-[1100px] px-5 sm:px-9 lg:px-12 pt-8 pb-14 flex flex-col gap-6">
+    <div className="view-settle mx-auto w-full max-w-[1180px] px-5 sm:px-8 lg:px-12 pt-7 pb-16 flex flex-col gap-5">
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="flex flex-col gap-1.5 max-w-[65ch]">
-          <h1 className="text-[28px] font-bold leading-[1.18] tracking-[-0.025em] text-[var(--ink)]">
+        <div className="flex flex-col gap-1 max-w-[58ch]">
+          <h1 className="text-[26px] font-bold leading-[1.15] tracking-[-0.03em] text-[var(--ink)]">
             Tool register
           </h1>
-          <p className="text-[14px] leading-[1.5] text-[var(--ink-muted)]">
-            Automatically maintained inventory of internal tools, owners, external connectors, persistent storage, and release audit history.
+          <p className="text-[14px] leading-[1.45] text-[var(--ink-muted)]">
+            Live inventory of internal tools, owners, connectors, persistent storage, and release audit history for NIS2 and EU AI Act checks.
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={handleExportCsv}
-          className="inline-flex items-center gap-2 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--accent)] px-4 py-2.5 text-[13px] font-semibold text-[var(--ink)] transition-colors cursor-pointer whitespace-nowrap"
-        >
+        <TextureButton variant="secondary" onClick={handleExportCsv}>
           <Download size={14} />
-          <span>Export CSV (NIS2 / AI Act)</span>
-        </button>
+          <span>Export register CSV</span>
+        </TextureButton>
       </div>
 
-      {/* Connected Posture Bar */}
-      <div className="grid grid-cols-1 md:grid-cols-3 rounded-[12px] border border-[var(--border)] bg-[var(--bg-surface)] divide-y md:divide-y-0 md:divide-x divide-[var(--border)] overflow-hidden">
-        <div className="px-4 py-3.5 flex flex-col gap-0.5">
-          <span className="text-[12px] font-medium text-[var(--ink-muted)]">
-            Runtime &amp; legal sovereignty
-          </span>
-          <span className="text-[14px] font-semibold text-[var(--ink)]">
-            EU-sovereign microVMs
-          </span>
-          <span className="text-[12px] text-[var(--ink-faint)]">
-            Centrally patched base images · Outside US CLOUD Act
-          </span>
-        </div>
-
-        <div className="px-4 py-3.5 flex flex-col gap-0.5">
-          <span className="text-[12px] font-medium text-[var(--ink-muted)]">
-            Network &amp; credentials
-          </span>
-          <span className="text-[14px] font-semibold text-[var(--ink)] tabular-nums">
-            {isolatedCount} isolated · {proxyCount} secretless proxy
-          </span>
-          <span className="text-[12px] text-[var(--ink-faint)]">
-            Default-deny egress · Zero plaintext .env keys
-          </span>
-        </div>
-
-        <div className="px-4 py-3.5 flex flex-col gap-0.5">
-          <span className="text-[12px] font-medium text-[var(--ink-muted)]">
-            Access &amp; emergency control
-          </span>
-          <span className="text-[14px] font-semibold text-[var(--ink)]">
-            100% behind Company SSO
-          </span>
-          <span className="text-[12px] text-[var(--ink-faint)]">
-            Named Tool owner + backup · Instant kill-switch
-          </span>
-        </div>
+      {/* Live-Reconciling Inventory Summary Line */}
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-[var(--border)] py-2.5 text-[13px] tabular-nums">
+        <span className="text-[var(--ink)]">
+          <strong className="font-semibold">{allTools.length}</strong> registered
+        </span>
+        <span className="text-[var(--ink-muted)]">
+          <strong className="font-semibold text-[var(--pass)]">{activeCount}</strong> active ·{' '}
+          <strong className="font-semibold text-[var(--ink)]">{archivedCount}</strong> archived
+          {disabledCount > 0 && (
+            <>
+              {' '}
+              · <strong className="font-semibold text-[var(--signal)]">{disabledCount}</strong>{' '}
+              disabled
+            </>
+          )}
+        </span>
+        <span className="text-[var(--ink-muted)]">
+          {proxyCount} secretless proxy · {isolatedCount} isolated · {persistentCount} with{' '}
+          <code className="font-mono text-[12px]">/data</code>
+        </span>
+        <span className="sm:ml-auto text-[12px] text-[var(--ink-faint)]">
+          EU microVMs · Entra ID SSO
+        </span>
       </div>
 
       {/* Tabs */}
-      <div className="inline-flex self-start items-center gap-1 rounded-[8px] border border-[var(--border)] bg-[var(--bg-surface)] p-1">
-        {(
-          [
-            ['register', 'Tool inventory', allTools.length],
-            ['audit', 'Audit log', auditLog.length],
-          ] as const
-        ).map(([id, label, count]) => (
-          <button
-            key={id}
-            type="button"
-            onClick={() => setTab(id)}
-            className={`inline-flex items-center gap-2 rounded-[6px] px-3 py-1.5 text-[12px] transition-colors cursor-pointer whitespace-nowrap ${
-              tab === id
-                ? 'bg-[var(--bg-active)] font-semibold text-[var(--ink)]'
-                : 'font-medium text-[var(--ink-muted)] hover:text-[var(--ink)]'
-            }`}
-          >
-            <span>{label}</span>
-            <span className="font-mono text-[11px] text-[var(--ink-faint)] tabular-nums">
-              {count}
-            </span>
-          </button>
-        ))}
+      <div className="flex items-center justify-between gap-3">
+        <DirectionAwareTabs
+          layoutId="register-view-tabs"
+          value={tab}
+          onChange={setTab}
+          tabs={[
+            { id: 'register', label: 'Tool inventory', count: allTools.length },
+            { id: 'audit', label: 'Audit log', count: auditLog.length },
+          ]}
+        />
       </div>
 
       {tab === 'register' ? (
         <div className="rounded-[12px] border border-[var(--border)] bg-[var(--bg-surface)] overflow-hidden">
-          <div className="hidden lg:grid lg:grid-cols-[1.8fr_1.45fr_1.15fr_120px] items-center gap-4 border-b border-[var(--border)] bg-[var(--bg-subtle)] px-5 py-2.5 text-[12px] font-semibold text-[var(--ink-muted)]">
+          <div className="hidden lg:grid lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1.4fr)_minmax(0,1.1fr)_124px] items-center gap-4 border-b border-[var(--border)] bg-[var(--bg-subtle)] px-5 py-2.5 text-[12px] font-semibold text-[var(--ink-muted)]">
             <span>Tool &amp; classification</span>
-            <span>Network &amp; storage scope</span>
+            <span>Network &amp; storage</span>
             <span>Tool owner &amp; backup</span>
             <span className="text-right">Emergency control</span>
           </div>
@@ -174,9 +244,9 @@ export const ToolRegisterView: React.FC<ToolRegisterViewProps> = ({
             {allTools.map((t) => (
               <div
                 key={t.id}
-                className="px-5 py-4 grid grid-cols-1 lg:grid-cols-[1.8fr_1.45fr_1.15fr_120px] items-start lg:items-center gap-3 lg:gap-4"
+                className="px-5 py-4 grid grid-cols-1 lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1.4fr)_minmax(0,1.1fr)_124px] items-start lg:items-center gap-3 lg:gap-4"
               >
-                <div className="flex flex-col gap-1.5 min-w-0">
+                <div className="flex flex-col gap-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <button
                       type="button"
@@ -185,68 +255,63 @@ export const ToolRegisterView: React.FC<ToolRegisterViewProps> = ({
                     >
                       {t.name}
                     </button>
-                    <span className="rounded-[6px] bg-[var(--bg-badge)] px-2 py-0.5 font-mono text-[11px] text-[var(--ink-muted)]">
+                    <span className="font-mono text-[11px] text-[var(--ink-faint)]">
                       {t.version}
                     </span>
 
                     {t.isDisabled ? (
-                      <span className="rounded-full border border-[var(--signal-border)] bg-[var(--signal-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--signal)]">
+                      <span className="rounded-full border border-[var(--signal-border)] bg-[var(--signal-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--signal)]">
                         Disabled
                       </span>
                     ) : t.isArchived ? (
-                      <span className="rounded-full border border-[var(--warn-border)] bg-[var(--warn-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--warn)]">
+                      <span className="rounded-full border border-[var(--warn-border)] bg-[var(--warn-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--warn)]">
                         Archived
                       </span>
                     ) : (
-                      <span className="rounded-full border border-[var(--pass-border)] bg-[var(--pass-soft)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--pass)]">
-                        Active
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--pass)]">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[var(--pass)]" />
+                        <span>Active</span>
                       </span>
                     )}
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-1.5">
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[12px]">
                     <span
-                      className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
+                      className={
                         t.dataClassification === 'No personal data'
-                          ? 'border-[var(--border)] bg-[var(--bg-badge)] text-[var(--ink-muted)]'
-                          : 'border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent-ink)] font-semibold'
-                      }`}
+                          ? 'text-[var(--ink-faint)]'
+                          : 'font-medium text-[var(--accent-ink)]'
+                      }
                     >
                       {t.dataClassification}
                     </span>
                     {t.visibility === 'hidden' && (
-                      <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--ink-muted)]">
+                      <span className="inline-flex items-center gap-1 text-[var(--ink-faint)]">
                         <EyeOff size={11} />
-                        <span>Hidden</span>
+                        <span>Hidden from catalog</span>
                       </span>
                     )}
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-1 text-[12px] text-[var(--ink-muted)]">
-                  <span className="inline-flex items-center gap-1.5">
+                <div className="flex flex-col gap-1 text-[12px] text-[var(--ink-muted)] min-w-0">
+                  <span className="inline-flex items-center gap-1.5 truncate">
                     <GlobeLock size={12} className="shrink-0 text-[var(--ink-faint)]" />
-                    <span>{t.egressSummary}</span>
+                    <span className="truncate">{t.egressSummary}</span>
                   </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Database size={12} className="shrink-0 text-[var(--ink-faint)]" />
+                  <span className="inline-flex items-center gap-1.5 text-[var(--ink-faint)]">
+                    <Database size={12} className="shrink-0" />
                     <span>
-                      {t.persistentStorage ? (
-                        <>
-                          Persistent <code className="font-mono text-[11px]">/data</code> + snapshot
-                        </>
-                      ) : (
-                        'Stateless'
-                      )}
+                      {t.persistentStorage ? 'Persistent /data + snapshot' : 'Stateless'}
                     </span>
                   </span>
                 </div>
 
-                <div className="text-[12px] text-[var(--ink-muted)]">
+                <div className="text-[12px] text-[var(--ink-muted)] min-w-0">
                   <div>
                     <strong className="font-semibold text-[var(--ink)]">{t.owner}</strong>
                     {t.ownerMissing && (
-                      <span className="ml-1 font-semibold text-[var(--signal)]">
+                      <span className="ml-1.5 font-semibold text-[var(--signal)]">
                         (inactive)
                       </span>
                     )}
@@ -288,34 +353,187 @@ export const ToolRegisterView: React.FC<ToolRegisterViewProps> = ({
           </div>
         </div>
       ) : (
-        <div className="rounded-[12px] border border-[var(--border)] bg-[var(--bg-surface)] overflow-hidden">
-          <div className="divide-y divide-[var(--border)]">
-            {auditLog.map((entry) => (
-              <div
-                key={entry.id}
-                className="px-5 py-3.5 flex flex-wrap items-baseline justify-between gap-3 text-[13px]"
+        /* Audit Log Master-Detail Inspector (WorkOS Events + Stripe Workbench pattern) */
+        <div className="flex flex-col gap-4">
+          {/* Filter bar */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2">
+              <DirectionAwareTabs
+                layoutId="audit-filter-tabs"
+                value={auditFilter}
+                onChange={setAuditFilter}
+                tabs={[
+                  { id: 'all', label: 'All events' },
+                  { id: 'release', label: 'Releases' },
+                  { id: 'approval', label: 'Approvals' },
+                  { id: 'access', label: 'Access & SCIM' },
+                  { id: 'lifecycle', label: 'Lifecycle' },
+                ]}
+              />
+            </div>
+
+            <div className="flex items-center gap-3">
+              <div className="relative flex items-center rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 h-9 w-full sm:w-[240px] focus-within:border-[var(--accent)]">
+                <Search size={14} className="mr-2 shrink-0 text-[var(--ink-faint)]" />
+                <input
+                  type="search"
+                  aria-label="Filter audit events"
+                  value={auditQuery}
+                  onChange={(e) => setAuditQuery(e.target.value)}
+                  placeholder="Filter action, tool, or actor…"
+                  className="w-full bg-transparent text-[12px] text-[var(--ink)] placeholder:text-[var(--ink-faint)] focus:outline-none"
+                />
+              </div>
+              <span className="hidden sm:inline text-[12px] text-[var(--ink-faint)] tabular-nums whitespace-nowrap">
+                {filteredAudit.length} of {auditLog.length}
+              </span>
+            </div>
+          </div>
+
+          {/* 2-Pane Master-Detail */}
+          {filteredAudit.length === 0 ? (
+            <div className="rounded-[12px] border border-[var(--border)] bg-[var(--bg-surface)] px-6 py-12 text-center">
+              <p className="text-[13px] font-medium text-[var(--ink)]">
+                No audit events match your filter.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setAuditFilter('all');
+                  setAuditQuery('');
+                }}
+                className="mt-2 text-[12px] font-semibold text-[var(--accent-ink)] hover:underline cursor-pointer"
               >
-                <div className="flex flex-col gap-0.5 min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <CheckCircle2 size={14} className="shrink-0 text-[var(--pass)]" />
-                    <span className="font-semibold text-[var(--ink)]">{entry.action}</span>
-                    <span className="rounded-[6px] bg-[var(--bg-badge)] px-2 py-0.5 text-[11px] font-medium text-[var(--ink-muted)]">
-                      {entry.toolName}
+                Reset event filters
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_360px] gap-5 items-start">
+              {/* LEFT: Event Stream */}
+              <div className="rounded-[12px] border border-[var(--border)] bg-[var(--bg-surface)] overflow-hidden">
+                <div className="hidden sm:grid sm:grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-[var(--border)] bg-[var(--bg-subtle)] px-5 py-2.5 text-[12px] font-semibold text-[var(--ink-muted)]">
+                  <span>Operation &amp; actor</span>
+                  <span>Timestamp</span>
+                </div>
+                <div className="divide-y divide-[var(--border)]">
+                  {filteredAudit.map((entry) => {
+                    const isSelected = selectedEntry?.id === entry.id;
+                    return (
+                      <button
+                        key={entry.id}
+                        type="button"
+                        onClick={() => setSelectedAuditId(entry.id)}
+                        className={`w-full px-5 py-3.5 grid grid-cols-[20px_minmax(0,1fr)] sm:grid-cols-[20px_minmax(0,1fr)_auto] gap-x-3 gap-y-1 items-start text-left text-[13px] transition-colors cursor-pointer ${
+                          isSelected
+                            ? 'bg-[var(--bg-active)]/75'
+                            : 'hover:bg-[var(--bg-subtle)]/70'
+                        }`}
+                      >
+                        {renderAuditIcon(entry.action)}
+
+                        <div className="flex flex-col gap-0.5 min-w-0">
+                          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                            <span className="font-semibold text-[var(--ink)]">
+                              {entry.action}
+                            </span>
+                            <span className="text-[12px] font-medium text-[var(--ink-muted)]">
+                              {entry.toolName}
+                            </span>
+                          </div>
+                          <span className="text-[12px] text-[var(--ink-faint)] truncate">
+                            {entry.actor}
+                          </span>
+                        </div>
+
+                        <span className="col-start-2 sm:col-start-3 font-mono text-[11px] text-[var(--ink-faint)] shrink-0 tabular-nums sm:text-right">
+                          {entry.timestamp}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* RIGHT: Selected Event Inspector */}
+              {selectedEntry && (
+                <aside className="xl:sticky xl:top-[76px] rounded-[12px] border border-[var(--border)] bg-[var(--bg-surface)] overflow-hidden flex flex-col">
+                  <div className="flex items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--bg-subtle)] px-5 py-2.5">
+                    <span className="text-[12px] font-semibold text-[var(--ink-muted)]">
+                      Event inspector
                     </span>
-                    <span className="text-[12px] text-[var(--ink-muted)]">
-                      by {entry.actor}
+                    <span className="font-mono text-[11px] text-[var(--ink-faint)]">
+                      {selectedEntry.id}
                     </span>
                   </div>
-                  <p className="pl-[22px] text-[12px] text-[var(--ink-muted)]">
-                    {entry.detail}
-                  </p>
-                </div>
-                <span className="font-mono text-[11px] text-[var(--ink-faint)] shrink-0 tabular-nums">
-                  {entry.timestamp}
-                </span>
-              </div>
-            ))}
-          </div>
+
+                  <div className="p-5 flex flex-col gap-4">
+                    <div className="flex flex-col gap-1">
+                      <div className="flex items-center gap-2">
+                        {renderAuditIcon(selectedEntry.action)}
+                        <h3 className="text-[14px] font-semibold text-[var(--ink)]">
+                          {selectedEntry.action}
+                        </h3>
+                      </div>
+                      <p className="text-[12px] leading-[1.5] text-[var(--ink-muted)]">
+                        {selectedEntry.detail}
+                      </p>
+                    </div>
+
+                    <dl className="grid grid-cols-[88px_minmax(0,1fr)] gap-y-2 gap-x-3 border-t border-[var(--border)] pt-3.5 text-[12px]">
+                      <dt className="text-[var(--ink-faint)]">Tool</dt>
+                      <dd className="font-medium text-[var(--ink)] truncate">
+                        {selectedEntry.toolName}
+                      </dd>
+
+                      <dt className="text-[var(--ink-faint)]">Actor</dt>
+                      <dd className="font-medium text-[var(--ink)] truncate">
+                        {selectedEntry.actor}
+                      </dd>
+
+                      <dt className="text-[var(--ink-faint)]">Category</dt>
+                      <dd className="text-[var(--ink-muted)]">
+                        {AUDIT_CATEGORY_LABELS[selectedEntry.category]}
+                      </dd>
+
+                      <dt className="text-[var(--ink-faint)]">Recorded</dt>
+                      <dd className="font-mono text-[11px] text-[var(--ink-muted)] tabular-nums">
+                        {selectedEntry.timestamp}
+                      </dd>
+                    </dl>
+
+                    <div className="flex flex-col gap-2 border-t border-[var(--border)] pt-3.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-semibold text-[var(--ink-faint)]">
+                          Event payload
+                        </span>
+                        <button
+                          type="button"
+                          onClick={handleCopyEventJson}
+                          className="inline-flex items-center gap-1 rounded-[6px] border border-[var(--border-strong)] bg-[var(--bg-surface)] hover:border-[var(--accent)] px-2 py-0.5 text-[11px] font-medium text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors cursor-pointer whitespace-nowrap"
+                        >
+                          {copyJsonState === 'copied' ? (
+                            <Check size={11} />
+                          ) : (
+                            <Copy size={11} />
+                          )}
+                          <span>
+                            {copyJsonState === 'copied'
+                              ? 'Copied JSON'
+                              : copyJsonState === 'error'
+                                ? 'Copy unavailable'
+                                : 'Copy JSON'}
+                          </span>
+                        </button>
+                      </div>
+                      <pre className="overflow-x-auto rounded-[8px] border border-[var(--border)] bg-[var(--bg-subtle)] p-3 font-mono text-[11px] leading-[1.5] text-[var(--ink-muted)]">
+                        {selectedPayloadJson}
+                      </pre>
+                    </div>
+                  </div>
+                </aside>
+              )}
+            </div>
+          )}
         </div>
       )}
     </div>

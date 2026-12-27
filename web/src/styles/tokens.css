@@ -44,6 +44,10 @@
   --spine-muted: #b5c6e3;
   --spine-faint: #8fa5ca;
   --spine-dot: #60a5fa;
+  --spine-badge-accent-bg: #2563eb;
+  --spine-badge-accent-ink: #ffffff;
+  --spine-badge-signal-bg: #9a3412;
+  --spine-badge-signal-ink: #ffedd5;
 
   /* Operational Workspace Surfaces */
   --bg-canvas: #f4f7fb;
@@ -124,6 +128,10 @@
   --spine-muted: #b6c6e2;
   --spine-faint: #8ea3c7;
   --spine-dot: #60a5fa;
+  --spine-badge-accent-bg: #2563eb;
+  --spine-badge-accent-ink: #ffffff;
+  --spine-badge-signal-bg: #9a3412;
+  --spine-badge-signal-ink: #ffedd5;
 
   --bg-canvas: #0c1322;
   --bg-surface: #121b2e;

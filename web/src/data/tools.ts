@@ -52,6 +52,8 @@ export interface PlatformSignal {
   status: 'open' | 'resolved';
 }
 
+export type AuditCategory = 'release' | 'approval' | 'access' | 'lifecycle';
+
 export interface AuditLogEntry {
   id: string;
   timestamp: string;
@@ -59,6 +61,8 @@ export interface AuditLogEntry {
   action: string;
   toolName: string;
   detail: string;
+  category: AuditCategory;
+  metadata?: Record<string, string>;
 }
 
 export const MEASUREMENT_TOOL_TEMPLATE: CatalogTool = {
@@ -277,6 +281,13 @@ export const INITIAL_AUDIT_LOG: AuditLogEntry[] = [
     action: 'Owner deactivated',
     toolName: 'Quarterly Budget Splitter',
     detail: 'Marked Bram Peeters inactive and notified backup owner Niels Vermeer.',
+    category: 'access',
+    metadata: {
+      source: 'scim_directory_sync',
+      previous_owner: 'Bram Peeters',
+      backup_owner: 'Niels Vermeer',
+      tool_status: 'running_uninterrupted',
+    },
   },
   {
     id: 'aud-2',
@@ -285,6 +296,12 @@ export const INITIAL_AUDIT_LOG: AuditLogEntry[] = [
     action: 'Approved secretless connector',
     toolName: 'NDA Clause Checker',
     detail: 'Granted EU Claude Gateway scope (no raw API key exposed to container).',
+    category: 'approval',
+    metadata: {
+      scope: 'proxy:eu-claude-gateway',
+      egress_policy: 'default-deny',
+      credential_mode: 'secretless_proxy',
+    },
   },
   {
     id: 'aud-3',
@@ -293,6 +310,12 @@ export const INITIAL_AUDIT_LOG: AuditLogEntry[] = [
     action: 'Released v2.1',
     toolName: 'NDA Clause Checker',
     detail: 'Merged refs/drafts/draft-039 to main after 4/4 Gate checks passed.',
+    category: 'release',
+    metadata: {
+      git_ref: 'refs/drafts/draft-039 -> main',
+      gate_result: '4/4 passed (1 advisory)',
+      snapshot_id: 'snap-nda-v2.0',
+    },
   },
   {
     id: 'aud-4',
@@ -301,5 +324,11 @@ export const INITIAL_AUDIT_LOG: AuditLogEntry[] = [
     action: 'Released v1.4',
     toolName: 'Invoice PDF Batch Renamer',
     detail: 'Pre-release snapshot saved; Exact Online proxy kept strictly read-only.',
+    category: 'release',
+    metadata: {
+      git_ref: 'refs/drafts/draft-034 -> main',
+      connector_scope: 'exact-online:read-only',
+      snapshot_id: 'snap-inv-v1.3',
+    },
   },
 ];
