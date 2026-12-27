@@ -1,7 +1,11 @@
-# Dress rehearsals: a copy of the demo tool and the raw agent events per run.
+# Rehearsal working copies created by docs/trials/rehearsal/rehearse.py.
 # Keep only the filled-in protocol and the transcript, in docs/trials/sessions/.
 rehearsal-*/
 __pycache__/
+.DS_Store
+.gemini/
 node_modules/
+*.tsbuildinfo
 web/dist/
-
+web/.impeccable/decision-payload*.json
+web/.impeccable/review/
