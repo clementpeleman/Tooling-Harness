@@ -1,5 +1,8 @@
 # Findings from building the demo tool
 
+> [!NOTE]
+> **Status (Dec 2026):** The Phase 1 guided-maker trials (#9, #10) referenced below were parked by [ADR-0003](../adr/0003-one-flow-over-two-maker-routes.md) (archived at tag [`archive/phase1-trials`](https://github.com/clementpeleman/Tooling-Harness/tree/archive/phase1-trials)). [measurement-file-demo](https://github.com/clementpeleman/measurement-file-demo) now serves as a V1 starter template and test fixture, and the enforcement and Streamlit `AppTest` lessons below directly inform the V1 Gate ([gate-scanners.md](../research/gate-scanners.md)).
+
 What building the demo tool (#3 to #7) taught us for the two trials and for the maker assignments (#9). The demo tool lives in [measurement-file-demo](https://github.com/clementpeleman/measurement-file-demo). Every finding was observed while building; where something is a judgement call, it says so.
 
 Domain terms follow the [glossary mapping in the README](../../README.md): Maker, User, Draft version (Conceptversie), Release (Vrijgeven).

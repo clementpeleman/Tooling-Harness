@@ -1,5 +1,8 @@
 # Isolated Web-App Container Runtimes & SSO Reverse-Proxy Options
 
+> [!IMPORTANT]
+> **Refined by [ADR-0004](../adr/0004-eu-sovereign-governance-and-secretless-v1.md) (Dec 2026):** The isolation, subdomain cookie-boundary (`__Host-`), Caddy `forward_auth` (CVE-2026-30851), and default-deny egress findings below remain active, while V1 SaaS hosting now targets **EU-sovereign infrastructure outside the US CLOUD Act** (e.g., Hetzner, OVHcloud, or Scaleway with Kata/Firecracker, or EU BYOC) rather than Fly.io as the default SaaS host. Public open-core / self-hosted packaging is deferred past day one.
+
 > **Context:** Wayfinder research for [#121](https://github.com/clementpeleman/Tooling-Harness/issues/121). Evaluates lightweight runtime, isolation, SSO reverse-proxy, and scale-to-zero architectures for running untrusted employee-built web tools behind company OIDC SSO with per-tool subdomains, strict network isolation, resource limits, and auto-sleep—for both **single-node self-hosted (open-core)** and **managed multi-tenant SaaS** deployments.
 
 ---

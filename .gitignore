@@ -1,6 +1,3 @@
-# Rehearsal working copies created by docs/trials/rehearsal/rehearse.py.
-# Keep only the filled-in protocol and the transcript, in docs/trials/sessions/.
-rehearsal-*/
 __pycache__/
 .DS_Store
 .gemini/

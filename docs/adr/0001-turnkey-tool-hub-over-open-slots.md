@@ -17,3 +17,4 @@ We therefore build V1 as a turnkey, opinionated internal tool hub (commercial, p
 
 - Managed build workspaces (cloud VMs, Coder, Eclipse Che) and vendor-specific launchers ("Open in Claude" SSH links) are parked for V1.
 - The platform owns the runtime and access layer for web tools behind SSO, rather than delegating runtime setup to every customer.
+- *Refined by [ADR-0004](0004-eu-sovereign-governance-and-secretless-v1.md):* V1 launches as an EU-sovereign hosted SaaS first (keeping the container architecture clean for later self-hosted / BYOC deployment rather than a day-one public open-core release).

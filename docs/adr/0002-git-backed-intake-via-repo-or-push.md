@@ -18,3 +18,4 @@ In both paths, submitting only creates a **Conceptversie**. **Vrijgeven** always
 - Code always stays standard, exportable Git repositories with no proprietary lock-in.
 - Agents only ever receive scoped credentials to submit a **Conceptversie**; release authority is enforced by the platform's own permissions and UI.
 - For V1 implementation, we pick one primary intake path first based on early-adopter validation, while designing the internal model around Git so the second path plugs into the exact same gate.
+- *Refined by [ADR-0004](0004-eu-sovereign-governance-and-secretless-v1.md):* V1 ships CLI/MCP push alongside a platform-hosted bare Git remote (`draft/*` branches, protected `main`), while external GitHub/GitLab two-way sync is deferred until after V1.

@@ -10,6 +10,6 @@ We drop the two-route split for V1. The **Toolplatform** has one flow for all ma
 
 ## Consequences
 
-- The Phase 1 guided-maker trial track and simulated-maker rehearsals (`docs/trials/`) are parked as historical findings; no further simulated rehearsals will be run to micro-tune agent prompts.
+- The Phase 1 guided-maker trial track and simulated-maker rehearsals are parked as historical findings (archived in Git at tag [`archive/phase1-trials`](https://github.com/clementpeleman/Tooling-Harness/tree/archive/phase1-trials) and removed from `main`); no further simulated rehearsals will be run to micro-tune agent prompts.
 - Existing demo work (`measurement-file-demo`) shifts role from a beginner-coaching testbed to a concrete starter template and test fixture for the intake and scanning gate.
 - Product validation now focuses directly on the core value: controlled sharing, security/quality scanning of employee-built apps, ownership, and colleague **Suggesties**.

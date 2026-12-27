@@ -1,6 +1,9 @@
 # Gate Scanners & Smoke Checks for AI-Built Web Apps
 
-*Research for Wayfinder ticket [#120](https://github.com/clementpeleman/Tooling-Harness/issues/120). Context: **Gate** (`Controlepoort`) in Tooling Harness — an automated security and quality scan run on every submitted **Draft version** (`Conceptversie`) of AI-built Python (`uv`/Streamlit/FastAPI) and Node web apps inside an ephemeral, network-restricted worker container for a commercial / open-core product.*
+*Research for Wayfinder ticket [#120](https://github.com/clementpeleman/Tooling-Harness/issues/120). Context: **Gate** (`Controlepoort`) in Tooling Harness — an automated security and quality scan run on every submitted **Draft version** (`Conceptversie`) of AI-built Python (`uv`/Streamlit/FastAPI) and Node web apps inside an ephemeral, network-restricted worker container.*
+
+> [!NOTE]
+> **Alignment with [ADR-0004](../adr/0004-eu-sovereign-governance-and-secretless-v1.md):** V1 launches as an EU-sovereign commercial SaaS first (making the SaaS/copyleft license findings below directly binding). Alongside these four code and smoke checks, the V1 Gate also inspects declared external domains/connectors and persistent storage (`storage = true`) to trigger one-time IT approval when risk boundaries change.
 
 ---
 

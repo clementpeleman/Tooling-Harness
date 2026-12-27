@@ -22,6 +22,7 @@ The domain glossary is written in Dutch. This README uses English names; the tab
 | Company setup | Bedrijfsinrichting |
 | Archive | Archiveren |
 | Disable | Uitschakelen |
+| Handover | Overdracht |
 | Offline use | Offlinegebruik |
 
 ## Problem
@@ -150,13 +151,15 @@ flowchart LR
 | [GLOSSARY.md](GLOSSARY.md) | Canonical domain terminology | Active (Dutch) |
 | [docs/adr/](docs/adr/) | Architecture and product decisions (`0001`–`0004`) | Active (English) |
 | [docs/agents/](docs/agents/) | Agent-skill configuration: issue tracker, labels, domain docs | Active (English) |
-| [web/](web/) | Clickable Vite/React UI prototype (Figma *De Index-snede* + Draft review, Tool catalog, Tool page, Signals) | Active prototype (English) |
+| [web/](web/) | Clickable Vite/React UI prototype in the *Cobalt Spine* design system: Tool catalog, Draft version review (3 governance states), Tool page, Signals, and Tool register + audit log | Active prototype (English) |
 | [docs/discovery/productonderzoek.md](docs/discovery/productonderzoek.md) | Dec 2026 product & market analysis: competitors (WorkOS Atlas, Tray Helix), Benelux ERP moat, EU sovereignty, NIS2/AI Act/PLD, unit economics & SSO margin cliff | Active reference (Dutch) |
-| [docs/discovery/vergelijkbare-oplossingen.md](docs/discovery/vergelijkbare-oplossingen.md) | Earlier comparable products, agent steering research, and real-world pain points | Reference; open-slots section superseded by ADR-0001 (Dutch) |
+| [docs/research/gate-scanners.md](docs/research/gate-scanners.md) | V1 Gate scanner & smoke-check selection (Gitleaks, OSV-Scanner, Ruff, Opengrep, Streamlit `AppTest`), license traps, and anti-bypass flags (#120) | Active research (English) |
+| [docs/research/runtime-isolation.md](docs/research/runtime-isolation.md) | MicroVM/container isolation, subdomain SSO cookie boundaries, Caddy `forward_auth`, and scale-to-zero hosting options (#121; SaaS host refined by ADR-0004) | Active research (English) |
+| [docs/research/cli-mcp-intake.md](docs/research/cli-mcp-intake.md) | Local `stdio` MCP + single-binary CLI archive push into platform-managed bare Git, OS keychain PKCE auth, and 3-layer secret exclusion (#122) | Active research (English) |
+| [docs/discovery/vergelijkbare-oplossingen.md](docs/discovery/vergelijkbare-oplossingen.md) | Earlier comparable products, agent steering research (`AGENTS.md`), and real-world pain points | Reference; open-slots section superseded by ADR-0001 (Dutch) |
 | [docs/discovery/personas.md](docs/discovery/personas.md) | Initial personas and early discovery notes | Reference; two-route and open-slots framing superseded (Dutch) |
-| [docs/discovery/demo-tool-findings.md](docs/discovery/demo-tool-findings.md) | Lessons from building [measurement-file-demo](https://github.com/clementpeleman/measurement-file-demo) (starter-template / test fixture) | Reference (English) |
-| [docs/discovery/bouwomgevingen-onderzoek.md](docs/discovery/bouwomgevingen-onderzoek.md) | Earlier exploration of build workspaces, Coder, and Claude SSH links | Parked for V1 — see ADR-0001 & ADR-0003 (Dutch) |
-| [docs/discovery/proeven-onderzoek.md](docs/discovery/proeven-onderzoek.md) | Earlier research on simulated makers, beginner friction, and SSH trials | Parked for V1 — see ADR-0003 (Dutch) |
-| [docs/trials/](docs/trials/) | Earlier Phase 1 guided-maker assignments, rehearsal harness (`rehearse.py`), and 22 rehearsal logs | Parked for V1 — kept as historical reference (English) |
+| [docs/discovery/demo-tool-findings.md](docs/discovery/demo-tool-findings.md) | Enforcement and Streamlit `AppTest` lessons from building [measurement-file-demo](https://github.com/clementpeleman/measurement-file-demo) (starter template / test fixture) | Reference (English) |
+
+Earlier Phase 1 guided-maker trial documents and 22 simulated-maker rehearsal logs (parked by [ADR-0003](docs/adr/0003-one-flow-over-two-maker-routes.md)) are archived in Git at tag [`archive/phase1-trials`](https://github.com/clementpeleman/Tooling-Harness/tree/archive/phase1-trials).
 
 Issues and specs live in GitHub Issues for `clementpeleman/Tooling-Harness`.
