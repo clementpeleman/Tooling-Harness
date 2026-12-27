@@ -47,7 +47,7 @@ export const FoundationsView: React.FC<{ darkMode: boolean }> = ({ darkMode }) =
           <BrandMark size={32} variant="surface" />
           <div>
             <h2 className="text-[15px] font-semibold text-[var(--ink)]">
-              Tooling Harness mark &amp; typography
+              Portward mark &amp; typography
             </h2>
             <p className="text-[13px] text-[var(--ink-muted)]">
               Public Sans (UI &amp; headings) + JetBrains Mono (git refs, versions, files, tabular metrics).

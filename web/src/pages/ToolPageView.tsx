@@ -189,7 +189,7 @@ export const ToolPageView: React.FC<ToolPageViewProps> = ({
   };
 
   const handleCopyBranchPrompt = async (sug: ToolSuggestion) => {
-    const prompt = `Pick up Suggestion "${sug.title}" on ${tool.id} (branch draft/${sug.id}): ${sug.detail}\nSubmit a new Draft version via th mcp when tests pass.`;
+    const prompt = `Pick up Suggestion "${sug.title}" on ${tool.id} (branch draft/${sug.id}): ${sug.detail}\nSubmit a new Draft version via pw mcp when tests pass.`;
     if (!navigator.clipboard?.writeText) {
       setCopiedSug({ id: sug.id, state: 'error' });
       setTimeout(() => setCopiedSug(null), 2200);
@@ -589,7 +589,7 @@ export const ToolPageView: React.FC<ToolPageViewProps> = ({
             </h2>
             {role !== 'colleague' && (
               <span className="font-mono text-[11px] text-[var(--ink-faint)]">
-                Pull via th mcp onto a draft branch
+                Pull via pw mcp onto a draft branch
               </span>
             )}
           </div>

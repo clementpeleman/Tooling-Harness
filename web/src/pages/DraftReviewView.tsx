@@ -241,7 +241,7 @@ export const DraftReviewView: React.FC<DraftReviewViewProps> = ({
                   <p className="mt-0.5 text-[12px] leading-[1.45] text-[var(--ink-muted)]">
                     Submit a branch from Claude Code, Cursor, Codex, or Git via{' '}
                     <code className="font-mono text-[11px] font-medium text-[var(--ink)]">
-                      th mcp
+                      pw mcp
                     </code>
                     . Coding agents hold submit-only tokens and never release.
                   </p>

@@ -14,11 +14,11 @@ web
 
 ## Product Purpose
 
-Tooling Harness is an EU-sovereign, turnkey internal tool hub that governs, hosts, and sustains employee-built AI web tools between any coding agent and the rest of the company. Success means makers share tools safely in minutes behind company SSO without shadow-IT `.env` leaks or viewer-seat taxes, while IT gets automatic NIS2 / EU AI Act register and audit readiness.
+Portward is an EU-sovereign, turnkey internal tool hub that governs, hosts, and sustains employee-built AI web tools between any coding agent and the rest of the company. Success means makers share tools safely in minutes behind company SSO without shadow-IT `.env` leaks or viewer-seat taxes, while IT gets automatic NIS2 / EU AI Act register and audit readiness.
 
 ## Positioning
 
-Unlike US-centric developer runtimes (WorkOS Atlas, Tray Helix) or proprietary low-code builders (Retool, Superblocks, Lovable), Tooling Harness combines agent-neutral real Git repositories, two-step risk-based human Release (`An agent never releases`), default-deny egress with a secretless credential proxy and isolated per-tool `/data` snapshots, EU legal sovereignty without viewer-tax or SSO-tax, and a non-developer workplace loop (**Suggestions** flowing onto draft branches + maintenance **Signals**).
+Unlike US-centric developer runtimes (WorkOS Atlas, Tray Helix) or proprietary low-code builders (Retool, Superblocks, Lovable), Portward combines agent-neutral real Git repositories, two-step risk-based human Release (`An agent never releases`), default-deny egress with a secretless credential proxy and isolated per-tool `/data` snapshots, EU legal sovereignty without viewer-tax or SSO-tax, and a non-developer workplace loop (**Suggestions** flowing onto draft branches + maintenance **Signals**).
 
 ## Operating Context
 

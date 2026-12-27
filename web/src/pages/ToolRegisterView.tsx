@@ -170,7 +170,7 @@ export const ToolRegisterView: React.FC<ToolRegisterViewProps> = ({
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = 'tooling-harness-register.csv';
+    link.download = 'portward-tool-register.csv';
     link.click();
     URL.revokeObjectURL(url);
   };

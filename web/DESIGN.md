@@ -1,5 +1,5 @@
 ---
-name: Tooling Harness
+name: Portward
 description: EU-sovereign internal tool hub pairing an authoritative midnight-cobalt navigation spine with a bright, border-crisp operational workspace.
 colors:
   cobalt-action: "#1d4ed8"
@@ -171,12 +171,12 @@ components:
     size: "38px"
 ---
 
-# Design System: Tooling Harness
+# Design System: Portward
 
 ## Overview
 **Creative North Star: "The Cobalt Spine"**
 
-Tooling Harness speaks in a modern European wayfinding register: an authoritative midnight-cobalt navigation spine anchored beside an airy, daylight-clear operational workspace. The split frame signals institutional IT governance on the rail while keeping day-to-day tool discovery, Draft review, and workplace Suggestions approachable for lab technicians, finance leads, and legal counsel alike.
+Portward speaks in a modern European wayfinding register: an authoritative midnight-cobalt navigation spine anchored beside an airy, daylight-clear operational workspace. The split frame signals institutional IT governance on the rail while keeping day-to-day tool discovery, Draft review, and workplace Suggestions approachable for lab technicians, finance leads, and legal counsel alike.
 
 Every surface favors calm structural legibility over visual theatrics. The system explicitly rejects washed-out all-grey SaaS clones where navigation bleeds into content, dark SOC/NOC cyber-dashboards drenched in neon alarms, and nostalgic paper or vintage hardware costumes. Motion stays functional and brief: primary views settle upward by 4px over 180ms (`cubic-bezier(0.16, 1, 0.3, 1)`), active controls press down by 0.5px, and both effects step aside immediately under `prefers-reduced-motion`.
 
@@ -242,7 +242,7 @@ A cool, high-contrast European civic-tech palette that separates permanent navig
 - **Lead Body** (400 weight, 14px, 1.5 line-height, max 65ch measure): View-level introductory descriptions directly beneath the 28px page title.
 - **Operational Body** (400 to 600 weight, 13px, 1.45 line-height, max 65ch–72ch measure): Tool descriptions, Gate check summaries, buttons, search inputs, navigation links, and data table cells.
 - **UI Label** (500 to 600 weight, 12px, 1.35 line-height): Table column headers, form field labels, segmented tab items, posture-bar captions, and spine group titles (`My tools`).
-- **Monospace Code** (400 to 500 weight, 12px, 1.55 line-height): Copyable coding-agent fix prompts and inline CLI references (`th mcp`, `/data`).
+- **Monospace Code** (400 to 500 weight, 12px, 1.55 line-height): Copyable coding-agent fix prompts and inline CLI references (`pw mcp`, `/data`).
 - **Monospace Reference** (500 to 600 weight, 11px, 1.3 line-height, `tabular-nums`): Git branch refs (`refs/drafts/draft-042`), semantic version tags (`v1.0`), sample filenames (`valid.csv`), runtime URLs, shortcut keycaps (`⌘K`), counter pills, and audit timestamps.
 
 ### Named Rules
@@ -258,7 +258,7 @@ Inside the scrollable workspace, every primary view centers within a `1100px` ma
 Multi-item summaries use connected hairline grids rather than floating stat cards: a 3-column equal grid (`md:grid-cols-3`) for the Governance Posture Bar and Sovereignty Register Bar, and a 4-column equal grid (`sm:grid-cols-4`) for the Draft Clearance Pipeline, separated by `1px` internal `divide` borders. Directory tables lock onto explicit multi-column tracks at `1024px` (`lg`): `2.2fr 1.45fr 1fr 116px` in the Tool catalog and `1.8fr 1.45fr 1.15fr 120px` in the Tool register, stacking cleanly into single-column rows with `52px` icon-aligned left indentation on narrower screens.
 
 ## Elevation & Depth
-Tooling Harness uses **no drop shadows** anywhere in the interface. Depth and hierarchy come exclusively from three crisp tonal planes—Ice Canvas (`#f4f7fb`), Crisp Surface (`#ffffff`), and Frost Subtle (`#edf2f9`)—bounded by `1px` solid structural borders (`#d8e1ef` for containers and dividers, `#bcc9de` for interactive inputs, selects, secondary buttons, and embedded runtime windows).
+Portward uses **no drop shadows** anywhere in the interface. Depth and hierarchy come exclusively from three crisp tonal planes—Ice Canvas (`#f4f7fb`), Crisp Surface (`#ffffff`), and Frost Subtle (`#edf2f9`)—bounded by `1px` solid structural borders (`#d8e1ef` for containers and dividers, `#bcc9de` for interactive inputs, selects, secondary buttons, and embedded runtime windows).
 
 **Shadow Vocabulary:**
 - `none`: Applied universally across navigation, posture bars, cards, buttons, tables, and modals. Interactive elevation is communicated through border darkening (`#bcc9de` → `#1d4ed8` on hover/focus) and subtle surface washes (`#ffffff` → `#edf2f9`).

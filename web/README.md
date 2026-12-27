@@ -1,6 +1,6 @@
-# Tooling Harness — V1 UI Prototype (`web/`)
+# Portward — V1 UI Prototype (`web/`)
 
-Clickable Vite + React + TypeScript prototype of the **Tooling Harness** V1 workplace hub and IT governance flow, built for validation conversations with European SMB+ and mid-market companies ([#123](https://github.com/clementpeleman/Tooling-Harness/issues/123), [#124](https://github.com/clementpeleman/Tooling-Harness/issues/124)).
+Clickable Vite + React + TypeScript prototype of the **Portward** V1 workplace hub and IT governance flow, built for validation conversations with European SMB+ and mid-market companies ([#123](https://github.com/clementpeleman/Tooling-Harness/issues/123), [#124](https://github.com/clementpeleman/Tooling-Harness/issues/124)).
 
 ## What it covers
 

@@ -5,7 +5,7 @@ primary_target: "src/App.tsx"
 related_targets: ["src/pages/ToolCatalogView.tsx","src/pages/DraftReviewView.tsx","src/pages/ToolPageView.tsx","src/pages/SignalsView.tsx","src/pages/ToolRegisterView.tsx"]
 ---
 
-# Surface Brief: Tooling Harness Workspace
+# Surface Brief: Portward Workspace
 
 ## Scope and Mode
 - **Primary target:** `src/App.tsx` (and connected views `src/pages/ToolCatalogView.tsx`, `src/pages/DraftReviewView.tsx`, `src/pages/ToolPageView.tsx`, `src/pages/SignalsView.tsx`, `src/pages/ToolRegisterView.tsx`)

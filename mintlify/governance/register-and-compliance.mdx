@@ -7,7 +7,7 @@ icon: "clipboard-list"
 
 For European IT and security leaders, the hardest question during a board review or regulatory audit is simple: **"Which AI-built tools are running inside our company right now, who owns them, and what company data or external models do they touch?"**
 
-Tooling Harness answers that automatically through the **Tool register** (`Toolregister`) and immutable **Audit log**.
+Portward answers that automatically through the **Tool register** (`Toolregister`) and immutable **Audit log**.
 
 ## Authoritative Inventory & Audit Trail
 
@@ -16,7 +16,7 @@ Tooling Harness answers that automatically through the **Tool register** (`Toolr
     Every released, archived, or disabled **Tool** is recorded automatically—with zero manual spreadsheet upkeep.
 
     <Frame caption="Tool register view — live filterable inventory of every internal tool with owner + backup, egress/connector scope, persistent /data status, personal-data/AI labels, Gate status, and one-click CSV export.">
-      <img src="/images/tool-register.png" alt="Exportable Tool Register in Tooling Harness" />
+      <img src="/images/tool-register.png" alt="Exportable Tool Register in Portward" />
     </Frame>
   </Tab>
 
@@ -24,7 +24,7 @@ Tooling Harness answers that automatically through the **Tool register** (`Toolr
     Every **Release**, rollback, one-time IT risk approval, access request, SCIM owner deactivation, **Handover**, soft **Archive**, and **Disable** kill-switch action is logged with structured metadata.
 
     <Frame caption="Audit log view — filterable event timeline with JSON payload inspection for releases, IT scope approvals, SCIM offboarding, and kill-switch actions.">
-      <img src="/images/audit-log.png" alt="Immutable Audit Log in Tooling Harness" />
+      <img src="/images/audit-log.png" alt="Immutable Audit Log in Portward" />
     </Frame>
   </Tab>
 </Tabs>
@@ -47,26 +47,26 @@ Tooling Harness answers that automatically through the **Tool register** (`Toolr
 
 ## Mapped to 2026–2028 European Regulations
 
-European digital regulations are active board-level enforcement regimes. Tooling Harness translates four regulatory frameworks directly into built-in platform controls:
+European digital regulations are active board-level enforcement regimes. Portward translates four regulatory frameworks directly into built-in platform controls:
 
 <AccordionGroup>
   <Accordion title="NIS2 — Belgium (CCB / CyFun) & Netherlands (Cyberbeveiligingswet / Cbw)" icon="shield-halved">
     - **Regulatory reality:** Belgium's NIS2 law and CCB **CyFun** framework enforce supply-chain scrutiny (Art. 30) ahead of April 2027 certification deadlines; the Dutch **Cyberbeveiligingswet (Cbw)** took effect in August 2026 with direct inspection of running controls (up to €10M / 2% turnover fines and personal director liability).
-    - **How Tooling Harness helps:** Replaces unmanaged employee shadow deployments with demonstrable technical enforcement—Edge SSO, automatic SCIM offboarding, default-deny egress, immutable audit logs, and an instant **Disable** kill-switch.
+    - **How Portward helps:** Replaces unmanaged employee shadow deployments with demonstrable technical enforcement—Edge SSO, automatic SCIM offboarding, default-deny egress, immutable audit logs, and an instant **Disable** kill-switch.
   </Accordion>
 
   <Accordion title="EU AI Act (Post-Digital Omnibus, Regulation 2026/1744)" icon="scale-balanced">
     - **Regulatory reality:** Transparency obligations (Art. 50) are live since August/December 2026, and High-Risk Annex III deployer duties (HR, recruitment, credit/scoring workflows) take effect on **2 December 2027** (fines up to €15M–€35M or 3%–7%).
-    - **How Tooling Harness helps:** Gives organizations a live **Tool register** with AI/personal-data risk labeling, model-routing lineage via the secretless proxy, human-in-the-loop **Release** governance, and 6+ month audit log retention (Art. 26 deployer obligations).
+    - **How Portward helps:** Gives organizations a live **Tool register** with AI/personal-data risk labeling, model-routing lineage via the secretless proxy, human-in-the-loop **Release** governance, and 6+ month audit log retention (Art. 26 deployer obligations).
   </Accordion>
 
   <Accordion title="EU Product Liability Directive (Directive 2024/2853)" icon="gavel">
     - **Regulatory reality:** Applicable since **9 December 2026** to software, SaaS, and AI systems, introducing no-fault liability toward natural persons (including employees) where missing security updates within a provider's control count as a product defect (Art. 11(2)).
-    - **How Tooling Harness helps:** Runs employee tools on **centrally patched, platform-managed Python and Node base images** with locked SBOMs, automated OSV vulnerability Signals, and pre-Release rollback snapshots—keeping a clean technical and contractual boundary between the patched platform runtime and customer-authored tool logic.
+    - **How Portward helps:** Runs employee tools on **centrally patched, platform-managed Python and Node base images** with locked SBOMs, automated OSV vulnerability Signals, and pre-Release rollback snapshots—keeping a clean technical and contractual boundary between the patched platform runtime and customer-authored tool logic.
   </Accordion>
 
   <Accordion title="GDPR & Non-US CLOUD Act Sovereignty" icon="earth-europe">
     - **Regulatory reality:** Sending HR, customer, or financial records through personal cloud accounts or US-jurisdiction runtimes creates unvetted sub-processor exposure.
-    - **How Tooling Harness helps:** Processes runtime compute, `/data` volumes, Git repositories, secrets, and audit logs on EU-sovereign infrastructure, while ensuring **Draft versions** run exclusively on sample data.
+    - **How Portward helps:** Processes runtime compute, `/data` volumes, Git repositories, secrets, and audit logs on EU-sovereign infrastructure, while ensuring **Draft versions** run exclusively on sample data.
   </Accordion>
 </AccordionGroup>

@@ -565,7 +565,7 @@ export const App: React.FC = () => {
         >
           <BrandMark size={22} variant="spine" />
           <span className="text-[14px] font-bold tracking-[-0.01em]">
-            Tooling Harness
+            Portward
           </span>
         </button>
 
@@ -643,7 +643,7 @@ export const App: React.FC = () => {
             <BrandMark size={24} variant="spine" />
             <div className="min-w-0">
               <div className="truncate text-[15px] font-bold tracking-[-0.015em] text-[var(--spine-ink)]">
-                Tooling Harness
+                Portward
               </div>
               <div className="truncate text-[11px] text-[var(--spine-faint)]">
                 Meridian Ops · EU

@@ -81,12 +81,12 @@ V1 runs tools on centrally patched, platform-managed base images rather than arb
 
 Empirical evaluations of coding-agent context files (ETH Zürich, Feb 2026) found that **long, LLM-generated instruction files reduce task success by 2–3% while increasing token cost by over 20%**, whereas **concise, hand-written `AGENTS.md` files** improve reliability without bloating reasoning loops.
 
-Following [ADR-0003](/blueprint/decisions-and-roadmap), Tooling Harness does not lock makers into a proprietary IDE or verbose prompt harness. Starter templates (modeled on our [`measurement-file-demo`](https://github.com/clementpeleman/measurement-file-demo) fixture) ship only three lightweight pieces:
+Following [ADR-0003](/blueprint/decisions-and-roadmap), Portward does not lock makers into a proprietary IDE or verbose prompt harness. Starter templates (modeled on our [`measurement-file-demo`](https://github.com/clementpeleman/measurement-file-demo) fixture) ship only three lightweight pieces:
 
 1. **A ~30-line hand-written `AGENTS.md`** stating the non-obvious platform contracts:
    - Read caller identity from `X-Platform-Identity` (never build custom login screens).
    - Store stateful files only under `/data` when `storage = true` and keep realistic sample files in `samples/` for **Draft version** previews.
    - Route external API calls through `http://proxy.internal/connectors/...` and declare scopes in `tool.toml` (never create `.env` secrets).
-   - Submit via `th mcp` (`submit_draft`); human **Release** happens in the browser UI.
+   - Submit via `pw mcp` (`submit_draft`); human **Release** happens in the browser UI.
 2. **Sample fixtures (`samples/valid.csv`, `samples/semicolon.csv`)** so both the **Gate** smoke check and the **Draft version** preview exercise real domain edge cases without touching production data.
 3. **Plain-language Gate remediation prompts** whenever a submission fails, telling any coding agent exactly what to fix without guessing.

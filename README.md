@@ -1,4 +1,4 @@
-# Tooling Harness
+# Portward
 
 An **EU-sovereign, turnkey internal tool hub** for European SMB+ and mid-market companies (25–500 FTE) without a dedicated platform team—where **IT/Security keeps governance and audit control over AI-built internal tools**, and **domain experts + colleagues effortlessly share, run, and improve them** using their own coding agents. The repo currently holds product discovery, architecture decisions, and the clickable UI prototype in `web/`; there is no production platform code yet.
 
@@ -33,7 +33,7 @@ Building is no longer the bottleneck. **Governed sharing, scanning, secretless a
 
 ## Product shape
 
-Tooling Harness is **not** another AI app builder or low-code walled garden, and **not** a DIY framework of six infrastructure slots for companies to assemble themselves ([ADR-0001](docs/adr/0001-turnkey-tool-hub-over-open-slots.md)).
+Portward is **not** another AI app builder or low-code walled garden, and **not** a DIY framework of six infrastructure slots for companies to assemble themselves ([ADR-0001](docs/adr/0001-turnkey-tool-hub-over-open-slots.md)).
 
 It is a **turnkey, EU-sovereign internal tool hub** that sits between any coding agent and the rest of the company:
 
@@ -94,7 +94,7 @@ Rules stay agent-neutral and live in three layers:
 | Layer | Mechanism | Nature |
 | --- | --- | --- |
 | Light guidance | Starter templates and a short, hand-written `AGENTS.md` | Advisory |
-| Optional procedures | Agent Skills (`SKILL.md`), MCP submit/read tool, and local `platform dev` proxy | Advisory, repeatable |
+| Optional procedures | Agent Skills (`SKILL.md`), MCP submit/read tool, and local `pw dev` proxy | Advisory, repeatable |
 | Enforcement | The **Gate**, scoped submit-only credentials for agents, platform **Release** & IT-approval permissions, secretless credential proxy, default-deny egress, and Edge SSO/RBAC | Hard |
 
 Anything that matters lives in the bottom layer. Prompts and skills help makers pass the Gate faster; they are never the security boundary.
@@ -150,6 +150,7 @@ flowchart LR
 | --- | --- | --- |
 | [GLOSSARY.md](GLOSSARY.md) | Canonical domain terminology | Active (Dutch) |
 | [docs/adr/](docs/adr/) | Architecture and product decisions (`0001`–`0004`) | Active (English) |
+| [docs/project-piramide.md](docs/project-piramide.md) | Exhaustive 6-layer Portward project pyramid, multi-domain checklist (items + subitems), and chronological execution plan | Active blueprint (Dutch) |
 | [docs/agents/](docs/agents/) | Agent-skill configuration: issue tracker, labels, domain docs | Active (English) |
 | [mintlify/](mintlify/) | Visual Mintlify product book (`npx mint dev`): Product tour with prototype screenshots, EU-sovereign architecture & Gate, Maker CLI/MCP flow, glossary & ADRs | Active product docs (English) |
 | [web/](web/) | Clickable Vite/React UI prototype in the *Cobalt Spine* design system: Tool catalog, Draft version review (3 governance states), Tool page, Signals, and Tool register + audit log | Active prototype (English) |

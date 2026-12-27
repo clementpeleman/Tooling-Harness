@@ -5,7 +5,7 @@ description: "One standard Git repository per tool under the hood—accessible w
 icon: "terminal"
 ---
 
-Every **Tool** in Tooling Harness is backed by a standard, exportable bare Git repository with a protected `main` branch ([ADR-0002](/blueprint/decisions-and-roadmap), [ADR-0004](/blueprint/decisions-and-roadmap)). Both non-technical domain experts and experienced engineers feed the exact same **Gate** through two intake tracks:
+Every **Tool** in Portward is backed by a standard, exportable bare Git repository with a protected `main` branch ([ADR-0002](/blueprint/decisions-and-roadmap), [ADR-0004](/blueprint/decisions-and-roadmap)). Both non-technical domain experts and experienced engineers feed the exact same **Gate** through two intake tracks:
 
 <Tabs>
   <Tab title="Track A: CLI & Local stdio MCP (Zero Git Required)">
@@ -13,17 +13,17 @@ Every **Tool** in Tooling Harness is backed by a standard, exportable bare Git r
 
     ```bash
     # 1. Authenticate once via company SSO (OAuth 2.0 Loopback + PKCE -> OS Keychain)
-    th login
+    pw login
 
     # 2. Register the local stdio MCP server with your coding agent
-    claude mcp add tooling-harness -- th mcp
+    claude mcp add portward -- pw mcp
 
     # 3. Or submit a Draft version directly from any folder
-    th submit
+    pw submit
     ```
 
     **What happens under the hood:**
-    1. `th` walks the local project directory using a deterministic Git-parity ignore walker plus a **mandatory, non-overridable secret deny-list** (`.git/`, `.env*`, `*.pem`, `*.key`, `node_modules/`, `.venv/`).
+    1. `pw` walks the local project directory using a deterministic Git-parity ignore walker plus a **mandatory, non-overridable secret deny-list** (`.git/`, `.env*`, `*.pem`, `*.key`, `node_modules/`, `.venv/`).
     2. Filtered files stream directly from disk as a compressed `tar.zst` archive over HTTPS—**never passing file contents through the LLM context window**.
     3. The platform re-validates the archive in memory and streams it directly into `git fast-import` onto `refs/drafts/<draft-id>` (eliminating server-side Zip Slip / symlink extraction vulnerabilities and keeping leaked local `.git` history off the server).
   </Tab>
@@ -33,7 +33,7 @@ Every **Tool** in Tooling Harness is backed by a standard, exportable bare Git r
 
     ```bash
     # Clone an existing tool repository
-    git clone https://git.platform.eu/meridian-ops/measurement-file-checker.git
+    git clone https://git.portward.eu/meridian-ops/measurement-file-checker.git
     cd measurement-file-checker
 
     # Push any change to a draft/* branch to trigger the Gate & Draft preview
@@ -56,7 +56,7 @@ Every **Tool** in Tooling Harness is backed by a standard, exportable bare Git r
 flowchart LR
     subgraph local["Local Machine"]
         dir["Project Folder (CSV fixtures, code, .env)"]
-        mcp["`th mcp` (local stdio subprocess)"]
+        mcp["`pw mcp` (local stdio subprocess)"]
         llm["Coding Agent (Claude / Cursor / Codex)"]
         llm -- "1. Call submit_draft()" --> mcp
         dir -- "2. Deterministic filter (strips .env)" --> mcp
@@ -72,21 +72,21 @@ flowchart LR
     mcp -- "5. Preview URL + Release UI link" --> llm
 ```
 
-| Architectural Concern | Local `stdio` (`th mcp`) | Remote Streamable HTTP MCP |
+| Architectural Concern | Local `stdio` (`pw mcp`) | Remote Streamable HTTP MCP |
 | --- | --- | --- |
 | **Reading project files** | Reads directly from disk; zero file tokens sent to the LLM. | Impossible without the LLM reading every file into prompt context and serializing as JSON. |
 | **Secret-leak risk to model provider** | Mandatory deny-list excludes `.env*` and keys *before* reading. | High risk of the agent opening `.env` into the LLM transcript during upload packaging. |
 | **Binary assets (fonts, sample `.xlsx`/`.csv`)** | Native binary streaming inside `tar.zst`. | Base64 bloat and context-window exhaustion. |
-| **Credential storage** | Single `th login` short-lived token in **macOS Keychain / Windows Credential Manager / Linux Secret Service**—zero plaintext tokens in `.mcp.json`. | Separate OAuth handshake per client; best reserved for **cloud-only read/connector gateways** (reading **Suggestions**, querying ERP MCP Gateway). |
+| **Credential storage** | Single `pw login` short-lived token in **macOS Keychain / Windows Credential Manager / Linux Secret Service**—zero plaintext tokens in `.mcp.json`. | Separate OAuth handshake per client; best reserved for **cloud-only read/connector gateways** (reading **Suggestions**, querying ERP MCP Gateway). |
 
 ---
 
-## Three Compact MCP Tools Exposed by `th mcp`
+## Three Compact MCP Tools Exposed by `pw mcp`
 
 1. **`check_submission_files`** — Dry-run pre-flight showing which files will be included, total archive size, excluded `.env` / cache paths, and local `tool.toml` validation.
 2. **`submit_draft`** — Uploads the filtered archive, streams **Gate** stages via MCP `notifications/progress` within a bounded ~45-second window (safely under Codex and IDE 60s tool timeouts), and returns typed findings + the sample **Draft version** preview URL + the human **Release** link.
 3. **`get_draft_status`** — Polls or resumes status and retrieves plain-language **Gate** diagnostics or open colleague **Suggestions** to pull onto a draft branch.
 
 <Tip>
-  **Zero-`.env` local development (`th dev`):** Running `th dev` wraps the maker's local dev server (`localhost:3000` or `localhost:8501`) with a local reverse proxy that emulates `X-Platform-Identity` role switching (*IT Admin*, *Maker*, *Colleague*) and tunnels approved read-only connector calls through the user's SSO session—so real API keys never sit on a laptop.
+  **Zero-`.env` local development (`pw dev`):** Running `pw dev` wraps the maker's local dev server (`localhost:3000` or `localhost:8501`) with a local reverse proxy that emulates `X-Platform-Identity` role switching (*IT Admin*, *Maker*, *Colleague*) and tunnels approved read-only connector calls through the user's SSO session—so real API keys never sit on a laptop.
 </Tip>

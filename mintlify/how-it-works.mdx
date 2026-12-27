@@ -5,7 +5,7 @@ description: "How an employee-built AI tool moves from a local coding agent to g
 icon: "diagram-project"
 ---
 
-Every **Tool** in Tooling Harness follows **one unified platform flow**—whether it was built by a lab technician prompting Claude Code or a software engineer pushing from Cursor or Git ([ADR-0003](/blueprint/decisions-and-roadmap)).
+Every **Tool** in Portward follows **one unified platform flow**—whether it was built by a lab technician prompting Claude Code or a software engineer pushing from Cursor or Git ([ADR-0003](/blueprint/decisions-and-roadmap)).
 
 ## Lifecycle at a Glance
 
@@ -19,7 +19,7 @@ sequenceDiagram
     participant C as Live Catalog & Register
     actor U as User (Colleague)
 
-    M->>G: Submit via `th mcp` / `th submit` or `git push draft/*`
+    M->>G: Submit via `pw mcp` / `pw submit` or `git push draft/*`
     Note over G: Strip .env & secrets, import to bare Git, run 4 offline checks
     alt Gate blocked
         G-->>M: Plain-language findings + copyable agent fix prompt
@@ -41,11 +41,11 @@ sequenceDiagram
 
 <Steps>
   <Step title="1. Build locally with any coding agent">
-    The **Maker** builds or edits a Python (`uv`, Streamlit, FastAPI) or Node/TypeScript web tool on their own machine using Claude Code, Cursor, Codex, or Antigravity. Using `th dev`, they can emulate production SSO identity headers (`X-Platform-Identity`) and test read-only connectors locally **without ever storing `.env` API keys on disk**.
+    The **Maker** builds or edits a Python (`uv`, Streamlit, FastAPI) or Node/TypeScript web tool on their own machine using Claude Code, Cursor, Codex, or Antigravity. Using `pw dev`, they can emulate production SSO identity headers (`X-Platform-Identity`) and test read-only connectors locally **without ever storing `.env` API keys on disk**.
   </Step>
 
   <Step title="2. Submit a Draft version (CLI, MCP, or Git)">
-    When a change looks ready, the coding agent invokes `submit_draft` over local `stdio` MCP (or the Maker runs `th submit` / `git push origin HEAD:refs/heads/draft/my-change`).
+    When a change looks ready, the coding agent invokes `submit_draft` over local `stdio` MCP (or the Maker runs `pw submit` / `git push origin HEAD:refs/heads/draft/my-change`).
     - A mandatory client-side and server-side deny-list strips `.git/`, `.env*`, private keys, `node_modules/`, and `.venv/` before ingestion.
     - The agent uses a **submit-only token** (`draft:submit`, `draft:read`) stored in the OS keychain. That token is structurally rejected by every **Release** and permission endpoint.
   </Step>
