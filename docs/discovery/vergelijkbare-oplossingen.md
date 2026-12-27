@@ -1,5 +1,8 @@
 # Vergelijkbare oplossingen en knelpunten
 
+> [!NOTE]
+> **Status (9 december 2026):** Het onderzoek naar vergelijkbare producten, het sturen van agents en knelpunten in de praktijk blijft actueel. De sectie *Bevestigde richting* onderaan ("doos met open plaatsen") is vervangen door een kant-en-klare aanpak voor bedrijven zonder platformteam; zie [README.md](../../README.md) en [ADR-0001](../adr/0001-turnkey-tool-hub-over-open-slots.md).
+
 Verkenning van 1 tot 3 december 2026. Dit document verzamelt drie dingen: wat bekend is over het sturen en begrenzen van coding-agents, welke bestaande producten dicht bij het **Toolplatform** liggen, en waar het in de praktijk misloopt met tools die niet-ontwikkelaars met AI bouwen. Het is een gerichte verkenning, geen volledige marktstudie. Productclaims komen meestal van de leveranciers zelf.
 
 ## Samenvatting

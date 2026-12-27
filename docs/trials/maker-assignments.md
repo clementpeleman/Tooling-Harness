@@ -1,5 +1,8 @@
 # Maker assignments
 
+> [!NOTE]
+> **Parked for V1 (2026-12-09):** The Phase 1 guided-maker trial track is paused ([ADR-0003](../adr/0003-one-flow-over-two-maker-routes.md)). Kept as historical reference; [measurement-file-demo](https://github.com/clementpeleman/measurement-file-demo) now serves as a starter template and test fixture for the platform's intake and Gate.
+
 Six assignments for makers in the trials (#1, #9). Each one has a description in plain language for the maker and a fixed starting state: a git tag in the demo tool, [measurement-file-demo](https://github.com/clementpeleman/measurement-file-demo). Every session on an assignment starts from the same code, so sessions can be compared.
 
 Domain terms follow the [glossary mapping in the README](../../README.md): Maker, User, Draft version (Conceptversie), Release (Vrijgeven).

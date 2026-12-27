@@ -1,193 +1,154 @@
 # Tooling Harness
 
-A tool platform for companies where domain experts (not developers) build tools with AI coding agents and share them with colleagues. The repo currently holds discovery, decisions and the preparation of two trials. There is no platform code yet.
+A turnkey internal tool hub for companies—primarily those without a dedicated platform team—where domain experts build tools with AI coding agents and share them safely with colleagues. Intended as a commercial product (potentially with an open-core / self-hostable foundation). The repo currently holds product discovery, architecture decisions, and earlier trial work; there is no platform code yet.
 
-Discovery docs and the domain glossary are written in Dutch. This README uses English names; the table below maps them to the canonical terms in [GLOSSARY.md](GLOSSARY.md).
+The domain glossary is written in Dutch. This README uses English names; the table below maps them to the canonical terms in [GLOSSARY.md](GLOSSARY.md).
 
 | English (this README) | Glossary term |
 | --- | --- |
 | Tool platform | Toolplatform |
 | Maker | Maker |
+| Contributing maker | Bijdragende maker |
 | User | Gebruiker |
+| Gate | Controlepoort |
 | Draft version | Conceptversie |
 | Release | Vrijgeven |
 | Tool catalog | Tooloverzicht |
 | Tool owner | Toolverantwoordelijke |
 | Tool permissions | Toolrechten |
+| Suggestion | Suggestie |
 | Company setup | Bedrijfsinrichting |
-| Own workflow | Eigen werkwijze |
-| Guided workflow | Begeleide werkwijze |
+| Archive | Archiveren |
 | Offline use | Offlinegebruik |
 
 ## Problem
 
-With an agent, a domain expert builds a working tool in an afternoon. The tool then gets stuck on the maker's laptop: colleagues cannot reach it, nobody knows it exists, IT does not know what data it touches, and when the maker leaves it slowly dies. Building is no longer the bottleneck. Sharing, ownership and maintenance are. See [comparable solutions and pain points](docs/discovery/vergelijkbare-oplossingen.md) (Dutch).
+With an AI coding agent, a domain expert can build a working tool in an afternoon. Then it gets stuck: colleagues cannot reach `localhost` or install Python/Node/Git, nobody knows which tools exist, IT has no visibility into what code or data a tool touches, colleagues have no easy way to suggest improvements, and when the maker leaves the tool quietly dies.
 
-## System boundary
+Building is no longer the bottleneck. **Controlled sharing, scanning and vetting employee-built tools, ownership, and workplace collaboration are.** See [comparable solutions and pain points](docs/discovery/vergelijkbare-oplossingen.md) (Dutch).
 
-The tool platform is the flow from idea to shared tool, plus ownership and signals. The company fills in the infrastructure itself through its company setup.
+## Product shape
+
+Tooling Harness is **not** another AI app builder or low-code walled garden, and **not** a DIY framework of six infrastructure slots for companies to assemble themselves ([ADR-0001](docs/adr/0001-turnkey-tool-hub-over-open-slots.md)).
+
+It is a **turnkey internal tool hub** that sits between any coding agent and the rest of the company:
 
 ```mermaid
 flowchart LR
-    maker(["Maker<br/>own or guided workflow"])
-    agent["Coding agent"]
-    user(["User"])
+    maker(["Maker<br/>any coding agent"])
+    user(["User<br/>colleague"])
 
-    subgraph platform["Tool platform"]
+    subgraph platform["Tool platform (turnkey)"]
         direction LR
-        draft["Draft version"]
-        release["Release"]
-        catalog["Tool catalog"]
-        ownership["Ownership<br/>tool owner + backup"]
-        signals["Signals<br/>feedback, failing checks,<br/>missing owner"]
+        intake["Git-backed intake<br/>repo connect or CLI/MCP push"]
+        gate["Gate<br/>security scan + checks"]
+        draft["Draft version<br/>live preview"]
+        release["Release<br/>human approval in UI"]
+        catalog["Tool catalog & hosting<br/>behind SSO + permissions"]
+        collab["Ownership, signals<br/>& suggestions"]
     end
 
-    subgraph setup["Company setup: open slots"]
-        direction LR
-        idp["Identity (SSO)"]
-        git["Code hosting"]
-        ws["Workspace"]
-        vendor["Agent"]
-        run["Runtime"]
-        data["Data and secrets"]
-    end
-
-    maker --> agent
-    agent -- "checks pass" --> draft
-    maker -- "deliberate action" --> release
+    maker --> intake
+    intake --> gate
+    gate -- "passes" --> draft
+    maker -- "deliberate click" --> release
     draft --> release
-    release -- "permissions" --> catalog
+    release --> catalog
     catalog --> user
-    user -- "feedback" --> signals
-    signals --> ownership
-    ownership -. "maintenance" .-> maker
-
-    platform --- setup
+    user -- "feedback & suggestions" --> collab
+    collab -. "next version" .-> maker
 ```
 
-### Core (owned by the platform)
+### Core components
 
 | Component | Responsibility |
 | --- | --- |
-| Draft version | Prepare a version to try out, only when checks pass. Not visible in the tool catalog. |
-| Release | Deliberate action by an authorized maker. An agent never releases; this is enforced through permissions, not instructions. |
-| Tool catalog | Discoverability of deliberately shared tools: purpose, usage, contact. Must not become a tool graveyard. |
-| Ownership | Every shared tool has a tool owner and a backup. A missing owner is itself a signal. |
-| Signals | User feedback, failing checks, missing owner. Maintenance is triggered by signals. |
-| Tool permissions | Who may use or contribute to a tool, per person or team. |
+| Git-backed intake | Standard Git under the hood so code stays portable and diffable. Two ways in: **connect an existing Git repo** (GitHub/GitLab), or **push via CLI/MCP** into platform-managed Git so non-technical makers never touch Git or pull request UIs ([ADR-0002](docs/adr/0002-git-backed-intake-via-repo-or-push.md)). |
+| Gate | Automated security and quality scan on every submitted version: leaked secrets, risky dependencies, declared data/network access, and passing app checks. Explains failures in plain language so both makers and their agents can fix them. |
+| Draft version & release | A passing submission becomes a live preview that is not visible in the catalog. **Releasing** is always a deliberate click by an authorized person in the platform UI—never by an agent, enforced through permissions. |
+| Turnkey hosting & permissions | Runs web tools out of the box behind company SSO (Microsoft/Google/OIDC) with per-tool access and contribution rights. Companies connect login (and optionally Git) instead of wiring up runtimes and proxies themselves. |
+| Tool catalog & ownership | Discoverable directory of deliberately shared tools: purpose, usage, health, and a named **tool owner + backup**. Signals (user reports, failing checks, missing owner) prevent a tool graveyard. |
+| Workplace collaboration | Colleagues who do not code can report issues, submit **suggestions**, and try draft improvements. Any authorized **contributing maker** can pick up a suggestion with their agent and ship a safer next version. |
+| Light maker guidance | One unified platform flow ([ADR-0003](docs/adr/0003-one-flow-over-two-maker-routes.md)): starter templates, short agent-neutral `AGENTS.md` conventions, and clear plain-language feedback from the gate—without trying to own the coding-agent experience. |
 
-### Open slots (filled by the company)
+### Differentiation
 
-| Slot | Contract towards the platform (proposal) | First implementation (proposal) |
-| --- | --- | --- |
-| Identity | OIDC; groups for permissions | One OIDC provider |
-| Code hosting | Git host with branch protection and CI | GitHub |
-| Workspace | Project folder with an isolated environment, reachable by the agent | Undecided: local or VM over SSH |
-| Agent | Reads `AGENTS.md` and Agent Skills | Claude (first vendor) |
-| Runtime | Runs a web app on a port behind SSO | Undecided |
-| Data and secrets | Approved connectors; secrets bound to a role, never in the repo | Undecided |
-
-Rule: exactly one supported implementation per slot to start with. Every additional implementation is integration work, and the platform must not turn into an integration project.
+- **Agent-neutral, standard code:** Makers keep using Claude Code, Cursor, Codex, or whatever comes next; the company owns plain Git repositories instead of being locked into a proprietary builder (Lovable, Replit, Retool, Superblocks).
+- **Scanning & governance gate:** Addresses the main concern of IT, operations, and even platform teams—knowing what employee-built tools do and catching secrets or broken behaviour before colleagues rely on them.
+- **Workplace collaboration & continuity:** Built for colleagues to discover tools, suggest improvements without coding, and keep tools alive across handovers—not just raw app hosting (Posit Connect, Railway, Streamlit Cloud).
 
 ### Tool shape
 
-- **Default: web app**, run centrally behind SSO. The framework is free; the platform only knows "a process on a port".
-- **Secondary: command-line tool**, for what a web app cannot do (for example talking to equipment on the local network over SSH or SNMP). Distributed with `uv tool install` from the company's code hosting.
-- **No PWA** as a substitute: a browser cannot speak SSH, SNMP or raw TCP.
+- **V1 default: web app**, run centrally behind company SSO. The platform treats a tool as a standard runnable web process rather than forcing one framework.
+- **Later (if validated): command-line / offline tools** for tasks a browser cannot reach (e.g., local network equipment over SSH/SNMP).
 
-### Two entry routes, one set of rules
+### Rules and enforcement
 
-- **Own workflow:** the maker keeps their own agent and tools and uses the platform to share according to the company rules.
-- **Guided workflow:** the maker works in a prepared environment and is guided mainly by the coding agent. The platform guards what an agent cannot: who is accountable, which tools exist, whether something is broken.
-
-Both routes follow the same rules. The rules are agent-neutral and live in three layers:
+Rules stay agent-neutral and live in three layers:
 
 | Layer | Mechanism | Nature |
 | --- | --- | --- |
-| Instructions | Short, hand-written `AGENTS.md` | Advisory |
-| Procedures | Agent Skills (`SKILL.md`), loaded only when used | Advisory, repeatable |
-| Enforcement | Checks in CI, branch protection, permissions, no secrets in the workspace | Hard |
+| Light guidance | Starter templates and a short, hand-written `AGENTS.md` | Advisory |
+| Optional procedures | Agent Skills (`SKILL.md`) or MCP submit tool | Advisory, repeatable |
+| Enforcement | The **Gate** (scans + checks), scoped submit-only credentials for agents, platform release permissions, no production secrets in repos | Hard |
 
-Anything that matters lives in the bottom layer. Instructions and hooks help; they do not guarantee.
+Anything that matters lives in the bottom layer. Prompts and skills help makers pass the gate faster; they are never the security boundary.
+
+## Decisions that drive the design
+
+- **Turnkey over six open slots:** Target companies without a platform team with batteries-included defaults ([ADR-0001](docs/adr/0001-turnkey-tool-hub-over-open-slots.md)).
+- **Git under the hood, two intake paths:** Repo connection alongside CLI/MCP push; releasing always in the platform UI ([ADR-0002](docs/adr/0002-git-backed-intake-via-repo-or-push.md)).
+- **One flow over two maker routes:** Drop the separate guided-workflow track; keep guidance light via templates and gate feedback ([ADR-0003](docs/adr/0003-one-flow-over-two-maker-routes.md)).
+- **An agent never releases:** Enforced through platform permissions and scoped tokens, never by instructions.
+- **Sample data by default:** Tools are built and checked with sample/test data; real company data and secrets are kept out of repos and bound to roles, not individuals.
+- **Metrics serve tool quality, never maker ranking.**
+
+## Non-goals and parked for V1
+
+- Building our own coding agent, IDE, or low-code visual builder.
+- Managing remote build workspaces (cloud VMs, Coder, Eclipse Che) or vendor-specific launchers ("Open in Claude" SSH links).
+- A separate "guided workflow" product track or further simulated-maker prompt rehearsals.
+- Requiring companies to wire up six open infrastructure slots before getting value.
+- Long-running background services and scheduled jobs (for now).
 
 ## Phases
 
 ```mermaid
 flowchart LR
-    subgraph p1["Phase 1: trials (now)"]
+    subgraph p1["Now: validate & shape V1"]
         direction TB
-        shared["Demo tool, checks, rules"] --> own["Own route, local"]
-        own --> vm["VM exploration"]
-        vm --> choice["Choose workspace<br/>for guided trial"]
-        choice --> guided["Guided trial"]
+        val["Interviews with companies<br/>(makers + IT/ops buyers)"] --> intake["Pick first intake path<br/>(repo connect vs. CLI/MCP)"]
+        intake --> spec["Thin V1 architecture<br/>& clickable prototype"]
     end
-    subgraph p2["Phase 2: first platform version"]
-        core["Platform core<br/>one implementation per slot"]
+    subgraph p2["Next: V1 turnkey tool hub"]
+        v1["Intake + Gate (scan & checks) +<br/>Draft preview + UI Release +<br/>SSO Catalog + Ownership & Suggestions"]
     end
     subgraph p3["Later"]
-        later["Open in Claude, feedback frame,<br/>metrics, CLI distribution"]
+        later["Second intake path, CLI/offline tools,<br/>platform-team/IT scan integrations,<br/>deeper signals & rollbacks"]
     end
     p1 --> p2 --> p3
 ```
 
-### Phase 1: trials (now)
+## Open questions to validate next
 
-No platform code. Goal: learn whether both routes can follow the same rules, and whether domain experts' tools are mostly web apps. Spec: [issue #1](https://github.com/clementpeleman/Tooling-Harness/issues/1) (Dutch).
-
-| Deliverable | Content |
-| --- | --- |
-| Demo tool | Streamlit app for measurement files: upload, summary, chart, editable table, plain-language errors. Generated sample data; no code or data from any employer. |
-| Checks | Tests on the behaviour of the whole app (Streamlit `AppTest`). One command locally, the same in CI. This is the only test seam. |
-| Rules | `AGENTS.md`, a "prepare draft version" skill, branch protection, CI. |
-| Trial material | Six tasks with a fixed starting state, a persona for a simulated maker, an observation protocol. |
-| Human work | Own route locally, exploration with one cloud VM for the guided route, interviews with domain experts. |
-
-In the trials a draft version is: a `draft/<short-name>` branch with passing checks, a plain-language summary written by the agent, and the running app to try out.
-
-### Phase 2: first platform version (after the trials)
-
-The core above, with one implementation per slot. What exactly is shared between the two routes follows from the trials.
-
-### Later
-
-"Open in Claude" button with a company account, a feedback frame for users, limited metrics, help from a colleague when a maker is stuck, distribution of CLI tools, more implementations per slot.
-
-## Decisions that drive the design
-
-- An agent never releases. Enforced through permissions.
-- Agent-neutral: `AGENTS.md`, Agent Skills, enforcement outside the agent. Only the "open" button differs per vendor.
-- The agent works with sample and test data by default. Real systems only through the company setup; no production secrets in the workspace.
-- An agreed stack is acceptable. The company chooses it.
-- Metrics serve the quality of the guidance and of the tool, never the ranking of makers.
-
-## Non-goals
-
-- A coding agent or low-code builder of our own.
-- A cross-agent governance layer built on hooks; that already exists commercially.
-- Long-running services and scheduled background jobs (for now).
-- Developing offline. Using some tools offline is in scope.
-
-## Open questions and hypotheses
-
-- **Differentiation from existing products** (RootCX, Superblocks, OutSystems, Retool): are domain experts' tools often not web apps, and do companies prefer to keep the code under their own control? If not, an existing product is the honest answer for many companies.
-- Workspace for the guided route: local or managed (VM, Coder, container)?
-- Runtime and SSO integration: which first implementation?
-- How do changes to the company setup propagate to existing tools?
+1. **First intake path for V1:** Among target early-adopter companies, do makers already work in GitHub/GitLab, or do most build locally without Git (favoring CLI/MCP push first)?
+2. **Buyer & willingness to pay:** Who signs off on a commercial tool hub in a company without a platform team (operations lead, IT manager, founder/director), and what triggers the purchase—enabling sharing, or scanning/controlling shadow AI apps?
+3. **Minimum credible Gate:** Which checks and scans make an IT/ops buyer trust an employee-built tool enough to put it behind company login without slowing makers down?
+4. **Deployment model:** Hosted SaaS vs. single-command self-hosted (open-core) for companies sensitive about internal data?
+5. **Non-web tools:** How frequent are CLI/offline tools in practice outside the initial discovery cases?
 
 ## Repo
 
-| Path | Content (all in Dutch) |
-| --- | --- |
-| [GLOSSARY.md](GLOSSARY.md) | Domain language |
-| [docs/discovery/personas.md](docs/discovery/personas.md) | Personas and confirmed starting points |
-| [docs/discovery/bouwomgevingen-onderzoek.md](docs/discovery/bouwomgevingen-onderzoek.md) | Build environments, trial scope, plans after the trials |
-| [docs/discovery/proeven-onderzoek.md](docs/discovery/proeven-onderzoek.md) | Research for the trials: simulated makers, beginners, Claude Desktop over SSH, accounts |
-| [docs/discovery/vergelijkbare-oplossingen.md](docs/discovery/vergelijkbare-oplossingen.md) | Steering agents, comparable products, pain points |
-| [docs/discovery/demo-tool-findings.md](docs/discovery/demo-tool-findings.md) | What building the demo tool taught us for the trials and the maker assignments |
-| [docs/trials/maker-assignments.md](docs/trials/maker-assignments.md) | The six maker assignments, their starting states, and how to set up and reset a session (in English) |
-| [docs/trials/simulated-maker.md](docs/trials/simulated-maker.md) | Dress rehearsal with a simulated maker: persona, script, limits (in English) |
-| [docs/trials/observation-protocol.md](docs/trials/observation-protocol.md) | Template to fill in per session and per assignment (in English) |
-| [docs/trials/sessions/](docs/trials/sessions/) | Filled-in protocols and transcripts of sessions and rehearsals (in English) |
-| [docs/agents/](docs/agents/) | Agent-skill configuration: issue tracker, labels, domain docs |
+| Path | Content | Status / Language |
+| --- | --- | --- |
+| [GLOSSARY.md](GLOSSARY.md) | Canonical domain terminology | Active (Dutch) |
+| [docs/adr/](docs/adr/) | Architecture and product decisions | Active (English) |
+| [docs/agents/](docs/agents/) | Agent-skill configuration: issue tracker, labels, domain docs | Active (English) |
+| [docs/discovery/vergelijkbare-oplossingen.md](docs/discovery/vergelijkbare-oplossingen.md) | Comparable products, agent steering research, and real-world pain points | Reference; open-slots section superseded by ADR-0001 (Dutch) |
+| [docs/discovery/personas.md](docs/discovery/personas.md) | Initial personas and early discovery notes | Reference; two-route and open-slots framing superseded (Dutch) |
+| [docs/discovery/demo-tool-findings.md](docs/discovery/demo-tool-findings.md) | Lessons from building [measurement-file-demo](https://github.com/clementpeleman/measurement-file-demo) (now a starter-template / test fixture) | Reference (English) |
+| [docs/discovery/bouwomgevingen-onderzoek.md](docs/discovery/bouwomgevingen-onderzoek.md) | Earlier exploration of build workspaces, Coder, and Claude SSH links | Parked for V1 — see ADR-0001 & ADR-0003 (Dutch) |
+| [docs/discovery/proeven-onderzoek.md](docs/discovery/proeven-onderzoek.md) | Earlier research on simulated makers, beginner friction, and SSH trials | Parked for V1 — see ADR-0003 (Dutch) |
+| [docs/trials/](docs/trials/) | Earlier Phase 1 guided-maker assignments, rehearsal harness (`rehearse.py`), and 22 rehearsal logs | Parked for V1 — kept as historical reference (English) |
 
-Workflow: sharpen an idea with `/grill-with-docs`, write a spec with `/to-spec`, split it with `/to-tickets`, build ticket by ticket with `/implement`. Issues and specs live in GitHub Issues.
+Issues and specs live in GitHub Issues for `clementpeleman/Tooling-Harness`.
