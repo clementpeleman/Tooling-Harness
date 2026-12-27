@@ -1,0 +1,58 @@
+---
+title: "Tool Page, Suggestions & Continuity Signals"
+sidebarTitle: "Tool Page & Signals"
+description: "How colleagues use tools, contribute plain-language Suggestions back to coding agents, and prevent orphaned tools through Signals, Archive, and Disable."
+icon: "bell"
+---
+
+Once released, a **Tool** runs behind company SSO inside a thin, non-intrusive platform frame that handles identity, **Suggestions** (`Suggesties`), version rollback, and lifecycle controls—so **Makers** never have to build feedback widgets or admin panels inside their own app code.
+
+<Frame caption="Tool page — live running Measurement File Checker alongside colleague Suggestions, version rollback, and lifecycle controls.">
+  <img src="/images/tool-page.png" alt="Live Tool Page with embedded app and Suggestions" />
+</Frame>
+
+## Turning Colleague Feedback into Draft Branches
+
+In most companies, feedback on an internal utility gets lost in Slack DMs—or stops completely when the original author is busy. In Tooling Harness, colleagues participate without touching code or GitHub tickets:
+
+<Steps>
+  <Step title="Colleague submits a Suggestion">
+    While using a **Tool**, a **User** clicks **Add suggestion** (for example: *"Accept semicolon-separated exports from the Klima logger without manual re-saving"*). Other colleagues can add concrete sample files or context.
+  </Step>
+  <Step title="Maker or Contributing maker pulls via MCP">
+    Either the original **Maker** or another **Contributing maker** (`Bijdragende maker`) pulls the Suggestion directly into their coding agent via MCP (or copies the structured prompt), creating an isolated `draft/*` branch.
+  </Step>
+  <Step title="Gate verifies and Release closes the loop">
+    The new **Draft version** passes the **Gate**, is previewed on sample data, and marks the **Suggestion** resolved the moment the **Tool owner** clicks **Release**. Contributing a fix does *not* silently transfer long-term maintenance ownership.
+  </Step>
+</Steps>
+
+---
+
+## Signals (`Signalen`): Continuity Without Periodic Nagging
+
+Age of code or low monthly usage does not mean an internal tool is broken—a quarterly budget splitter or annual audit exporter can be healthy even if opened four times a year. Instead of noisy periodic re-certification emails, maintenance is driven by concrete **Signals**:
+
+<Frame caption="Signals queue — surfacing SCIM-offboarded missing Tool owners, colleague-reported runtime issues, and new Gate vulnerability advisories.">
+  <img src="/images/signals.png" alt="Signals maintenance queue in Tooling Harness" />
+</Frame>
+
+| Signal Trigger | How it is detected | Who gets notified & how it resolves |
+| --- | --- | --- |
+| **Missing Tool owner (SCIM offboarding)** | HR deactivates an employee in Entra ID / Google Workspace / Okta; SCIM revokes access and flags any tool they owned. | Notifies the named **backup owner** and IT Admin (in-app, email, optional Teams/Slack webhook) to complete one-click **Handover** (`Overdracht`) or **Archive**. |
+| **User-reported problem** | A colleague flags *"Tool didn't work for my task"* with an optional note from the tool frame or catalog. | Notifies the **Tool owner** and **Contributing makers** to inspect, roll back to a pre-Release snapshot, or push a fix draft. |
+| **Failing check / CVE advisory** | A newly published high-severity vulnerability matches a released tool's locked dependencies (`uv.lock` / `package-lock.json`). | Surfaces a plain-language remediation prompt in **Signals**; IT can **Disable** immediately if actively exploited. |
+
+---
+
+## Soft `Archive` vs. Hard `Disable` Kill-Switch
+
+Tooling Harness deliberately separates polite lifecycle retirement from emergency security containment ([GLOSSARY.md](/blueprint/glossary), [ADR-0004](/blueprint/decisions-and-roadmap)):
+
+| Capability | Soft **Archive** (`Archiveren`) | Hard **Disable** (`Uitschakelen`) |
+| --- | --- | --- |
+| **Intent** | Retire a superseded or unmaintained tool cleanly from active discovery without breaking someone mid-task. | Immediate emergency kill-switch during a security incident, CVE, data leak, or critical malfunction. |
+| **Who can trigger it** | **Tool owner** or **IT / Admin** | **IT / Admin** (and **Tool owner** for emergency stop) |
+| **Effect on Tool catalog** | Removed from the active **Tool catalog** (viewable under archived filter). | Marked **Disabled** with incident badge. |
+| **Effect on running traffic** | **Does not block** existing authorized **Users** who still rely on the link during transition. | **Blocks all HTTP/WebSocket traffic immediately** at the Edge SSO proxy before waking the microVM. |
+| **Code, `/data` & Audit log** | Preserved in Git, `/data` backups, and **Tool register**. | Preserved intact for forensic inspection, fix draft, or safe rollback. |

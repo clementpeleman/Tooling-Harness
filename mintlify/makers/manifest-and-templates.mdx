@@ -1,0 +1,92 @@
+---
+title: "Tool Manifest (tool.toml) & Light Guidance"
+sidebarTitle: "Manifest & Templates"
+description: "How tools declare runtime, connectors, and persistent storage in tool.toml—and why guidance stays light and agent-neutral."
+icon: "file-code"
+---
+
+Every **Tool** declares its identity, managed runtime, and requested capabilities in a minimal `tool.toml` manifest at the root of its repository.
+
+## Declarative Risk Boundaries in `tool.toml`
+
+Because outbound internet is **default-deny** and live production storage is opt-in, **Makers** never configure Docker networks, reverse proxies, or secret vaults. They declare only what the tool needs—and the **Gate** diffs `tool.toml` against the last approved **Release**:
+
+<Tabs>
+  <Tab title="Isolated Stateless Tool (Fastest Path)">
+    A pure internal utility (like a CSV validator, PDF batch renamer, or quote calculator) needs zero outbound network access and zero persistent disk:
+
+    ```toml
+    [tool]
+    name = "Invoice PDF Batch Renamer"
+    slug = "invoice-pdf-renamer"
+    purpose = "Rename supplier invoice PDFs in batch using standardized accounting prefixes."
+    department = "Operations"
+
+    [ownership]
+    owner = "niels.vermeer@meridian-ops.eu"
+    backup_owner = "anouk.vermeulen@meridian-ops.eu"
+
+    [runtime]
+    stack = "python-streamlit" # Managed, centrally patched base image (uv + Python 3.13)
+    entrypoint = "app.py"
+
+    [capabilities]
+    storage = false
+    connectors = []
+    domains = []
+    ```
+  </Tab>
+
+  <Tab title="Stateful Tool + Secretless Connector (Triggers 1x IT Approval)">
+    Adding persistent `/data` storage or a secretless proxy connector triggers **one-time IT Admin scope approval** on that **Draft version**—and automatically updates the **Tool register**:
+
+    ```toml
+    [tool]
+    name = "Measurement File Checker"
+    slug = "measurement-file-checker"
+    purpose = "Inspect lab CSV exports (temperature, humidity, air pressure) and flag threshold breaches."
+    department = "Quality Lab"
+    classification = "internal-operational" # Optional GDPR / EU AI Act label
+
+    [ownership]
+    owner = "anouk.vermeulen@meridian-ops.eu"
+    backup_owner = "koen.maes@meridian-ops.eu"
+
+    [runtime]
+    stack = "python-streamlit"
+    entrypoint = "app.py"
+
+    [capabilities]
+    storage = true # Mounts isolated /data (sample in Drafts, snapshotted before Release)
+    connectors = ["exact-online:divisions.read"] # Injected via Secretless Credential Proxy
+    domains = []
+    ```
+  </Tab>
+</Tabs>
+
+---
+
+## Supported V1 Managed Runtimes
+
+V1 runs tools on centrally patched, platform-managed base images rather than arbitrary Maker-supplied Dockerfiles (custom Dockerfiles remain a future company-level policy toggle in **Company setup**):
+
+| Managed Stack | Typical Frameworks | Lockfile Inspected by Gate |
+| --- | --- | --- |
+| **Python** | Streamlit, FastAPI, Flask (`uv` / `pyproject.toml`) | `uv.lock` / `requirements.txt` |
+| **Node / TypeScript** | React + Vite, Next.js, Express / Hono | `package-lock.json` / `pnpm-lock.yaml` |
+
+---
+
+## Light, Agent-Neutral Maker Guidance
+
+Empirical evaluations of coding-agent context files (ETH Zürich, Feb 2026) found that **long, LLM-generated instruction files reduce task success by 2–3% while increasing token cost by over 20%**, whereas **concise, hand-written `AGENTS.md` files** improve reliability without bloating reasoning loops.
+
+Following [ADR-0003](/blueprint/decisions-and-roadmap), Tooling Harness does not lock makers into a proprietary IDE or verbose prompt harness. Starter templates (modeled on our [`measurement-file-demo`](https://github.com/clementpeleman/measurement-file-demo) fixture) ship only three lightweight pieces:
+
+1. **A ~30-line hand-written `AGENTS.md`** stating the non-obvious platform contracts:
+   - Read caller identity from `X-Platform-Identity` (never build custom login screens).
+   - Store stateful files only under `/data` when `storage = true` and keep realistic sample files in `samples/` for **Draft version** previews.
+   - Route external API calls through `http://proxy.internal/connectors/...` and declare scopes in `tool.toml` (never create `.env` secrets).
+   - Submit via `th mcp` (`submit_draft`); human **Release** happens in the browser UI.
+2. **Sample fixtures (`samples/valid.csv`, `samples/semicolon.csv`)** so both the **Gate** smoke check and the **Draft version** preview exercise real domain edge cases without touching production data.
+3. **Plain-language Gate remediation prompts** whenever a submission fails, telling any coding agent exactly what to fix without guessing.

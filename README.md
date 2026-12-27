@@ -151,6 +151,7 @@ flowchart LR
 | [GLOSSARY.md](GLOSSARY.md) | Canonical domain terminology | Active (Dutch) |
 | [docs/adr/](docs/adr/) | Architecture and product decisions (`0001`–`0004`) | Active (English) |
 | [docs/agents/](docs/agents/) | Agent-skill configuration: issue tracker, labels, domain docs | Active (English) |
+| [mintlify/](mintlify/) | Visual Mintlify product book (`npx mint dev`): Product tour with prototype screenshots, EU-sovereign architecture & Gate, Maker CLI/MCP flow, glossary & ADRs | Active product docs (English) |
 | [web/](web/) | Clickable Vite/React UI prototype in the *Cobalt Spine* design system: Tool catalog, Draft version review (3 governance states), Tool page, Signals, and Tool register + audit log | Active prototype (English) |
 | [docs/discovery/productonderzoek.md](docs/discovery/productonderzoek.md) | Dec 2026 product & market analysis: competitors (WorkOS Atlas, Tray Helix), Benelux ERP moat, EU sovereignty, NIS2/AI Act/PLD, unit economics & SSO margin cliff | Active reference (Dutch) |
 | [docs/research/gate-scanners.md](docs/research/gate-scanners.md) | V1 Gate scanner & smoke-check selection (Gitleaks, OSV-Scanner, Ruff, Opengrep, Streamlit `AppTest`), license traps, and anti-bypass flags (#120) | Active research (English) |

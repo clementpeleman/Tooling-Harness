@@ -1,0 +1,101 @@
+---
+title: "Architecture Decisions, Phases & Validation"
+sidebarTitle: "ADRs, Phases & Validation"
+description: "Accepted architecture decisions (ADR-0001 to ADR-0004), explicit V1 non-goals, commercial tier hypothesis, and open validation questions."
+icon: "map"
+---
+
+## Accepted Architecture Decision Records (`docs/adr/`)
+
+<AccordionGroup>
+  <Accordion title="ADR-0001 — Turnkey tool hub over a box with six open slots" icon="box">
+    **Decision:** Build a batteries-included internal tool hub (hosting, Gate scanning, SSO, permissions, ownership, collaboration) for companies **without** a dedicated platform team, rather than a DIY framework asking customers to wire up six infrastructure slots.
+    - *Refined by ADR-0004:* V1 launches as an EU-sovereign hosted SaaS first, keeping the container architecture clean for a later self-hosted / BYOC option rather than a day-one public open-core release.
+  </Accordion>
+
+  <Accordion title="ADR-0002 — Git-backed intake via repo connection or CLI/MCP push" icon="code-branch">
+    **Decision:** Every **Tool** lives in a standard, exportable Git repository under the hood. Agents receive submit-only credentials to create **Draft versions**; **Release** always happens deliberately in the platform UI.
+    - *Refined by ADR-0004:* V1 ships **CLI/MCP push** alongside a **platform-hosted bare Git remote** (`draft/*` branches, protected `main`). External two-way GitHub/GitLab sync follows after V1.
+  </Accordion>
+
+  <Accordion title="ADR-0003 — One platform flow over two separate maker routes" icon="route">
+    **Decision:** Drop the separate *"guided beginner build environment"* track (and park the Phase 1 simulated-maker rehearsals at Git tag `archive/phase1-trials`). Keep one unified platform flow for all makers, with light agent-neutral guidance (`AGENTS.md`, starter templates, plain-language **Gate** prompts).
+  </Accordion>
+
+  <Accordion title="ADR-0004 — EU-sovereign governance, secretless access, and V1 boundaries" icon="shield-halved">
+    **Decision:** Anchor positioning on IT/Security governance (NIS2, EU AI Act, EU Product Liability Directive) paired with calm workplace enablement for 25–500 FTE European companies:
+    1. Legally **EU-sovereign SaaS hosting** outside the US CLOUD Act (Hetzner / OVHcloud / Scaleway + Kata/Firecracker).
+    2. **Self-hosted open-source SSO/SCIM** (Ory Polis / Casdoor) so SSO and unlimited viewers are always included without a viewer-tax or SSO margin cliff.
+    3. **Default-deny egress + secretless credential proxy** (read-only by default, zero `.env` keys).
+    4. **Isolated per-tool `/data` storage** (sample-only in Drafts, automatic pre-Release snapshots, one-time IT approval).
+    5. **Two-step human approval** + exportable **Tool register**, **Audit log**, and **Disable** kill-switch.
+    6. **Managed Python & Node/TypeScript base images**, discoverable-by-default catalog with *Hidden* toggle, and in-app/email + optional Slack/Teams webhook **Signals**.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## Explicit V1 Non-Goals (Parked)
+
+- Building our own AI coding agent, browser IDE, or visual low-code builder.
+- Managing remote cloud dev workspaces (Coder, Eclipse Che) or vendor-specific SSH launchers (*"Open in Claude"*).
+- Public open-core release or self-hosted packaging on day one.
+- External GitHub/GitLab two-way sync in V1 (covered by platform-hosted Git remote + CLI/MCP).
+- Free Maker-supplied Dockerfiles in V1 (planned as an optional company policy in **Company setup**).
+- Endpoint/network Shadow AI discovery agents, or long-running background daemons / cron pipelines.
+
+---
+
+## Three-Phase Product Roadmap
+
+```mermaid
+flowchart LR
+    subgraph p1["Phase 1: Validate & Shape V1 (Now)"]
+        v["3-5 Target Company Interviews (IT Buyers + Makers) + Clickable Prototype (web/)"]
+    end
+
+    subgraph p2["Phase 2: V1 Core (EU-Sovereign Tool Hub)"]
+        core["CLI/MCP + Git Remote -> Offline Gate -> Sample Draft Preview -> 2-Step Release -> SSO Catalog + Secretless Proxy + /data + Tool Register & Signals"]
+    end
+
+    subgraph p3["Phase 3: Benelux Moat & Enterprise Scale"]
+        moat["Exact Online, AFAS Profit, Odoo & Teamleader Adapters + Remote MCP Gateway (EMA) + On-Prem TLS Tunnel + GitHub/GitLab Sync + EU BYOC"]
+    end
+
+    p1 --> p2 --> p3
+```
+
+---
+
+## Commercial Tier Hypothesis (Zero Viewer Tax, Zero SSO Tax)
+
+Modeled against 2026 infrastructure unit economics, running a self-hosted open-source SSO/SCIM layer on EU scale-to-zero microVMs sustains **78%–87% gross margins** while eliminating the \$11,000–\$30,000/yr SSO and per-viewer seat cliff:
+
+| Tier & Segment | Target Price Hypothesis | Included Capacity | Governance & Capabilities |
+| --- | --- | --- | --- |
+| **Starter** *(Sandbox / PLG)* | **€0 / mo** | 1–2 Makers, up to 3 tools, 5 users, auto-sleep | Google/Microsoft login, `th` CLI/MCP, offline Gate, sample previews |
+| **Team / SMB+** *(25–100 FTE)* | **€299 – €499 / mo** | 5 Makers (+€25/extra), **unlimited internal Users**, 15–25 tools | **Full SAML/OIDC SSO**, group RBAC, **Tool catalog**, secretless proxy, `/data` snapshots, **Tool register** (CSV/PDF), 30-day Audit log, EU-sovereign hosting |
+| **Business / Mid-Market** *(100–500 FTE)* | **€1,290 / mo** | 20 Makers (+€30/extra), **unlimited internal Users**, 60+ tools | Everything in Team + **SCIM offboarding Signals**, Benelux ERP adapters, 3 on-prem tunnel agents, SIEM streaming, NIS2/CyFun & EU AI Act export pack (180-day logs) |
+| **Enterprise** *(500+ FTE / Regulated)* | **From €3,500 / mo** | 50+ Makers, custom SLA (99.99%) | Everything in Business + **EU BYOC / dedicated VPC**, custom connectors, unlimited on-prem agents |
+
+---
+
+## Five Open Validation Questions (Next Interviews)
+
+<Steps>
+  <Step title="Buyer trigger & willingness to pay">
+    Among 25–500 FTE European companies, does the €299–€499/mo Team tier (unlimited viewers, SSO included) match budget expectations, and what triggers the first purchase—NIS2 / EU AI Act audit readiness or safe everyday sharing?
+  </Step>
+  <Step title="First post-V1 ERP & API connectors">
+    Which external connections (EU-pinned LLM APIs, Exact Online, AFAS Profit, Odoo, Teamleader, or internal SQL via on-prem tunnel) unlock immediate pilot value right after V1 core?
+  </Step>
+  <Step title="Strict EU legal sovereignty vs. pragmatic EU residency">
+    How strongly do target buyers distinguish between US-owned EU cloud regions and non-US CLOUD Act sovereign hosts (Hetzner, OVHcloud, Scaleway)?
+  </Step>
+  <Step title="Two-step approval calibration">
+    Does requiring one-time IT approval for a brand-new tool, new external domain/connector, or persistent `/data` storage hit the right balance between control and maker speed?
+  </Step>
+  <Step title="Non-web / offline tools frequency">
+    How often do domain makers still need local CLI or **Offline use** tools outside web apps?
+  </Step>
+</Steps>

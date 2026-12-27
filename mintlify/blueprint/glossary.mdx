@@ -1,0 +1,36 @@
+---
+title: "Canonical Domain Glossary (EN ↔ NL)"
+sidebarTitle: "Domain Glossary"
+description: "Single source of truth mapping English product terminology to the canonical Dutch domain model in GLOSSARY.md—including explicitly avoided synonyms."
+icon: "book-open"
+---
+
+The canonical domain model of Tooling Harness is maintained in Dutch in [`GLOSSARY.md`](https://github.com/clementpeleman/Tooling-Harness/blob/main/GLOSSARY.md) at the root of the repository. All English product copy, prototype views, ADRs, and issue specs map 1-to-1 to these terms and deliberately avoid overloaded software jargon.
+
+<Info>
+  **Why rejected synonyms matter:** Calling **Release** *"Deploy"* blurs the line between an AI agent uploading a draft and an accountable human making a tool live for colleagues. Calling a **Suggestion** a *"Ticket"* turns lightweight colleague collaboration into an IT helpdesk queue.
+</Info>
+
+## Complete Terminology Map
+
+| English Term | Canonical Dutch Term (`GLOSSARY.md`) | Definition | Explicitly Avoid |
+| --- | --- | --- | --- |
+| **Tool** | **Tool** | An application supporting a concrete employee work task (web UI or CLI). | *Script* (as a blanket name for all tools) |
+| **Tool platform** | **Toolplatform** | The shared company environment for scanning, previewing, releasing, finding, maintaining, and collaboratively improving **Tools**. | — |
+| **Tool catalog** | **Tooloverzicht** | The shared front door where colleagues find consciously released **Tools** and understand their purpose and owner. Work in progress never appears here automatically. | — |
+| **Tool register** | **Toolregister** | Automatically maintained, exportable inventory for IT and compliance covering all shared **Tools** (purpose, owner + backup, external domains/connectors, persistent storage, AI/personal-data label, latest **Gate** status). | — |
+| **Maker** | **Maker** | An employee who builds or adapts a **Tool** from domain knowledge (for example with an AI coding agent) to share with colleagues. | — |
+| **Contributing maker** | **Bijdragende maker** | A **Maker** who extends or improves an existing **Tool** built by a colleague. Contributing does not automatically transfer maintenance ownership. | — |
+| **User** | **Gebruiker** | A colleague who uses a **Tool** for their work, reports problems, or submits a **Suggestion**. The same person can be a **Maker** on another tool. | — |
+| **Tool owner** | **Toolverantwoordelijke** | The person or team accountable for the continuity of a shared **Tool** and organizing follow-up when needed. Distinct from the author of every single change. | — |
+| **Tool permissions** | **Toolrechten** | Per-tool authorizations granted to a person or IdP group (such as `use` or `contribute`). | — |
+| **Company setup** | **Bedrijfsinrichting** | Organization-level agreements and integrations inside the **Tool platform** (SSO/SCIM login, access policy, scan policy, optional repo/webhook integrations). | — |
+| **Draft version** | **Conceptversie** | A version submitted by a **Maker** or coding agent to verify through the **Gate** and try out on sample data. Not yet released and invisible in the **Tool catalog**. | *Trial version, staging, preview* (as the domain noun) |
+| **Gate** | **Controlepoort** | The complete set of automated quality checks and security scans a **Draft version** must pass before an authorized human can **Release** it. | *Pipeline, CI check* (for the whole gate) |
+| **Release** | **Vrijgeven** | The deliberate human action making an approved **Draft version** available to **Users** (with one-time IT sign-off when risk boundaries change). **A coding agent never releases.** | *Publish, deploy* |
+| **Suggestion** | **Suggestie** | An improvement proposal or note from a **User** on a shared **Tool**, ready for a **Maker** or **Contributing maker** to pull into a next **Draft version**. | *Ticket, feature request* |
+| **Signal** | **Signaal** | A maintenance notification on a shared **Tool**—such as a user-reported issue, a failing check/CVE advisory, or a missing SCIM-deactivated **Tool owner**. | *Alert, incident* |
+| **Archive** | **Archiveren** | Soft retirement removing a **Tool** from the active **Tool catalog** while preserving code, history, and existing authorized access during transition. | — |
+| **Disable** | **Uitschakelen** | Immediate emergency kill-switch blocking a **Tool** or version for all **Users** at the Edge SSO proxy while preserving code, data, and logs. | — |
+| **Handover** | **Overdracht** | Transferring maintenance responsibility of a **Tool** to another person or team, including required context and ownership agreements. | — |
+| **Offline use** | **Offlinegebruik** | Running a locally available **Tool** without an internet connection (optional LAN equipment connectivity may still exist). | — |

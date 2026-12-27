@@ -1,0 +1,97 @@
+---
+title: "End-to-End Tool Lifecycle"
+sidebarTitle: "End-to-End Lifecycle"
+description: "How an employee-built AI tool moves from a local coding agent to governed company-wide daily use and continuous improvement."
+icon: "diagram-project"
+---
+
+Every **Tool** in Tooling Harness follows **one unified platform flow**—whether it was built by a lab technician prompting Claude Code or a software engineer pushing from Cursor or Git ([ADR-0003](/blueprint/decisions-and-roadmap)).
+
+## Lifecycle at a Glance
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor M as Maker + Coding Agent
+    participant G as Intake & Gate
+    participant D as Draft Preview (Sample /data)
+    actor IT as IT / Admin
+    participant C as Live Catalog & Register
+    actor U as User (Colleague)
+
+    M->>G: Submit via `th mcp` / `th submit` or `git push draft/*`
+    Note over G: Strip .env & secrets, import to bare Git, run 4 offline checks
+    alt Gate blocked
+        G-->>M: Plain-language findings + copyable agent fix prompt
+    else Gate passed
+        G->>D: Boot isolated microVM on clean sample /data
+        opt First release or new domain / connector / storage
+            IT->>D: One-time risk-boundary approval
+        end
+        M->>C: Deliberate human click: Release (Vrijgeven)
+        Note over C: Pre-Release /data snapshot + Audit log + Tool register update
+        U->>C: Open tool via company SSO & submit Suggestion
+        C-->>M: Pull Suggestion onto new `draft/*` branch via MCP
+    end
+```
+
+---
+
+## Step-by-Step Walkthrough
+
+<Steps>
+  <Step title="1. Build locally with any coding agent">
+    The **Maker** builds or edits a Python (`uv`, Streamlit, FastAPI) or Node/TypeScript web tool on their own machine using Claude Code, Cursor, Codex, or Antigravity. Using `th dev`, they can emulate production SSO identity headers (`X-Platform-Identity`) and test read-only connectors locally **without ever storing `.env` API keys on disk**.
+  </Step>
+
+  <Step title="2. Submit a Draft version (CLI, MCP, or Git)">
+    When a change looks ready, the coding agent invokes `submit_draft` over local `stdio` MCP (or the Maker runs `th submit` / `git push origin HEAD:refs/heads/draft/my-change`).
+    - A mandatory client-side and server-side deny-list strips `.git/`, `.env*`, private keys, `node_modules/`, and `.venv/` before ingestion.
+    - The agent uses a **submit-only token** (`draft:submit`, `draft:read`) stored in the OS keychain. That token is structurally rejected by every **Release** and permission endpoint.
+  </Step>
+
+  <Step title="3. Pass the 4-stage offline Gate (Controlepoort)">
+    An ephemeral, network-restricted worker runs four fast checks with inline suppressions disabled (`--ignore-gitleaks-allow`, `--ignore-noqa`, `--disable-nosem`) so agents cannot silence warnings:
+    1. **Secrets scan** (Gitleaks CLI)
+    2. **Dependency vulnerabilities** (OSV-Scanner offline DB)
+    3. **Static security & declared scope diff** (Ruff + Opengrep + `tool.toml` diff)
+    4. **Container smoke check** (egress-blocked HTTP boot + Streamlit `AppTest` execution)
+
+    If any blocking check fails, the **Maker** sees a plain-language explanation and a one-click **Copy fix prompt** button for their coding agent.
+  </Step>
+
+  <Step title="4. Verify the isolated Draft version preview">
+    A passing submission boots as a private **Draft version** (`Conceptversie`).
+    <Warning>
+      **Hard invariant:** A **Draft version** preview is hidden from the **Tool catalog** and **never touches live production `/data`**. It always runs against clean or sample fixture data.
+    </Warning>
+  </Step>
+
+  <Step title="5. Two-step human Release (Vrijgeven)">
+    - **New risk boundary (one-time IT sign-off):** If this is a brand-new **Tool**, declares a new external domain/connector, or enables persistent `/data` storage (`storage = true`), an **IT / Admin** approves that scope boundary once.
+    - **Everyday updates (no IT bottleneck):** Code and UI updates that stay within already-approved domains and storage **Release** directly via a deliberate click in the platform UI by the **Tool owner** (or an opted-in **Contributing maker**).
+    - Before switching traffic, the platform takes an automatic snapshot of `/data` so both code and data can be rolled back together.
+  </Step>
+
+  <Step title="6. Run behind SSO, collaborate via Suggestions, and stay healthy via Signals">
+    Colleagues discover and open the tool in the **Tool catalog** behind company SSO—no viewer-seat tax, no local setup.
+    - Colleagues leave **Suggestions** (`Suggesties`) or flag issues directly in the thin platform frame around the tool.
+    - **Signals** (`Signalen`) alert the **Tool owner** and IT when a user reports a problem, a check advisory surfaces, or SCIM deactivates a departing owner so **Handover** (`Overdracht`) happens before the tool breaks.
+  </Step>
+</Steps>
+
+---
+
+## Continue the Visual Tour
+
+<CardGroup cols={3}>
+  <Card title="1. Tool Catalog & Access" icon="grid-2" href="/tour/tool-catalog">
+    How colleagues discover tools, request access, and launch apps behind SSO.
+  </Card>
+  <Card title="2. Draft Review & Release" icon="code-pull-request" href="/tour/draft-review-and-release">
+    Inspect all three Gate & governance states side by side.
+  </Card>
+  <Card title="3. Tool Page & Signals" icon="bell" href="/tour/tool-page-and-collaboration">
+    Embedded apps, colleague Suggestions, SCIM Signals, Archive, and Disable.
+  </Card>
+</CardGroup>

@@ -1,0 +1,91 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Tooling Harness",
+  "description": "EU-sovereign, turnkey internal tool hub where IT keeps governance and audit control over AI-built internal tools while domain experts and colleagues safely share, run, and improve them.",
+  "colors": {
+    "primary": "#1D4ED8",
+    "light": "#60A5FA",
+    "dark": "#0C1526"
+  },
+  "favicon": "/favicon.svg",
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg"
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "GitHub Repo",
+        "href": "https://github.com/clementpeleman/Tooling-Harness"
+      }
+    ]
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Product Tour",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "index",
+              "how-it-works"
+            ]
+          },
+          {
+            "group": "Visual Walkthrough",
+            "pages": [
+              "tour/tool-catalog",
+              "tour/draft-review-and-release",
+              "tour/tool-page-and-collaboration"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Governance & Architecture",
+        "groups": [
+          {
+            "group": "Security & Runtime",
+            "pages": [
+              "architecture/overview",
+              "architecture/gate-and-scanning",
+              "architecture/secretless-proxy-and-storage"
+            ]
+          },
+          {
+            "group": "Compliance & Control",
+            "pages": [
+              "governance/register-and-compliance"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Maker Flow & Blueprint",
+        "groups": [
+          {
+            "group": "Maker Workflow",
+            "pages": [
+              "makers/intake-cli-mcp-git",
+              "makers/manifest-and-templates"
+            ]
+          },
+          {
+            "group": "Product Blueprint",
+            "pages": [
+              "blueprint/glossary",
+              "blueprint/decisions-and-roadmap"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/clementpeleman/Tooling-Harness"
+    }
+  }
+}

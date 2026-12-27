@@ -1,0 +1,83 @@
+---
+title: "Four Trust Zones & EU Sovereignty"
+sidebarTitle: "Trust Zones & Sovereignty"
+description: "Why all security, identity, and credential boundaries live outside AI-generated application code—on legally EU-sovereign infrastructure."
+icon: "server"
+---
+
+Research across 5,600+ AI-generated apps and multi-round LLM refinement studies shows a consistent pattern: **AI-generated application code becomes less secure across iterations, leaking secrets at more than 2x the rate of hand-written commits.**
+
+Tooling Harness is designed around one architectural rule: **authentication, authorization, network egress, and secret handling are never trusted to AI-written app code.** They are enforced outside the application across four separated trust zones.
+
+## Four Separated Trust Zones
+
+```mermaid
+flowchart TB
+    subgraph z1["Zone 1: Maker Workstation (Untrusted Local Env)"]
+        agent["Claude Code / Cursor / Codex / Git"]
+        cli["`th` Binary (`stdio` MCP + `th dev` local proxy)"]
+        keychain["OS Keychain (short-lived submit-only token)"]
+        agent <--> cli
+        cli --- keychain
+    end
+
+    subgraph z2["Zone 2: EU Control Plane & Offline Gate"]
+        bare["Platform-Managed Bare Git (`draft/*` + protected `main`)"]
+        gate["Ephemeral Offline Gate Worker (Gitleaks, OSV, Ruff/Opengrep, Smoke)"]
+        reg["Tool Register, RBAC Policy & Immutable Audit Log"]
+        bare --> gate
+        gate --> reg
+    end
+
+    subgraph z3["Zone 3: EU MicroVM Runtime & Edge Front Door"]
+        edge["Identity-Aware Edge Proxy (OIDC/SAML SSO + `__Host-` isolation)"]
+        vm["Scale-to-Zero MicroVM (Kata / Firecracker, default-deny egress)"]
+        vol["Isolated Per-Tool `/data` + Pre-Release Snapshots (EU Object Backup)"]
+        proxy["Secretless Credential Proxy (Workload JWT -> JIT OAuth/API Key)"]
+        edge -- "Signed X-Platform-Identity" --> vm
+        vm --- vol
+        vm -- "Only allowed outbound path" --> proxy
+    end
+
+    subgraph z4["Zone 4: Company IdP & Business Systems"]
+        idp["Entra ID / Google Workspace / Okta (OIDC, SAML, SCIM)"]
+        apis["Approved External APIs, EU LLMs & Benelux ERPs"]
+    end
+
+    cli -- "Filtered tar.zst HTTPS" --> bare
+    edge <--> idp
+    proxy -- "Read-only by default + audited" --> apis
+```
+
+---
+
+## Three Layers of Rules & Enforcement
+
+Agent instructions help **Makers** succeed faster, but anything security-critical is enforced mechanically in the bottom layer:
+
+| Layer | Mechanism | Nature |
+| --- | --- | --- |
+| **1. Light Guidance** | Starter templates and a concise, hand-written `AGENTS.md` (under 200 lines) | Advisory — helps coding agents follow platform idioms on the first try |
+| **2. Repeatable Procedures** | Agent Skills (`SKILL.md`), `th mcp` local pre-flight check, and `th dev` local identity/connector proxy | Advisory & ergonomic — keeps `.env` files off laptops during development |
+| **3. Hard Enforcement** | Offline **Gate** (inline suppressions disabled), submit-only agent tokens, human **Release** & IT-scope RBAC, Edge SSO proxy, default-deny egress, and secretless credential proxy | **Non-bypassable security boundary** |
+
+---
+
+## True EU Legal Sovereignty (Beyond "EU Region")
+
+European IT leaders and CISOs increasingly distinguish between **data residency** (where servers sit) and **legal sovereignty** (which jurisdiction can compel access):
+
+<CardGroup cols={2}>
+  <Card title="Outside the US CLOUD Act" icon="earth-europe">
+    US-headquartered clouds remain subject to US CLOUD Act orders even when workloads run in Frankfurt or Dublin. Tooling Harness V1 runs on **EU-sovereign infrastructure** (Hetzner, OVHcloud, or Scaleway with Kata/Firecracker microVMs, plus an EU BYOC path).
+  </Card>
+  <Card title="Full-Stack Residency (Including Logs & Backups)" icon="database">
+    Observability logs, `/data` Litestream/snapshot backups, bare Git repositories, and encrypted connector vaults all stay strictly inside EU-sovereign storage—closing the telemetry leak common in hybrid SaaS setups.
+  </Card>
+  <Card title="No SSO Margin Cliff" icon="key">
+    Instead of reselling \$250/month per-tenant US auth brokers, Tooling Harness runs a **self-hosted open-source SSO/SCIM layer** (Ory Polis or Casdoor) on EU infrastructure—making SAML/OIDC SSO standard on €299–€499/mo SMB+ plans.
+  </Card>
+  <Card title="Managed, Centrally Patched Runtimes" icon="cubes">
+    V1 runs Python (`uv`, Streamlit, FastAPI) and Node/TypeScript on platform-managed, centrally patched base images—directly addressing EU Product Liability Directive (`2024/2853`) security-update duties.
+  </Card>
+</CardGroup>

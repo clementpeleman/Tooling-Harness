@@ -1,0 +1,66 @@
+---
+title: "Draft Review & Two-Step Release"
+sidebarTitle: "Draft Review & Release"
+description: "How Tooling Harness separates fast everyday releases from one-time IT risk-boundary approvals—while enforcing that an agent never releases."
+icon: "code-pull-request"
+---
+
+Every submission from a coding agent or Git push lands in **Drafts** as an isolated **Draft version** (`Conceptversie`). Submitting never mutates the live tool in the **Tool catalog**.
+
+## Three Governance States in One Calm Surface
+
+Switch across the tabs below to see how the exact same **Draft version** review surface handles one-time IT risk approvals, everyday maker updates, and Gate-blocked submissions:
+
+<Tabs>
+  <Tab title="1. One-Time IT Risk Approval">
+    When a submission registers a **brand-new Tool**, adds a **new external domain or connector**, or enables **persistent `/data` storage** (`storage = true` in `tool.toml`), the **Gate** flags the capability delta for one-time IT sign-off before **Release** unlocks.
+
+    <Frame caption="Draft review — IT scope approval state: Gitleaks, OSV-Scanner, and smoke checks pass, while newly declared persistent /data SQLite storage awaits one-time IT Admin sign-off.">
+      <img src="/images/draft-it-approval.png" alt="Draft Review awaiting one-time IT risk approval" />
+    </Frame>
+  </Tab>
+
+  <Tab title="2. Everyday Update (Gate Passed)">
+    Once a tool's external connectors and storage profile are approved, routine UI improvements, bug fixes, and colleague **Suggestions** that stay inside that approved scope pass all four **Gate** stages and can be released directly by the **Tool owner** (or an opted-in **Contributing maker**) with zero IT queue delay.
+
+    <Frame caption="Draft review — Everyday update state: all 4 offline Gate checks pass and the isolated sample-data preview is ready for deliberate human Release.">
+      <img src="/images/draft-gate-passed.png" alt="Draft Review with all 4 Gate stages passing" />
+    </Frame>
+  </Tab>
+
+  <Tab title="3. Gate Blocked + Agent Fix Prompt">
+    When the **Gate** detects a leaked secret, a critical vulnerable package with a known fix, a high-confidence static security hazard, an undeclared outbound call, or a boot crash, **Release** is hard-blocked. Every finding is translated into plain language alongside a copyable fix prompt for the maker's coding agent.
+
+    <Frame caption="Draft review — Gate blocked state: Release is locked, plain-language findings explain what failed, and one click copies a structured remediation prompt for Claude Code, Cursor, or Codex.">
+      <img src="/images/draft-gate-blocked.png" alt="Draft Review blocked by the Gate with copyable coding-agent fix prompt" />
+    </Frame>
+  </Tab>
+</Tabs>
+
+---
+
+## Decision Matrix: Who Approves What?
+
+```mermaid
+flowchart TD
+    sub["Agent or Maker submits Draft version"] --> gate{"4-Stage Offline Gate"}
+    gate -- "Any Block finding" --> blocked["Release Locked: Plain-language fix prompt"]
+    gate -- "All stages pass" --> scope{"New tool, new domain/connector, or storage = true?"}
+    scope -- "Yes (risk boundary changed)" --> it["1. One-time IT / Admin scope approval"]
+    it --> human["2. Deliberate Release click by Tool owner"]
+    scope -- "No (within approved scope)" --> human
+    human --> snap["Auto pre-Release /data snapshot + Live in Catalog"]
+```
+
+<Warning>
+  **Why "An agent never releases" works in practice:** We do not rely on `AGENTS.md` instructions asking an LLM to behave. Coding agents authenticate with scoped `draft:submit` tokens that lack permission to call **Release** endpoints, and non-technical makers never review changes inside a GitHub Pull Request UI where an accidental click on *"Merge pull request"* could bypass staging checks.
+</Warning>
+
+---
+
+## Safe Previews & Coupled Code + Data Rollback
+
+Two common failure modes break non-developer AI apps in production: testing half-baked drafts against real company records, and rolling back a bad Git commit only to discover the SQLite database schema was already mutated.
+
+1. **Sample-only Draft previews:** Every **Draft version** boots against clean or repository-supplied sample fixtures (such as `valid.csv` and `semicolon.csv` in `Measurement File Checker`) and **never** mounts the live production `/data` volume.
+2. **Pre-Release `/data` snapshots:** Whenever a **Tool** with persistent storage is released, the platform automatically captures a point-in-time `/data` snapshot linked to the previous version tag—so a one-click rollback restores **both** the working container image and its matching data state.
