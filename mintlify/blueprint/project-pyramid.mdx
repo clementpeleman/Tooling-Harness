@@ -1,294 +1,294 @@
 ---
 title: "7-Tier Project Pyramid & Master Execution Plan"
 sidebarTitle: "Project Pyramid & Plan"
-description: "Complete multi-domain dependency pyramid for Portward—tracking every locked, partly specified, and upcoming item and sub-item across product, security, engineering, legal, and GTM."
+description: "Complete multi-domain dependency pyramid for Portward, tracking every locked, partly specified, and upcoming item across product, security, engineering, legal, and GTM."
 icon: "layer-group"
 ---
 
 <Note>
-  **Why a dependency pyramid?** Every tier rests on decisions locked in the tier beneath it. You do not lock database schemas or billing tiers (Tiers 4–5) until `tool.toml` and two-step **Release** contracts settle (Tier 3)—which in turn derive directly from our four security trust zones (Tier 2) and target ICP (Tier 1). The Dutch master version lives in [`docs/project-piramide.md`](https://github.com/clementpeleman/Tooling-Harness/blob/main/docs/project-piramide.md).
+  **Why a dependency pyramid?** Every tier rests on decisions locked in the tier beneath it. You do not lock database schemas or billing tiers (Tiers 4 and 5) until `tool.toml` and two-step Release contracts settle (Tier 3), which come directly from our four security trust zones (Tier 2) and target ICP (Tier 1). The Dutch master version lives in [`docs/project-piramide.md`](https://github.com/clementpeleman/Tooling-Harness/blob/main/docs/project-piramide.md).
 </Note>
 
-## Pyramid Structure & Current Completion
+## Pyramid structure and current completion
 
 ```mermaid
 flowchart BT
-    t1["Tier 1 — Foundation: Problem, Market, ICP & Domain Language (~90% locked)"]
-    t2["Tier 2 — Security, Isolation & EU Sovereignty Architecture (~85% locked)"]
-    t3["Tier 3 — Product, UX & Governance Contracts / V1 Spec (~65% locked)"]
-    t4["Tier 4 — Control Plane Stack, Data Model & V1 Build (~15% locked)"]
-    t5["Tier 5 — Legal, EU PLD/DPA, Pricing & Company Setup (~20% locked)"]
-    t6["Tier 6 — Go-to-Market, PLG Wedge & 30-Day Pilot Ops (~15% locked)"]
-    t7["Tier 7 — Phase-2 European Moat: Benelux ERPs, Tunnel & MCP Gateway (~5% locked)"]
+    t1["Tier 1: Foundation - Problem, Market, ICP & Domain Language (~90% locked)"]
+    t2["Tier 2: Security, Isolation & EU Sovereignty Architecture (~85% locked)"]
+    t3["Tier 3: Product, UX & Governance Contracts / V1 Spec (~65% locked)"]
+    t4["Tier 4: Control Plane Stack, Data Model & V1 Build (~15% locked)"]
+    t5["Tier 5: Legal, EU PLD/DPA, Pricing & Company Setup (~20% locked)"]
+    t6["Tier 6: Go-to-Market, PLG Wedge & 30-Day Pilot Ops (~15% locked)"]
+    t7["Tier 7: Phase-2 European Moat - Benelux ERPs, Tunnel & MCP Gateway (~5% locked)"]
 
     t1 --> t2 --> t3 --> t4 --> t5 --> t6 --> t7
 ```
 
-**Status markers used across every item and sub-item:**
-- `[Locked]` — Decided and documented in ADRs, `GLOSSARY.md`, research reports, or the `web/` prototype.
-- `[Validate / Partial]` — Design direction or hypothesis is drafted; awaiting customer validation (`#124`) or final spec ticket closure (`#125`–`#128`).
-- `[Open]` — Still to be specified, legally established, or built.
+**Status markers used across every item:**
+- `[Locked]`: Decided and documented in ADRs, `GLOSSARY.md`, research reports, or the `web/` prototype.
+- `[Validate / Partial]`: Design direction or hypothesis is drafted, waiting on customer validation (`#124`) or final spec ticket closure (`#125` to `#128`).
+- `[Open]`: Still to be specified, legally established, or built.
 
 ---
 
-## Tier 1 — Foundation: Problem, Market, ICP & Domain Language (~90% Locked)
+## Tier 1: Foundation, market, ICP, and domain language (~90% locked)
 
 <AccordionGroup>
-  <Accordion title="1.1 Problem Definition & Market Dynamics (Shadow AI -> Shadow Software)" icon="triangle-exclamation">
-    - `[Locked]` **Bottleneck shift:** Domain experts build working internal web utilities in an afternoon using Claude Code, Cursor, Codex, or Antigravity; code generation is no longer the bottleneck.
-    - `[Locked]` **Distribution & setup barrier:** Colleagues cannot reach `localhost` and cannot or will not install Python, Node, `uv`, or Git.
-    - `[Locked]` **Shadow-software & `.env` leakage:** Unmanaged deployments to personal cloud accounts without company SSO leak secrets at more than 2x the rate of hand-written code and degrade across iterative AI prompts.
-    - `[Locked]` **CISO & audit blind spot:** IT lacks an authoritative inventory of internal AI tools, owners, external domains/LLMs, and data exposure under NIS2, EU AI Act, and EU PLD.
-    - `[Locked]` **Continuity & tool-graveyard risk:** Feedback gets lost in chat DMs, and tools silently break when their original builder changes roles or leaves.
-    - `[Locked]` **Enablement over prohibition:** Blanket bans fail (66% continue using unsanctioned AI tools), whereas a sanctioned company hub channels adoption rapidly.
+  <Accordion title="1.1 Problem definition and market dynamics (Shadow AI -> Shadow software)" icon="triangle-exclamation">
+    - `[Locked]` **Bottleneck shift:** Domain experts build working internal web utilities in an afternoon using Claude Code, Cursor, Codex, or Antigravity; writing the first code is no longer the bottleneck.
+    - `[Locked]` **Distribution and setup barrier:** Colleagues cannot reach `localhost` and cannot or will not install Python, Node, `uv`, or Git.
+    - `[Locked]` **Shadow software and `.env` leakage:** Unmanaged deployments to personal cloud accounts without company SSO leak secrets at more than 2x the rate of hand-written code and get less secure across iterative AI prompts.
+    - `[Locked]` **CISO and audit blind spot:** IT lacks a reliable inventory of internal AI tools, owners, external domains/LLMs, and data exposure under NIS2, the EU AI Act, and the EU PLD.
+    - `[Locked]` **Continuity and tool-graveyard risk:** Feedback gets lost in chat DMs, and tools silently break when their original builder changes roles or leaves.
+    - `[Locked]` **Enablement over prohibition:** Blanket bans fail (66% continue using unsanctioned AI tools), whereas a sanctioned company hub channels adoption quickly.
   </Accordion>
 
-  <Accordion title="1.2 Target ICP, Workplace Roles & Explicit Anti-ICP" icon="bullseye">
-    - `[Locked]` **Core ICP:** European SMB+ and mid-market companies (**25–500 FTE**) where domain experts and engineers build AI tools, **without a dedicated platform-engineering team** (`ADR-0001`).
+  <Accordion title="1.2 Target ICP, workplace roles, and explicit anti-ICP" icon="bullseye">
+    - `[Locked]` **Core ICP:** European SMB+ and mid-market companies (25-500 FTE) where domain experts and engineers build AI tools, without a dedicated platform-engineering team (`ADR-0001`).
     - `[Locked]` **Economic buyer:** IT Manager, CISO, Head of IT/Security, or Operations Director accountable for access control, security, and regulatory audits.
     - `[Locked]` **Three workplace roles:** *IT / Platform Admin*, *Maker & Contributing maker*, and *User (Colleague)*.
-    - `[Locked]` **Geographic wedge:** Launch in Benelux (Netherlands & Belgium — acute Cbw/CyFun urgency and shared ERP stack) with an English pan-European product UI.
-    - `[Locked]` **Explicit Anti-ICP:** Micro-teams (under 15–20 FTE) with no SSO/audit mandate; large enterprises (2,000+ FTE) that already run a dedicated Backstage/Kubernetes internal developer platform team.
+    - `[Locked]` **Geographic wedge:** Launch in Benelux (Netherlands and Belgium, given Cbw/CyFun urgency and shared ERP stack) with an English pan-European product UI.
+    - `[Locked]` **Explicit anti-ICP:** Micro-teams (under 15-20 FTE) with no SSO or audit mandate; large enterprises (2,000+ FTE) that already run a dedicated Backstage or Kubernetes internal developer platform team.
   </Accordion>
 
-  <Accordion title="1.3 Positioning, Category & Competitive Wedge" icon="compass">
-    - `[Locked]` **Category:** *Turnkey, EU-Sovereign Internal Tool Hub* sitting between any coding agent and the company—not a DIY "box with 6 open slots".
-    - `[Locked]` **Vs. US AI runtimes (WorkOS Atlas, Tray Helix):** Outside US CLOUD Act, no \$2,000/mo SSO threshold, and built for European compliance + Benelux ERPs.
-    - `[Locked]` **Vs. low-code builders (Retool, Superblocks, Power Apps):** Agent-neutral standard Git code with zero proprietary lock-in and **zero viewer-seat tax**.
-    - `[Locked]` **Vs. frontend clouds & vibe builders (Vercel, Netlify, Lovable):** Single integrated SSO + app identity, predictable workspace pricing instead of token burn, built-in offline **Gate**, secretless proxy, and exportable **Tool register**.
+  <Accordion title="1.3 Positioning, category, and competitive wedge" icon="compass">
+    - `[Locked]` **Category:** Turnkey, EU-sovereign internal tool hub sitting between any coding agent and the company, rather than a DIY "box with 6 open slots".
+    - `[Locked]` **Vs. US AI runtimes (WorkOS Atlas, Tray Helix):** Outside the US CLOUD Act, no \$2,000/mo SSO threshold, and built for European compliance and Benelux ERPs.
+    - `[Locked]` **Vs. low-code builders (Retool, Superblocks, Power Apps):** Agent-neutral standard Git code with no proprietary lock-in and no viewer-seat tax.
+    - `[Locked]` **Vs. frontend clouds and vibe builders (Vercel, Netlify, Lovable):** Integrated SSO and app identity, predictable workspace pricing instead of token burn, built-in offline Gate, secretless proxy, and an exportable Tool register.
   </Accordion>
 
-  <Accordion title="1.4 Canonical Domain Model & Parked V1 Non-Goals" icon="book-open">
+  <Accordion title="1.4 Canonical domain model and parked V1 non-goals" icon="book-open">
     - `[Locked]` **19 canonical terms (`GLOSSARY.md`):** Strict EN ↔ NL mapping and banned synonyms (*Release* != deploy, *Draft version* != staging, *Gate* != CI pipeline, *Suggestion* != ticket, *Signal* != alert).
-    - `[Locked]` **Three hard domain invariants:** (1) *An agent never releases*; (2) *Draft versions never touch live production `/data`*; (3) *Metrics serve tool quality, never maker ranking*.
-    - `[Locked]` **Parked V1 non-goals (`ADR-0001`, `ADR-0003`, `ADR-0004`):** No first-party coding agent/IDE; no managed cloud dev VMs or *"Open in Claude"* SSH links; no separate guided-beginner route (archived at tag `archive/phase1-trials`); no day-one public open-core release; no arbitrary Maker Dockerfiles in V1; no endpoint discovery agents or background cron daemons in V1.
+    - `[Locked]` **Three hard domain rules:** (1) *An agent never releases*; (2) *Draft versions never touch live production `/data`*; (3) *Metrics serve tool quality, never maker ranking*.
+    - `[Locked]` **Parked V1 non-goals (`ADR-0001`, `ADR-0003`, `ADR-0004`):** No first-party coding agent or IDE; no managed cloud dev VMs or *"Open in Claude"* SSH links; no separate guided-beginner route (archived at tag `archive/phase1-trials`); no day-one public open-core release; no arbitrary Maker Dockerfiles in V1; no endpoint discovery agents or background cron daemons in V1.
   </Accordion>
 
-  <Accordion title="1.5 External Problem & Buyer Validation (Open Issue #124)" icon="comments">
-    - `[Open]` **Recruit 3–5 target companies (25–500 FTE):** Schedule paired conversations with both an IT/Security decision-maker and an active AI tool maker.
-    - `[Open]` **Non-leading interview script:** Structure discovery questions + interactive `web/` prototype walkthrough.
-    - `[Validate / Partial]` **Test buyer trigger & pricing:** NIS2/AI Act readiness vs. safe everyday sharing; €299–€499/mo Team tier willingness to pay.
+  <Accordion title="1.5 External problem and buyer validation (open issue #124)" icon="comments">
+    - `[Open]` **Recruit 3-5 target companies (25-500 FTE):** Schedule paired conversations with both an IT/Security decision-maker and an active AI tool maker.
+    - `[Open]` **Non-leading interview script:** Structure discovery questions plus an interactive `web/` prototype walkthrough.
+    - `[Validate / Partial]` **Test buyer trigger and pricing:** NIS2/AI Act readiness vs. safe everyday sharing; €299-€499/mo Team tier willingness to pay.
     - `[Validate / Partial]` **Test strict EU legal sovereignty:** Non-US CLOUD Act requirement vs. US-cloud EU regions.
-    - `[Validate / Partial]` **Test two-step approval friction & post-V1 connector priority:** Confirm 1x IT scope sign-off balance and top Day-2 connectors (EU LLMs, Exact Online, AFAS, Odoo, Teamleader, SQL).
+    - `[Validate / Partial]` **Test two-step approval friction and post-V1 connector priority:** Confirm 1x IT scope sign-off balance and top Day-2 connectors (EU LLMs, Exact Online, AFAS, Odoo, Teamleader, SQL).
   </Accordion>
 </AccordionGroup>
 
 ---
 
-## Tier 2 — Security, Isolation & EU Sovereignty Architecture (~85% Locked)
+## Tier 2: Security, isolation, and EU sovereignty architecture (~85% locked)
 
 <AccordionGroup>
-  <Accordion title="2.1 Four Trust Zones & Three Enforcement Layers" icon="sitemap">
-    - `[Locked]` **Zone 1 (Untrusted Workstation):** Local folder, coding agent, `pw` binary, short-lived submit-only token in OS Keychain.
-    - `[Locked]` **Zone 2 (EU Control Plane & Offline Gate):** Bare Git storage, networkless Gate worker, RBAC engine, **Tool register**, and **Audit log**.
-    - `[Locked]` **Zone 3 (EU MicroVM Runtime & Edge Front Door):** Identity-Aware Edge SSO proxy, scale-to-zero microVMs, per-tool `/data` + snapshots, and **Secretless Credential Proxy**.
-    - `[Locked]` **Zone 4 (Company IdP & Business Systems):** Entra ID / Google Workspace / Okta + approved external APIs, EU LLMs, and ERPs.
+  <Accordion title="2.1 Four trust zones and three enforcement layers" icon="sitemap">
+    - `[Locked]` **Zone 1 (Untrusted workstation):** Local folder, coding agent, `pw` binary, short-lived submit-only token in OS Keychain.
+    - `[Locked]` **Zone 2 (EU Control Plane and offline Gate):** Bare Git storage, networkless Gate worker, RBAC engine, Tool register, and Audit log.
+    - `[Locked]` **Zone 3 (EU microVM runtime and Edge Front Door):** Identity-Aware Edge SSO proxy, scale-to-zero microVMs, per-tool `/data` + snapshots, and Secretless Credential Proxy.
+    - `[Locked]` **Zone 4 (Company IdP and business systems):** Entra ID / Google Workspace / Okta plus approved external APIs, EU LLMs, and ERPs.
     - `[Locked]` **Three enforcement layers:** Light guidance (`AGENTS.md`) -> repeatable procedures (`SKILL.md`, `pw dev`) -> hard mechanical platform enforcement.
   </Accordion>
 
-  <Accordion title="2.2 Legal EU Sovereignty & Host Topology (#125)" icon="earth-europe">
+  <Accordion title="2.2 Legal EU sovereignty and host topology (#125)" icon="earth-europe">
     - `[Locked]` **Outside US CLOUD Act (`ADR-0004`):** Excludes US-headquartered PaaS hosts (Fly.io, Cloudflare) as default V1 SaaS infrastructure.
     - `[Locked]` **Full-stack EU residency:** Compute, `/data` volumes, Git repos, KMS/vault, container registry, backups, and telemetry logs all remain on EU-sovereign infrastructure.
-    - `[Open]` **Select primary V1 EU cloud provider (`#125`):** Final trade-off between **Hetzner** (bare-metal KVM economics), **OVHcloud** (SecNumCloud enterprise posture), and **Scaleway** (EU managed S3/KMS & AI).
+    - `[Open]` **Select primary V1 EU cloud provider (`#125`):** Final trade-off between Hetzner (bare-metal KVM economics), OVHcloud (SecNumCloud enterprise posture), and Scaleway (EU managed S3/KMS and AI).
     - `[Open]` **Domain separation:** Separate control-plane domain (`app.portward.eu`) from hosted tool wildcard domain (`<tool>.<tenant>.portward.run` / Public Suffix List).
   </Accordion>
 
-  <Accordion title="2.3 MicroVM Isolation, Network Segmentation & Scale-to-Zero (#121, #125)" icon="microchip">
-    - `[Locked]` **Isolation boundary:** Hardware/hypervisor microVMs (**Firecracker** or **Kata Containers**) per tool for multi-tenant SaaS; **Docker + gVisor (`runsc`, `systrap`)** reserved for future single-node self-hosted installs.
-    - `[Locked]` **Default-deny egress & zero east-west traffic:** Outbound internet blocked by default; strict network isolation across tools and tenants.
-    - `[Open]` **Wake-on-request & auto-sleep orchestration (`#125`):** Sub-1.5s wake proxy supporting persistent Streamlit WebSockets and idle scale-to-zero.
+  <Accordion title="2.3 MicroVM isolation, network segmentation, and scale-to-zero (#121, #125)" icon="microchip">
+    - `[Locked]` **Isolation boundary:** Hardware/hypervisor microVMs (Firecracker or Kata Containers) per tool for multi-tenant SaaS; Docker + gVisor (`runsc`, `systrap`) reserved for future single-node self-hosted installs.
+    - `[Locked]` **Default-deny egress and zero east-west traffic:** Outbound internet blocked by default; strict network isolation across tools and tenants.
+    - `[Open]` **Wake-on-request and auto-sleep orchestration (`#125`):** Sub-1.5s wake proxy supporting persistent Streamlit WebSockets and idle scale-to-zero.
     - `[Open]` **Per-tool resource quotas (`#127`):** Pin vCPU, RAM, disk, PID, and log-rate ceilings.
   </Accordion>
 
-  <Accordion title="2.4 Identity-Aware Edge SSO, RBAC & Cookie Isolation (#121, #125)" icon="id-card">
-    - `[Locked]` **Avoid the SSO Margin Cliff:** Self-hosted open-source SSO/SCIM broker keeps gross margins at 78%–87% on €299–€499/mo tiers.
-    - `[Locked]` **Subdomain cookie-tossing & CVE protection:** `__Host-` host-only cookies, stripped platform cookies and `Domain=` attributes, and **Caddy `>= v2.11.2`** header stripping (`CVE-2026-30851`).
-    - `[Locked]` **Signed `X-Platform-Identity` JWT:** Pre-wake RBAC check + signed user/group header passthrough so makers never write auth logic.
-    - `[Open]` **Choose Ory Polis vs. Casdoor (`#125`):** Lock the V1 SAML/OIDC/SCIM component and define non-SCIM group-sync fallback for smaller Team plans.
+  <Accordion title="2.4 Identity-aware Edge SSO, RBAC, and cookie isolation (#121, #125)" icon="id-card">
+    - `[Locked]` **Avoid the SSO margin cliff:** Self-hosted open-source SSO/SCIM broker keeps gross margins at 78%-87% on €299-€499/mo tiers.
+    - `[Locked]` **Subdomain cookie-tossing and CVE protection:** `__Host-` host-only cookies, stripped platform cookies and `Domain=` attributes, and Caddy `>= v2.11.2` header stripping (`CVE-2026-30851`).
+    - `[Locked]` **Signed `X-Platform-Identity` JWT:** Pre-wake RBAC check plus signed user/group header passthrough so makers never write auth logic.
+    - `[Open]` **Choose Ory Polis vs. Casdoor (`#125`):** Lock the V1 SAML/OIDC/SCIM component and define a non-SCIM group-sync fallback for smaller Team plans.
   </Accordion>
 
-  <Accordion title="2.5 Offline 4-Stage Gate Stack (#120, #126)" icon="shield-check">
-    - `[Locked]` **License-clean, 100% offline worker (`--network=none`):** Gitleaks CLI (`MIT`), OSV-Scanner v2 offline DB (`Apache-2.0`, incl. `MAL-*` slopsquatting), Ruff (`MIT`) + Opengrep (`LGPL-2.1` subprocess) with **first-party** rules, and external HTTP probe + headless **Streamlit `AppTest`**.
+  <Accordion title="2.5 Offline 4-stage Gate stack (#120, #126)" icon="shield-check">
+    - `[Locked]` **License-clean, offline worker (`--network=none`):** Gitleaks CLI (`MIT`), OSV-Scanner v2 offline DB (`Apache-2.0`, including `MAL-*` slopsquatting), Ruff (`MIT`) + Opengrep (`LGPL-2.1` subprocess) with first-party rules, and external HTTP probe + headless Streamlit `AppTest`.
     - `[Locked]` **Anti-bypass flags:** Ignore `#gitleaks:allow`, `# noqa`, `// nosem`, and repo-local scanner configs.
-    - `[Open]` **Author initial ~15–25 first-party Opengrep YAML rules (`#126`):** High-signal Node/TS and cross-language rules (RCE, injection, TLS disable, undeclared fetch).
-    - `[Open]` **Safe dependency-build stage (`#126`/`#127`):** Controlled package cache installation prior to networkless code scan & smoke execution.
+    - `[Open]` **Author initial 15-25 first-party Opengrep YAML rules (`#126`):** High-signal Node/TS and cross-language rules (RCE, injection, TLS disable, undeclared fetch).
+    - `[Open]` **Safe dependency-build stage (`#126`/`#127`):** Controlled package cache installation prior to networkless code scan and smoke execution.
   </Accordion>
 
-  <Accordion title="2.6 Secretless Credential Proxy & Persistent /data Isolation (#119, #127)" icon="vault">
-    - `[Locked]` **Zero `.env` runtime secrets:** 60-second per-tool Workload JWTs authenticate to `http://proxy.internal/connectors/...` for just-in-time EU-Vault credential injection and audit logging; read-only by default.
-    - `[Locked]` **Three `/data` invariants:** Clean/sample `/data` in **Draft versions**; continuous EU backup + automatic pre-Release snapshot; one-time IT approval recorded in **Tool register**.
-    - `[Validate / Partial]` **Minimal V1 connector scope (`#119`/`#127`):** Define exact V1 generic proxy adapters (EU-pinned LLM keys, HTTP Bearer/API-key headers, generic OAuth2) prior to Phase-2 ERP adapters.
-    - `[Open]` **SQLite WAL snapshot consistency (`#125`/`#128`):** Atomic Litestream / pre-Release snapshot & restore mechanics during **Release** and rollback.
+  <Accordion title="2.6 Secretless credential proxy and persistent /data isolation (#119, #127)" icon="vault">
+    - `[Locked]` **No `.env` runtime secrets:** 60-second per-tool Workload JWTs authenticate to `http://proxy.internal/connectors/...` for just-in-time EU-Vault credential injection and audit logging, read-only by default.
+    - `[Locked]` **Three `/data` rules:** Clean or sample `/data` in Draft versions; continuous EU backup plus automatic pre-Release snapshot; one-time IT approval recorded in the Tool register.
+    - `[Validate / Partial]` **Minimal V1 connector scope (`#119`/`#127`):** Define exact V1 generic proxy adapters (EU-pinned LLM keys, HTTP Bearer/API-key headers, generic OAuth2) before Phase-2 ERP adapters.
+    - `[Open]` **SQLite WAL snapshot consistency (`#125`/`#128`):** Atomic Litestream / pre-Release snapshot and restore mechanics during Release and rollback.
   </Accordion>
 </AccordionGroup>
 
 ---
 
-## Tier 3 — Product, UX & Governance Contracts / V1 Spec (~65% Locked)
+## Tier 3: Product, UX, and governance contracts / V1 spec (~65% locked)
 
 <AccordionGroup>
-  <Accordion title="3.1 Dual-Track Intake & Local Developer Experience (#122, #127)" icon="terminal">
-    - `[Locked]` **Track A — `pw` CLI & local `stdio` MCP:** Single native binary; `pw login` PKCE -> OS Keychain submit-only token (`draft:submit`, `draft:read`); mandatory post-ignore secret deny-list; `tar.zst` -> `git fast-import` onto `refs/drafts/<id>`; 3 bounded-wait (~45s SSE) MCP tools (`check_submission_files`, `submit_draft`, `get_draft_status`).
-    - `[Locked]` **Track B — Platform-hosted Git remote:** Standard `git push origin draft/*` with hard-protected `main`.
-    - `[Validate / Partial]` **`pw init` & `pw dev` local proxy contract (`#119`/`#127`):** Framework detection, local role-switcher toolbar for `X-Platform-Identity`, and read-only connector tunneling without laptop `.env` files.
+  <Accordion title="3.1 Dual-track intake and local developer experience (#122, #127)" icon="terminal">
+    - `[Locked]` **Track A (`pw` CLI and local `stdio` MCP):** Single native binary; `pw login` PKCE -> OS Keychain submit-only token (`draft:submit`, `draft:read`); mandatory post-ignore secret deny-list; `tar.zst` -> `git fast-import` onto `refs/drafts/<id>`; 3 bounded-wait (~45s SSE) MCP tools (`check_submission_files`, `submit_draft`, `get_draft_status`).
+    - `[Locked]` **Track B (Platform-hosted Git remote):** Standard `git push origin draft/*` with protected `main`.
+    - `[Validate / Partial]` **`pw init` and `pw dev` local proxy contract (`#119`/`#127`):** Framework detection, local role-switcher toolbar for `X-Platform-Identity`, and read-only connector tunneling without laptop `.env` files.
     - `[Open]` **Minimal identity/proxy helper contract:** Exact `X-Platform-Identity` JWT payload schema and 20-line Python/TS helper snippets.
   </Accordion>
 
-  <Accordion title="3.2 Tool Manifest (tool.toml) & Managed Runtimes (#127)" icon="file-code">
-    - `[Validate / Partial]` **Lock `tool.toml` v1 schema (`#127`):** Required/optional fields (`[tool]`, `[ownership]`, `[runtime]`, `[capabilities]`, classification label) and validation messages.
+  <Accordion title="3.2 Tool manifest (tool.toml) and managed runtimes (#127)" icon="file-code">
+    - `[Validate / Partial]` **Lock `tool.toml` v1 schema (`#127`):** Required and optional fields (`[tool]`, `[ownership]`, `[runtime]`, `[capabilities]`, classification label) and validation messages.
     - `[Open]` **Pin V1 managed base images (`#127`):** Python 3.12/3.13 (`uv`, Streamlit, FastAPI) and Node 22 LTS (Vite, Next, Express/Hono), `$PORT` / `0.0.0.0` contract, and `samples/` convention.
-    - `[Open]` **Archive & file-size limits (`#127`):** Max compressed/uncompressed upload size, file count caps, and binary sample rules.
+    - `[Open]` **Archive and file-size limits (`#127`):** Max compressed/uncompressed upload size, file count caps, and binary sample rules.
   </Accordion>
 
-  <Accordion title="3.3 Gate Policy, Plain-Language Diagnostics & Fix Prompts (#126)" icon="list-check">
+  <Accordion title="3.3 Gate policy, plain-language diagnostics, and fix prompts (#126)" icon="list-check">
     - `[Validate / Partial]` **Exact Block vs. Warning rule matrix (`#126`):** Final severity thresholds across Gitleaks, OSV-Scanner, Ruff, Opengrep, and `tool.toml` scope diffs.
-    - `[Open]` **Normalized SARIF/JSON finding schema (`#126`):** Unified payload driving CLI, MCP `structuredContent`, and the **Drafts** UI.
-    - `[Open]` **Plain-language & copyable fix-prompt templates (`#126`):** Clear explanations for non-developers paired with anti-workaround remediation instructions for coding agents.
+    - `[Open]` **Normalized SARIF/JSON finding schema (`#126`):** Unified payload driving CLI, MCP `structuredContent`, and the Drafts UI.
+    - `[Open]` **Plain-language and copyable fix-prompt templates (`#126`):** Clear explanations for non-developers paired with anti-workaround remediation instructions for coding agents.
   </Accordion>
 
-  <Accordion title="3.4 Two-Step Release, Concurrency & Coupled Rollback" icon="code-pull-request">
-    - `[Locked]` **Two-step governance split (`ADR-0004`):** 1x IT Admin approval on new tool, new domain/connector, or `storage = true`; fast **Tool owner** (or opted-in **Contributing maker**) **Release** on everyday updates.
-    - `[Open]` **Concurrent `draft/*` handling (`#119`):** Behavior when `main` advances while another draft awaits release (fast-forward check / automatic Gate re-verify).
-    - `[Open]` **Coupled code + `/data` rollback state machine (`#119`):** Pause traffic -> emergency backup of current `/data` -> restore pre-Release `/data` snapshot -> switch container tag -> write **Audit log**.
+  <Accordion title="3.4 Two-step Release, concurrency, and coupled rollback" icon="code-pull-request">
+    - `[Locked]` **Two-step governance split (`ADR-0004`):** 1x IT Admin approval on a new tool, new domain/connector, or `storage = true`; fast Tool owner (or opted-in Contributing maker) Release on everyday updates.
+    - `[Open]` **Concurrent `draft/*` handling (`#119`):** Behavior when `main` advances while another draft awaits release (fast-forward check or automatic Gate re-verify).
+    - `[Open]` **Coupled code + `/data` rollback state machine (`#119`):** Pause traffic -> emergency backup of current `/data` -> restore pre-Release `/data` snapshot -> switch container tag -> write Audit log.
   </Accordion>
 
-  <Accordion title="3.5 Workplace Hub: Catalog, Tool Frame, Suggestions & Signals" icon="window-maximize">
-    - `[Locked]` **5-screen Cobalt Spine UI (`web/`):** Clickable prototype covering **Tool catalog**, **Drafts** (3 states), **Tool page**, **Signals**, and **Tool register + Audit log**.
-    - `[Locked]` **Visibility & lifecycle split:** *Discoverable + Request access* default with *Hidden* toggle; soft **Archive** vs. immediate **Disable** kill-switch.
+  <Accordion title="3.5 Workplace hub: catalog, tool frame, Suggestions, and Signals" icon="window-maximize">
+    - `[Locked]` **5-screen Cobalt Spine UI (`web/`):** Clickable prototype covering Tool catalog, Drafts (3 states), Tool page, Signals, and Tool register + Audit log.
+    - `[Locked]` **Visibility and lifecycle split:** *Discoverable + Request access* default with *Hidden* toggle; soft Archive vs. immediate Disable kill-switch.
     - `[Open]` **Technical wrapper/frame around live tools (`#119`):** Cross-origin iframe shell vs. collapsible top bar preserving WebSockets, file downloads, and responsive layout.
-    - `[Open]` **Suggestion sample-file attachments & SCIM Handover edge cases (`#119`):** Safe sample attachment flow and escalation when both owner and backup owner are inactive.
+    - `[Open]` **Suggestion sample-file attachments and SCIM Handover edge cases (`#119`):** Safe sample attachment flow and escalation when both owner and backup owner are inactive.
   </Accordion>
 
-  <Accordion title="3.6 IT Governance: Exportable Tool Register & Audit Log" icon="clipboard-list">
-    - `[Locked]` **Core register & audit model:** Purpose, owner + backup, groups, egress/LLMs, `/data`, GDPR/AI label, Gate status, and immutable lifecycle events.
-    - `[Open]` **Auditor-ready CSV & signed PDF layout:** Formal column schema for NIS2 / EU AI Act inspections.
-    - `[Open]` **Email & Slack/Teams webhook payloads:** Notification templates for pending IT scope approvals and open **Signals**.
+  <Accordion title="3.6 IT governance: exportable Tool register and Audit log" icon="clipboard-list">
+    - `[Locked]` **Core register and audit model:** Purpose, owner + backup, groups, egress/LLMs, `/data`, GDPR/AI label, Gate status, and immutable lifecycle events.
+    - `[Open]` **Auditor-ready CSV and signed PDF layout:** Formal column schema for NIS2 and EU AI Act inspections.
+    - `[Open]` **Email and Slack/Teams webhook payloads:** Notification templates for pending IT scope approvals and open Signals.
   </Accordion>
 </AccordionGroup>
 
 ---
 
-## Tier 4 — Control Plane Stack, Data Model & V1 Build (~15% Locked)
+## Tier 4: Control Plane stack, data model, and V1 build (~15% locked)
 
 <AccordionGroup>
-  <Accordion title="4.1 Control Plane Tech Stack & Multi-Tenant Data Model (#128)" icon="database">
+  <Accordion title="4.1 Control Plane tech stack and multi-tenant data model (#128)" icon="database">
     - `[Locked]` **Golden test fixture:** `measurement-file-demo` (`valid.csv`, `semicolon.csv`, `missing-values.csv`).
-    - `[Open]` **Backend stack & monorepo layout (`#128`):** Language/framework selection alongside the React/Vite Cobalt Spine frontend.
-    - `[Open]` **Tenant-isolated Postgres schema (`#128`):** Tables & RLS for `organizations`, `users`, `idp_groups`, `tools`, `tool_permissions`, `drafts`, `gate_runs`, `gate_findings`, `releases`, `data_snapshots`, `approved_scopes`, `suggestions`, `signals`, and append-only `audit_events`.
-    - `[Open]` **Bare-Git storage & SSE job queue (`#128`):** `git fast-import` + Smart HTTP `draft/*` endpoints (with `pre-receive` block on `main`) + SSE progress streaming.
+    - `[Open]` **Backend stack and monorepo layout (`#128`):** Language and framework selection alongside the React/Vite Cobalt Spine frontend.
+    - `[Open]` **Tenant-isolated Postgres schema (`#128`):** Tables and RLS for `organizations`, `users`, `idp_groups`, `tools`, `tool_permissions`, `drafts`, `gate_runs`, `gate_findings`, `releases`, `data_snapshots`, `approved_scopes`, `suggestions`, `signals`, and append-only `audit_events`.
+    - `[Open]` **Bare-Git storage and SSE job queue (`#128`):** `git fast-import` + Smart HTTP `draft/*` endpoints (with `pre-receive` block on `main`) + SSE progress streaming.
   </Accordion>
 
-  <Accordion title="4.2 Build `pw` CLI, Local `stdio` MCP & `pw dev` Proxy" icon="hammer">
+  <Accordion title="4.2 Build pw CLI, local stdio MCP, and pw dev proxy" icon="hammer">
     - `[Open]` Cross-platform native binary (`pw login`, `pw init`, `pw check`, `pw submit`, `pw status`, `pw dev`, `pw mcp`).
     - `[Open]` OS Keychain PKCE/Device auth, deterministic ignore + secret deny-list walker, `tar.zst` streaming, MCP progress notifications, local `pw dev` identity/connector proxy, and signed macOS/Windows/Linux distribution.
   </Accordion>
 
-  <Accordion title="4.3 Build Offline Gate Worker & Managed Base Images" icon="gears">
-    - `[Open]` Weekly patched Python & Node 22 base-image pipeline with SBOM generation.
+  <Accordion title="4.3 Build offline Gate worker and managed base images" icon="gears">
+    - `[Open]` Weekly patched Python and Node 22 base-image build with SBOM generation.
     - `[Open]` Isolated image builder + `--network=none` Gate runner executing Gitleaks, offline OSV-Scanner, Ruff, Opengrep first-party rules, `tool.toml` diffing, and HTTP + Streamlit `AppTest` smoke probes under 45s.
   </Accordion>
 
-  <Accordion title="4.4 Build MicroVM Orchestrator, Edge SSO & Secretless Proxy" icon="network-wired">
-    - `[Open]` EU-host IaC, Ory Polis / Casdoor + Caddy `>= v2.11.2` wildcard TLS, `__Host-` session handling, and instant **Disable** edge blocklist.
+  <Accordion title="4.4 Build microVM orchestrator, Edge SSO, and secretless proxy" icon="network-wired">
+    - `[Open]` EU-host IaC, Ory Polis / Casdoor + Caddy `>= v2.11.2` wildcard TLS, `__Host-` session handling, and instant Disable edge blocklist.
     - `[Open]` Scale-to-zero microVM wake proxy, sample-`/data` draft seeding, Litestream EU object-storage backup + pre-Release snapshot manager, and 60s Workload JWT Secretless Proxy.
   </Accordion>
 
-  <Accordion title="4.5 Production UI, EU Observability & Security Penetration Tests" icon="vial-circle-check">
+  <Accordion title="4.5 Production UI, EU observability, and security penetration tests" icon="vial-circle-check">
     - `[Open]` Wire `web/` Cobalt Spine frontend to real Control Plane APIs, live SSE streams, and CSV/PDF exports.
-    - `[Open]` EU-sovereign logging/monitoring (zero US telemetry leaks) + automated E2E & adversarial security tests (cookie-tossing, egress escape, inline suppression bypass, Zip Slip, submit-only token escalation).
+    - `[Open]` EU-sovereign logging and monitoring (no US telemetry leaks) plus automated E2E and adversarial security tests (cookie-tossing, egress escape, inline suppression bypass, Zip Slip, submit-only token escalation).
   </Accordion>
 </AccordionGroup>
 
 ---
 
-## Tier 5 — Legal, Compliance, Finance & Company Setup (~20% Locked)
+## Tier 5: Legal, compliance, finance, and company setup (~20% locked)
 
 <AccordionGroup>
-  <Accordion title="5.1 EU Legal Entity, Trademark & Billing Infrastructure" icon="building-shield">
-    - `[Validate / Partial]` **Brand selected:** **Portward** (`pw` CLI) + *Cobalt Spine* visual identity.
-    - `[Open]` **Domain & trademark registration:** Secure `portward.eu`, `portward.dev`, `portward.app`, GitHub org, and Benelux/EU trademark filing (BOIP/EUIPO classes 9 & 42).
-    - `[Open]` **EU corporate entity & billing:** Non-US-parented EU BV + Stripe Billing EU / Mollie with VIES reverse-charge VAT and **Peppol e-invoicing**.
+  <Accordion title="5.1 EU legal entity, trademark, and billing infrastructure" icon="building-shield">
+    - `[Validate / Partial]` **Brand selected:** Portward (`pw` CLI) + *Cobalt Spine* visual identity.
+    - `[Open]` **Domain and trademark registration:** Secure `portward.eu`, `portward.dev`, `portward.app`, GitHub org, and Benelux/EU trademark filing (BOIP/EUIPO classes 9 and 42).
+    - `[Open]` **EU corporate entity and billing:** Non-US-parented EU BV + Stripe Billing EU / Mollie with VIES reverse-charge VAT and Peppol e-invoicing.
   </Accordion>
 
-  <Accordion title="5.2 B2B MSA, EU-DPA & Product Liability Directive (2024/2853)" icon="file-signature">
+  <Accordion title="5.2 B2B MSA, EU-DPA, and Product Liability Directive (2024/2853)" icon="file-signature">
     - `[Open]` **Master Subscription Agreement (MSA):** Clear SLA, Git + `/data` exit-portability guarantee, and B2B liability caps.
-    - `[Open]` **EU PLD (`2024/2853`) boundary (live since 9 Dec 2026):** Contractual & technical split between Portward's centrally patched runtime/proxy/gate and customer-authored tool logic, backed by B2B recourse clauses, automated base-image patching + SBOM archives, and B2B Tech E&O + Product Liability insurance.
+    - `[Open]` **EU PLD (`2024/2853`) boundary (live since 9 Dec 2026):** Contractual and technical split between Portward's centrally patched runtime/proxy/gate and customer-authored tool logic, backed by B2B recourse clauses, automated base-image patching + SBOM archives, and B2B Tech E&O + Product Liability insurance.
     - `[Open]` **Standard GDPR Data Processing Agreement (EU-DPA):** Pre-signed EU-only sub-processor schedule and TOMs.
   </Accordion>
 
-  <Accordion title="5.3 Internal Security Posture & Customer Audit Evidence" icon="user-lock">
+  <Accordion title="5.3 Internal security posture and customer audit evidence" icon="user-lock">
     - `[Open]` Internal security baseline (phishing-resistant MFA, prod/stage separation, quarterly backup-restore drills).
-    - `[Open]` **24-hour NIS2 incident-support playbook** (supporting customer early-warning duties to CCB/CERT.be and MijnNCSC) + article-level mapping to CyFun, Dutch Cbw, and EU AI Act Art. 26 (stepping stone to CyFun verification & ISO 27001).
+    - `[Open]` **24-hour NIS2 incident-support playbook** (supporting customer early-warning duties to CCB/CERT.be and MijnNCSC) plus article-level mapping to CyFun, Dutch Cbw, and EU AI Act Art. 26 (as a stepping stone to CyFun verification and ISO 27001).
   </Accordion>
 
-  <Accordion title="5.4 Commercial Tiers, Quotas & Gross-Margin Guardrails" icon="coins">
-    - `[Validate / Partial]` **4-tier zero-viewer-tax pricing hypothesis:** Starter (€0) · Team (€299–€499/mo, 5 Makers, **unlimited Users**, **SAML/OIDC SSO included**) · Business (€1,290/mo, 20 Makers, SCIM Signals, ERPs, 180d logs) · Enterprise (€3,500+/mo, EU BYOC).
-    - `[Open]` **Fair-use compute & `/data` caps:** Keep gross margins sustainably at 78%–87% without surprise overage bills.
+  <Accordion title="5.4 Commercial tiers, quotas, and gross-margin guardrails" icon="coins">
+    - `[Validate / Partial]` **4-tier no-viewer-tax pricing hypothesis:** Starter (€0) · Team (€299-€499/mo, 5 Makers, unlimited Users, SAML/OIDC SSO included) · Business (€1,290/mo, 20 Makers, SCIM Signals, ERPs, 180d logs) · Enterprise (€3,500+/mo, EU BYOC).
+    - `[Open]` **Fair-use compute and `/data` caps:** Keep gross margins at 78%-87% without surprise overage bills.
   </Accordion>
 </AccordionGroup>
 
 ---
 
-## Tier 6 — Go-to-Market, PLG Wedge & Pilot Operations (~15% Locked)
+## Tier 6: Go-to-market, PLG wedge, and pilot operations (~15% locked)
 
 <AccordionGroup>
-  <Accordion title="6.1 Brand Rollout, Public Website & Product Book" icon="globe">
-    - `[Locked]` **Visual Mintlify product book & rebranded `web/` prototype:** Complete and unified under **Portward** (`pw`).
+  <Accordion title="6.1 Brand rollout, public website, and product book" icon="globe">
+    - `[Locked]` **Visual Mintlify product book and rebranded `web/` prototype:** Complete and unified under Portward (`pw`).
     - `[Open]` **Public landing page (`portward.eu`):** CISO + Maker dual positioning, interactive tour, SSO/viewer-tax TCO comparison, and sandbox/pilot signup.
   </Accordion>
 
-  <Accordion title="6.2 Bottom-Up PLG Wedge & 'Ask IT for Approval' Pack" icon="file-export">
-    - `[Open]` **3 open-source Starter Kits** (CSV/lab validator, PDF batch utility, finance helper) reaching first **Draft version** in under 5 minutes.
-    - `[Open]` **Automated CISO Approval Dossier:** One-click shareable architecture, EU-DPA, secretless-guarantee, and NIS2/AI Act pack generated when a free Maker wants to invite colleagues or enable company SSO.
+  <Accordion title="6.2 Bottom-up PLG wedge and 'Ask IT for approval' pack" icon="file-export">
+    - `[Open]` **3 open-source starter kits** (CSV/lab validator, PDF batch utility, finance helper) reaching a first Draft version in under 5 minutes.
+    - `[Open]` **Automated CISO approval dossier:** One-click shareable architecture, EU-DPA, secretless-guarantee, and NIS2/AI Act pack generated when a free Maker wants to invite colleagues or turn on company SSO.
   </Accordion>
 
-  <Accordion title="6.3 Design-Partner Program & 30-Day Read-Only Pilot Playbook" icon="handshake">
-    - `[Open]` Convert 3–5 validation companies (`#124`) into paid design partners via a low-risk **30-day read-only pilot** (1 department, Entra/Google SSO active, isolated or read-only tools only, live **Tool register** & **Audit log** visibility).
+  <Accordion title="6.3 Design-partner program and 30-day read-only pilot playbook" icon="handshake">
+    - `[Open]` Convert 3-5 validation companies (`#124`) into paid design partners through a low-risk 30-day read-only pilot (1 department, Entra/Google SSO active, isolated or read-only tools only, live Tool register and Audit log visibility).
   </Accordion>
 
-  <Accordion title="6.4 30-Minute IT Onboarding & Healthy Product KPIs" icon="chart-simple">
-    - `[Open]` Guided **Company setup** wizard (OIDC/SAML test, group mapping, default backup escalation, optional Slack/Teams webhook) + quality-focused product telemetry (time to first **Release**, % tools with active owner + backup, **Suggestion** turnaround—never maker leaderboards).
+  <Accordion title="6.4 30-minute IT onboarding and healthy product KPIs" icon="chart-simple">
+    - `[Open]` Guided Company setup wizard (OIDC/SAML test, group mapping, default backup escalation, optional Slack/Teams webhook) plus quality-focused product telemetry (time to first Release, % of tools with active owner + backup, Suggestion turnaround; never maker leaderboards).
   </Accordion>
 </AccordionGroup>
 
 ---
 
-## Tier 7 — Phase-2 European Moat & Scale (~5% Locked, Post-V1)
+## Tier 7: Phase-2 European moat and scale (~5% locked, post-V1)
 
 <AccordionGroup>
-  <Accordion title="7.1 First-Party Benelux ERP Adapters (Core Secretless Proxy IP)" icon="plug">
-    - `[Open]` **Exact Online:** Central 10-min OAuth token-lock (preventing `Itgenoda494` lockouts), 60/min & 5,000/day division rate-limiter, Sync-API cache, multi-country routing.
+  <Accordion title="7.1 First-party Benelux ERP adapters (core secretless proxy IP)" icon="plug">
+    - `[Open]` **Exact Online:** Central 10-min OAuth token-lock (preventing `Itgenoda494` lockouts), 60/min and 5,000/day division rate-limiter, Sync-API cache, multi-country routing.
     - `[Open]` **AFAS Profit:** Full OAuth/DPoP handling ahead of the May/Aug 2027 Classic Token sunset, strict `GetConnector` vs. `UpdateConnector` separation, metainfo discovery, and formal AFAS partner track.
-    - `[Open]` **Odoo & Teamleader + Self-Hosted Nango:** Automatic XML-RPC/JSON-RPC to Odoo 19+ JSON-2 bridging (1 req/s pacing, 3-month key rotation), Teamleader sliding-window queue, and Nango/Chift long-tail connectors.
+    - `[Open]` **Odoo and Teamleader + self-hosted Nango:** Automatic XML-RPC/JSON-RPC to Odoo 19+ JSON-2 bridging (1 req/s pacing, 3-month key rotation), Teamleader sliding-window queue, and Nango/Chift long-tail connectors.
   </Accordion>
 
-  <Accordion title="7.2 Outbound On-Premise Tunnel & Remote Enterprise MCP Gateway" icon="tower-broadcast">
+  <Accordion title="7.2 Outbound on-premise tunnel and remote enterprise MCP gateway" icon="tower-broadcast">
     - `[Open]` **On-Premise Tunnel Agent:** Outbound-only TLS 443 container bridging internal SQL and on-prem ERPs without open firewall ports or VPNs.
-    - `[Open]` **Remote Streamable HTTP MCP Gateway:** OAuth 2.1 + CIMD + Enterprise-Managed Authorization (EMA), dynamic role-scoped tool filtering (preventing 50k–130k token bloat), and cryptographic schema pinning against MCP rug-pulls.
+    - `[Open]` **Remote Streamable HTTP MCP Gateway:** OAuth 2.1 + CIMD + Enterprise-Managed Authorization (EMA), dynamic role-scoped tool filtering (preventing 50k-130k token bloat), and cryptographic schema pinning against MCP rug-pulls.
   </Accordion>
 
-  <Accordion title="7.3 Two-Way GitHub/GitLab Sync, EU AI Gateway, SIEM & BYOC" icon="clouds">
-    - `[Open]` Two-way GitHub/GitLab repo sync, policy-enforced **EU AI Gateway** (EU-pinned Bedrock/Vertex or EU-hosted Mistral), OpenTelemetry SIEM streaming, automated NIS2/CyFun & EU AI Act Annex III evidence packs (ahead of 2 Dec 2027), EU BYOC/self-hosted mode, and Benelux MSP/compliance partner channel.
+  <Accordion title="7.3 Two-way GitHub/GitLab sync, EU AI Gateway, SIEM, and BYOC" icon="clouds">
+    - `[Open]` Two-way GitHub/GitLab repo sync, policy-enforced EU AI Gateway (EU-pinned Bedrock/Vertex or EU-hosted Mistral), OpenTelemetry SIEM streaming, automated NIS2/CyFun and EU AI Act Annex III evidence packs (ahead of 2 Dec 2027), EU BYOC/self-hosted mode, and Benelux MSP/compliance partner channel.
   </Accordion>
 </AccordionGroup>
 
 ---
 
-## Master Execution Sequence: Done vs. Next
+## Master execution sequence: done vs. next
 
 <Steps>
-  <Step title="Phase 0 — Completed (Foundation, Research, Prototype & Product Book)">
-    Locked `GLOSSARY.md` and `ADR-0001`–`0004`, completed December 2026 market & unit-economics research, resolved technical research on Gate scanners (`#120`), runtime isolation (`#121`), and CLI/MCP intake (`#122`), built the 5-screen *Cobalt Spine* prototype (`web/`), published the visual Mintlify product book (`mintlify/`), and unified branding under **Portward** (`pw`).
+  <Step title="Phase 0: Completed (foundation, research, prototype, and product book)">
+    Locked `GLOSSARY.md` and `ADR-0001` to `ADR-0004`, completed December 2026 market and unit-economics research, resolved technical research on Gate scanners (`#120`), runtime isolation (`#121`), and CLI/MCP intake (`#122`), built the 5-screen *Cobalt Spine* prototype (`web/`), published the visual Mintlify product book (`mintlify/`), and unified branding under Portward (`pw`).
   </Step>
-  <Step title="Phase 1 — Up Next: Customer Validation (#124) & Closing 4 V1 Spec Tickets (#125–#128)">
-    Secure `portward.eu`/`.dev`/`.app`, run 3–5 paired IT + Maker validation interviews (`#124`), and close `#127` (`tool.toml` & runtimes), `#126` (Gate Block/Warn & fix-prompt contract), `#125` (EU cloud host + Ory Polis vs. Casdoor), and `#128` (Control Plane stack & Postgres schema)—clearing Wayfinder map `#119` into a build-ready V1 spec.
+  <Step title="Phase 1: Up next, customer validation (#124) and closing 4 V1 spec tickets (#125-#128)">
+    Secure `portward.eu`, `.dev`, and `.app`, run 3-5 paired IT + Maker validation interviews (`#124`), and close `#127` (`tool.toml` and runtimes), `#126` (Gate Block/Warn and fix-prompt contract), `#125` (EU cloud host + Ory Polis vs. Casdoor), and `#128` (Control Plane stack and Postgres schema). This clears Wayfinder map `#119` into a build-ready V1 spec.
   </Step>
-  <Step title="Phase 2 — V1 Core Engineering in 3 Vertical Tracer-Bullet Slices">
+  <Step title="Phase 2: V1 core engineering in 3 vertical tracer-bullet slices">
     - **Slice 1:** `pw` CLI/MCP + bare Git + 4-stage offline Gate on `measurement-file-demo`.
-    - **Slice 2:** Self-hosted OIDC/SAML SSO + Edge Proxy (`__Host-`, `X-Platform-Identity`) + isolated sample-preview microVM + two-step **Release** + **Tool catalog**.
-    - **Slice 3:** V1 Secretless Credential Proxy + `pw dev` + `/data` Litestream snapshots & coupled rollback + CSV/PDF **Tool register**, **Audit log**, **Disable** kill-switch, **Suggestions**, and SCIM **Signals**.
+    - **Slice 2:** Self-hosted OIDC/SAML SSO + Edge Proxy (`__Host-`, `X-Platform-Identity`) + isolated sample-preview microVM + two-step Release + Tool catalog.
+    - **Slice 3:** V1 Secretless Credential Proxy + `pw dev` + `/data` Litestream snapshots and coupled rollback + CSV/PDF Tool register, Audit log, Disable kill-switch, Suggestions, and SCIM Signals.
   </Step>
-  <Step title="Phase 3 & 4 — Legal/Pilot Launch Readiness & Phase-2 Benelux Moat">
-    Finalize EU BV, EU-DPA, EU PLD (`2024/2853`) MSA & insurance, and the 1-page CISO approval dossier; onboard 3–5 Benelux design partners on 30-day read-only pilots; then ship Exact Online & AFAS Profit adapters, the On-Premise Tunnel Agent, and the Remote MCP Gateway.
+  <Step title="Phase 3 & 4: Legal/pilot launch readiness and Phase-2 Benelux moat">
+    Finalize the EU BV, EU-DPA, EU PLD (`2024/2853`) MSA and insurance, and the 1-page CISO approval dossier. Onboard 3-5 Benelux design partners on 30-day read-only pilots, then ship Exact Online and AFAS Profit adapters, the On-Premise Tunnel Agent, and the Remote MCP Gateway.
   </Step>
 </Steps>

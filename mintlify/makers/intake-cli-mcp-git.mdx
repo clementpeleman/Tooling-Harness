@@ -1,15 +1,15 @@
 ---
 title: "Dual-Track Intake: CLI, MCP & Git"
 sidebarTitle: "CLI, MCP & Git Intake"
-description: "One standard Git repository per tool under the hood—accessible without installing Git via a single-binary CLI/MCP tool, or directly via standard Git push."
+description: "One standard Git repository per tool under the hood, accessible without installing Git via a single-binary CLI/MCP tool or directly via standard Git push."
 icon: "terminal"
 ---
 
-Every **Tool** in Portward is backed by a standard, exportable bare Git repository with a protected `main` branch ([ADR-0002](/blueprint/decisions-and-roadmap), [ADR-0004](/blueprint/decisions-and-roadmap)). Both non-technical domain experts and experienced engineers feed the exact same **Gate** through two intake tracks:
+Every Tool in Portward is backed by a standard, exportable bare Git repository with a protected `main` branch ([ADR-0002](/blueprint/decisions-and-roadmap), [ADR-0004](/blueprint/decisions-and-roadmap)). Non-technical domain experts and experienced engineers feed the same Gate through two intake tracks:
 
 <Tabs>
-  <Tab title="Track A: CLI & Local stdio MCP (Zero Git Required)">
-    Designed for domain experts in finance, quality labs, HR, legal, or operations working in **Claude Code**, **Cursor**, **OpenAI Codex**, or **Antigravity**—with zero local Git, Python, or Node installation required for the CLI itself.
+  <Tab title="Track A: CLI and local stdio MCP (no Git required)">
+    Built for domain experts in finance, quality labs, HR, legal, or operations working in Claude Code, Cursor, OpenAI Codex, or Antigravity. The CLI itself requires no local Git, Python, or Node installation.
 
     ```bash
     # 1. Authenticate once via company SSO (OAuth 2.0 Loopback + PKCE -> OS Keychain)
@@ -23,13 +23,13 @@ Every **Tool** in Portward is backed by a standard, exportable bare Git reposito
     ```
 
     **What happens under the hood:**
-    1. `pw` walks the local project directory using a deterministic Git-parity ignore walker plus a **mandatory, non-overridable secret deny-list** (`.git/`, `.env*`, `*.pem`, `*.key`, `node_modules/`, `.venv/`).
-    2. Filtered files stream directly from disk as a compressed `tar.zst` archive over HTTPS—**never passing file contents through the LLM context window**.
-    3. The platform re-validates the archive in memory and streams it directly into `git fast-import` onto `refs/drafts/<draft-id>` (eliminating server-side Zip Slip / symlink extraction vulnerabilities and keeping leaked local `.git` history off the server).
+    1. `pw` walks the local project directory using a deterministic Git-parity ignore walker plus a mandatory, non-overridable secret deny-list (`.git/`, `.env*`, `*.pem`, `*.key`, `node_modules/`, `.venv/`).
+    2. Filtered files stream directly from disk as a compressed `tar.zst` archive over HTTPS. File contents never pass through the LLM context window.
+    3. The platform re-validates the archive in memory and streams it straight into `git fast-import` onto `refs/drafts/<draft-id>`. This avoids server-side Zip Slip and symlink extraction bugs and keeps leaked local `.git` history off the server.
   </Tab>
 
-  <Tab title="Track B: Platform-Hosted Git Remote (For Engineers)">
-    Software engineers and technical **Contributing makers** can clone and push using standard Git against the platform-hosted bare repository:
+  <Tab title="Track B: Platform-hosted Git remote (for engineers)">
+    Software engineers and technical Contributing makers can clone and push using standard Git against the platform-hosted bare repository:
 
     ```bash
     # Clone an existing tool repository
@@ -42,15 +42,15 @@ Every **Tool** in Portward is backed by a standard, exportable bare Git reposito
     git push origin draft/semicolon-delimiter
     ```
 
-    - Direct pushes to `main` are **hard-rejected** for everyone, including owners and admins.
-    - `main` advances only when an authorized human clicks **Release** (`Vrijgeven`) in the platform UI after a green **Gate** (and one-time IT approval if `tool.toml` expands scope).
-    - External two-way GitHub / GitLab repository sync is scheduled after V1 so teams can adopt V1 immediately without enterprise GitHub admin wiring.
+    - Direct pushes to `main` are rejected for everyone, including owners and admins.
+    - `main` advances only when an authorized human clicks Release (`Vrijgeven`) in the platform UI after a passing Gate (and one-time IT approval if `tool.toml` expands scope).
+    - External two-way GitHub and GitLab repository sync is scheduled after V1 so teams can adopt V1 immediately without enterprise GitHub admin wiring.
   </Tab>
 </Tabs>
 
 ---
 
-## Why Local `stdio` MCP Beats Remote HTTP MCP for Code Intake
+## Why local `stdio` MCP beats remote HTTP MCP for code intake
 
 ```mermaid
 flowchart LR
@@ -72,21 +72,21 @@ flowchart LR
     mcp -- "5. Preview URL + Release UI link" --> llm
 ```
 
-| Architectural Concern | Local `stdio` (`pw mcp`) | Remote Streamable HTTP MCP |
+| Architectural concern | Local `stdio` (`pw mcp`) | Remote Streamable HTTP MCP |
 | --- | --- | --- |
-| **Reading project files** | Reads directly from disk; zero file tokens sent to the LLM. | Impossible without the LLM reading every file into prompt context and serializing as JSON. |
-| **Secret-leak risk to model provider** | Mandatory deny-list excludes `.env*` and keys *before* reading. | High risk of the agent opening `.env` into the LLM transcript during upload packaging. |
-| **Binary assets (fonts, sample `.xlsx`/`.csv`)** | Native binary streaming inside `tar.zst`. | Base64 bloat and context-window exhaustion. |
-| **Credential storage** | Single `pw login` short-lived token in **macOS Keychain / Windows Credential Manager / Linux Secret Service**—zero plaintext tokens in `.mcp.json`. | Separate OAuth handshake per client; best reserved for **cloud-only read/connector gateways** (reading **Suggestions**, querying ERP MCP Gateway). |
+| **Reading project files** | Reads directly from disk; no file tokens are sent to the LLM. | Requires the LLM to read every file into prompt context and serialize it as JSON. |
+| **Secret-leak risk to model provider** | Mandatory deny-list excludes `.env*` and keys *before* reading. | High risk of the agent opening `.env` into the LLM transcript while packaging an upload. |
+| **Binary assets (fonts, sample `.xlsx`/`.csv`)** | Native binary streaming inside `tar.zst`. | Base64 encoding inflates file size and fills the context window. |
+| **Credential storage** | Single `pw login` short-lived token in macOS Keychain, Windows Credential Manager, or Linux Secret Service, leaving no plaintext tokens in `.mcp.json`. | Separate OAuth handshake per client; better suited to cloud-only read and connector gateways (reading Suggestions or querying an ERP MCP Gateway). |
 
 ---
 
-## Three Compact MCP Tools Exposed by `pw mcp`
+## Three compact MCP tools exposed by `pw mcp`
 
-1. **`check_submission_files`** — Dry-run pre-flight showing which files will be included, total archive size, excluded `.env` / cache paths, and local `tool.toml` validation.
-2. **`submit_draft`** — Uploads the filtered archive, streams **Gate** stages via MCP `notifications/progress` within a bounded ~45-second window (safely under Codex and IDE 60s tool timeouts), and returns typed findings + the sample **Draft version** preview URL + the human **Release** link.
-3. **`get_draft_status`** — Polls or resumes status and retrieves plain-language **Gate** diagnostics or open colleague **Suggestions** to pull onto a draft branch.
+1. `check_submission_files`: Runs a dry-run pre-flight showing which files will be included, total archive size, excluded `.env` and cache paths, and local `tool.toml` validation.
+2. `submit_draft`: Uploads the filtered archive, streams Gate stages via MCP `notifications/progress` within a bounded ~45-second window (safely under Codex and IDE 60s tool timeouts), and returns typed findings, the sample Draft version preview URL, and the human Release link.
+3. `get_draft_status`: Polls or resumes status and retrieves plain-language Gate diagnostics or open colleague Suggestions to pull onto a draft branch.
 
 <Tip>
-  **Zero-`.env` local development (`pw dev`):** Running `pw dev` wraps the maker's local dev server (`localhost:3000` or `localhost:8501`) with a local reverse proxy that emulates `X-Platform-Identity` role switching (*IT Admin*, *Maker*, *Colleague*) and tunnels approved read-only connector calls through the user's SSO session—so real API keys never sit on a laptop.
+  **No-`.env` local development (`pw dev`):** Running `pw dev` wraps the maker's local dev server (`localhost:3000` or `localhost:8501`) with a local reverse proxy that emulates `X-Platform-Identity` role switching (*IT Admin*, *Maker*, *Colleague*) and tunnels approved read-only connector calls through the user's SSO session, so real API keys never sit on a laptop.
 </Tip>

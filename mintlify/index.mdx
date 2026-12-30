@@ -5,34 +5,34 @@ description: "An EU-sovereign, turnkey internal tool hub where IT keeps governan
 icon: "compass"
 ---
 
-<Frame caption="The Portward workplace hub (Cobalt Spine design system) — governed internal tools behind company SSO with zero viewer-seat tax.">
+<Frame caption="The Portward workplace hub (Cobalt Spine design system): governed internal tools behind company SSO with no viewer-seat tax.">
   <img src="/images/tool-catalog.png" alt="Portward Tool Catalog behind company SSO" />
 </Frame>
 
-## From Shadow Software to Governed Enablement
+## From shadow software to governed tools
 
 With modern AI coding agents (Claude Code, Cursor, Codex, Antigravity), a domain expert in finance, operations, quality labs, legal, or HR can build a working internal web tool in an afternoon.
 
-**Building is no longer the bottleneck. Everything after the first working code is:**
+Building the first working version is no longer the hard part. Everything after it is:
 
 <CardGroup cols={2}>
-  <Card title="The Shadow Software Trap" icon="triangle-exclamation">
-    Colleagues cannot reach `localhost` or install Python, Node, and Git. Builders deploy to personal cloud accounts without company SSO and paste live API keys into `.env` files—creating invisible NIS2 and EU AI Act exposure.
+  <Card title="The shadow software trap" icon="triangle-exclamation">
+    Colleagues cannot reach `localhost` or install Python, Node, and Git. Builders end up putting tools on personal cloud accounts without company SSO and pasting live API keys into `.env` files, which creates invisible NIS2 and EU AI Act exposure.
   </Card>
-  <Card title="The Turnkey EU Hub" icon="shield-halved">
-    Portward sits between **any coding agent** and the rest of the company: scanning every submission in the **Gate**, isolating **Draft versions** on sample data, enforcing human **Release**, and running tools behind company SSO and a **secretless credential proxy**.
+  <Card title="The turnkey EU hub" icon="shield-halved">
+    Portward sits between any coding agent and the rest of the company. It scans every submission in the Gate, isolates Draft versions on sample data, requires a human Release, and runs tools behind company SSO and a secretless credential proxy.
   </Card>
 </CardGroup>
 
 <Note>
-  **Built for European SMB+ and mid-market companies (25–500 FTE) without a dedicated platform team.** Companies connect Microsoft Entra ID, Google Workspace, or Okta and get batteries-included hosting, security scanning, ownership continuity, and an exportable **Tool register**—without wiring up six infrastructure slots or paying a \$2,000+/month SSO tax.
+  Built for European SMB+ and mid-market companies (25 to 500 FTE) without a dedicated platform team. Connect Microsoft Entra ID, Google Workspace, or Okta to get hosting, security scanning, ownership continuity, and an exportable Tool register, without wiring up six infrastructure slots or paying a \$2,000+/month SSO tax.
 </Note>
 
 ---
 
-## Where Portward Sits
+## Where Portward sits
 
-Portward is **not** another proprietary AI app builder or low-code walled garden. Makers keep their favorite coding agent and produce standard, exportable Git repositories.
+Makers keep their own coding agent and produce standard, exportable Git repositories. Portward does not lock teams into a proprietary AI app builder or low-code environment.
 
 ```mermaid
 flowchart LR
@@ -65,45 +65,45 @@ flowchart LR
 
 ---
 
-## Four Core Pillars
+## Four core pillars
 
 <CardGroup cols={2}>
-  <Card title="1. Agent-Neutral, Real Git Code" icon="code-branch" href="/makers/intake-cli-mcp-git">
-    Every tool lives in a standard Git repository with a protected `main` branch. Non-developers submit via a single-binary CLI or local `stdio` MCP without installing Git; engineers push directly to `draft/*` branches.
+  <Card title="1. Agent-neutral, real Git code" icon="code-branch" href="/makers/intake-cli-mcp-git">
+    Every tool lives in a standard Git repository with a protected `main` branch. Non-developers submit through a single-binary CLI or local `stdio` MCP without installing Git, while engineers push directly to `draft/*` branches.
   </Card>
-  <Card title="2. Two-Step Governance Without Bottlenecks" icon="clipboard-check" href="/tour/draft-review-and-release">
-    IT approves new risk boundaries **once** (brand-new tool, new external domain/connector, or persistent `/data`). Everyday code updates pass the automated **Gate** and **Release** via the **Tool owner**. An agent **never** releases.
+  <Card title="2. Two-step governance without bottlenecks" icon="clipboard-check" href="/tour/draft-review-and-release">
+    IT approves new risk boundaries once: a new tool, a new external domain or connector, or persistent `/data` storage. Everyday code updates pass the automated Gate and are released by the Tool owner. An agent never releases.
   </Card>
-  <Card title="3. Secretless Proxy & EU Legal Sovereignty" icon="lock" href="/architecture/secretless-proxy-and-storage">
-    Tools run in isolated scale-to-zero microVMs on EU-sovereign infrastructure (outside the US CLOUD Act) with default-deny outbound internet, just-in-time credential injection, and pre-Release `/data` snapshots.
+  <Card title="3. Secretless proxy and EU legal sovereignty" icon="lock" href="/architecture/secretless-proxy-and-storage">
+    Tools run in isolated scale-to-zero microVMs on EU-sovereign infrastructure outside the US CLOUD Act. Outbound internet is blocked by default, credentials are injected just in time, and `/data` is snapshotted before every Release.
   </Card>
-  <Card title="4. Workplace Continuity, No Viewer Tax" icon="users" href="/tour/tool-page-and-collaboration">
-    SSO and unlimited internal **Users** are always included. Colleagues submit plain-language **Suggestions** that flow back onto draft branches, while **Signals** catch SCIM-offboarded owners before tools silently rot.
+  <Card title="4. Continuity without viewer-seat tax" icon="users" href="/tour/tool-page-and-collaboration">
+    SSO and unlimited internal Users are always included. Colleagues submit plain-language Suggestions that flow back onto draft branches, and Signals catch SCIM-offboarded owners before tools silently break.
   </Card>
 </CardGroup>
 
 ---
 
-## Designed for Three Workplace Roles
+## Three workplace roles
 
 | Role | Who they are | What Portward gives them |
 | --- | --- | --- |
-| **IT & Security Admin** | IT Manager, CISO, or Ops/Security lead in a 25–500 FTE company | Authoritative **Tool register** (CSV/PDF export for NIS2 & EU AI Act), default-deny network & secretless proxy control, one-time scope approvals, immutable audit log, and an instant **Disable** kill-switch. |
-| **Maker & Contributing Maker** | Domain expert (finance, lab, ops, HR, legal) or developer using an AI coding agent | One-command submission from Claude Code, Cursor, Codex, Antigravity, or Git; plain-language **Gate** diagnostics with copyable fix prompts; isolated sample-data previews; and deliberate one-click **Release**. |
-| **User (Colleague)** | Any employee in the company | One central **Tool catalog** behind normal company SSO login—zero local Python/Node/Git setup—plus built-in **Suggestions** and problem reporting right around each running tool. |
+| **IT & Security Admin** | IT Manager, CISO, or Ops/Security lead in a 25-500 FTE company | An up-to-date Tool register (CSV/PDF export for NIS2 and EU AI Act), default-deny network and secretless proxy control, one-time scope approvals, an immutable audit log, and an instant Disable kill-switch. |
+| **Maker & Contributing maker** | Domain expert (finance, lab, ops, HR, legal) or developer using an AI coding agent | One-command submission from Claude Code, Cursor, Codex, Antigravity, or Git; plain-language Gate diagnostics with copyable fix prompts; isolated sample-data previews; and deliberate one-click Release. |
+| **User (Colleague)** | Any employee in the company | One central Tool catalog behind normal company SSO login (with no local Python, Node, or Git setup), plus built-in Suggestions and problem reporting right beside each running tool. |
 
 ---
 
-## Explore the Product Book
+## Explore the product book
 
 <CardGroup cols={3}>
-  <Card title="Visual Product Tour" icon="desktop" href="/how-it-works">
+  <Card title="Visual product tour" icon="desktop" href="/how-it-works">
     Walk through the lifecycle and inspect all 5 screens of the clickable V1 prototype.
   </Card>
-  <Card title="Governance & Architecture" icon="server" href="/architecture/overview">
-    Deep dive into the 4 trust zones, the offline Gate stack, secretless proxy, and EU regulations.
+  <Card title="Governance and architecture" icon="server" href="/architecture/overview">
+    Read about the four trust zones, the offline Gate stack, the secretless proxy, and EU regulations.
   </Card>
-  <Card title="Maker Flow & Blueprint" icon="terminal" href="/makers/intake-cli-mcp-git">
-    Inspect the CLI/MCP intake protocol, `tool.toml` manifest, canonical glossary, and ADRs.
+  <Card title="Maker flow and blueprint" icon="terminal" href="/makers/intake-cli-mcp-git">
+    See the CLI/MCP intake protocol, `tool.toml` manifest, canonical glossary, and ADRs.
   </Card>
 </CardGroup>

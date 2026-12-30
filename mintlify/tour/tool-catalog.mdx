@@ -5,45 +5,45 @@ description: "A single company-wide front door where colleagues discover approve
 icon: "grid-2"
 ---
 
-The **Tool catalog** (`Tooloverzicht`) is the shared workplace front door for every consciously released internal **Tool**. Work-in-progress experiments and **Draft versions** never appear here automatically.
+The Tool catalog (`Tooloverzicht`) is the shared workplace front door for every released internal Tool. Work-in-progress experiments and Draft versions never appear here automatically.
 
-<Frame caption="Tool catalog view — colleagues browse department-tagged internal tools, see named Tool owners, and open or request access behind company SSO.">
+<Frame caption="Tool catalog view: colleagues browse department-tagged internal tools, see named Tool owners, and open or request access behind company SSO.">
   <img src="/images/tool-catalog.png" alt="Tool Catalog in Portward" />
 </Frame>
 
-## Preventing Both Shadow IT and Tool Graveyards
+## Avoiding shadow IT and tool graveyards
 
 Internal tool initiatives usually fail in one of two ways: either nobody knows which tools exist across departments, or a shared bookmark page turns into a graveyard of broken prototypes and duplicate experiments.
 
-Portward solves both through four catalog design rules:
+Portward prevents both with four catalog rules:
 
 <CardGroup cols={2}>
-  <Card title="Conscious Release Only" icon="check-double">
-    Unfinished experiments and failing drafts stay private to their **Maker**. A tool enters the **Tool catalog** only after passing the **Gate** and receiving a deliberate human **Release**.
+  <Card title="Conscious Release only" icon="check-double">
+    Unfinished experiments and failing drafts stay private to their Maker. A tool enters the Tool catalog only after passing the Gate and receiving a deliberate human Release.
   </Card>
-  <Card title="Discoverable by Default, Private When Needed" icon="eye">
-    Released tools default to **discoverable**: colleagues outside the allowed group can see the tool's purpose and **Tool owner** and click **Request access**, without being able to run it or view its data. Sensitive HR, legal, or M&A tools can toggle **Hidden**.
+  <Card title="Discoverable by default, private when needed" icon="eye">
+    Released tools are discoverable by default. Colleagues outside the allowed group can see the tool's purpose and Tool owner and click **Request access**, without being able to run it or view its data. Sensitive HR, legal, or M&A tools can be set to **Hidden**.
   </Card>
-  <Card title="Named Human Continuity" icon="user-shield">
-    Every catalog tile shows its accountable **Tool owner** (`Toolverantwoordelijke`) and backup owner—never just an anonymous Git repo or service account.
+  <Card title="Named human continuity" icon="user-shield">
+    Every catalog tile shows its accountable Tool owner (`Toolverantwoordelijke`) and backup owner instead of an anonymous Git repo or service account.
   </Card>
-  <Card title="Zero Viewer-Seat Tax" icon="users">
-    Company SSO and unlimited internal **Users** are included on every workspace tier. Sharing a utility used twice a month by 45 colleagues adds €0 in per-seat licensing.
+  <Card title="No viewer-seat tax" icon="users">
+    Company SSO and unlimited internal Users are included on every workspace tier. Sharing a utility used twice a month by 45 colleagues adds €0 in per-seat licensing.
   </Card>
 </CardGroup>
 
 ---
 
-## Hybrid SSO + Per-Tool Permissions (`Toolrechten`)
+## Hybrid SSO and per-tool permissions (`Toolrechten`)
 
-Authentication and directory groups come from the company's identity provider (Microsoft Entra ID, Google Workspace, or Okta via OIDC/SAML and SCIM). Authorization is mapped per **Tool** without requiring a rebuild or redeploy:
+Authentication and directory groups come from the company's identity provider (Microsoft Entra ID, Google Workspace, or Okta via OIDC/SAML and SCIM). Authorization is mapped per Tool without requiring a rebuild or redeploy:
 
 | Permission / Role | Who assigns it | What the person or IdP group can do |
 | --- | --- | --- |
-| **User (`use`)** | **Tool owner** or IT Admin | Launch the released **Tool** behind Edge SSO, view its purpose/owner, report problems, and submit **Suggestions**. |
-| **Contributing maker (`contribute`)** | **Tool owner** or IT Admin | Clone or pull the tool's Git repo, submit **Draft versions** on `draft/*` branches, pull colleague **Suggestions** via MCP, and (when opted in per tool) click **Release** for everyday updates. |
-| **Tool owner (`Toolverantwoordelijke`)** | Set at first Release / **Handover** | Accountable for continuity, access requests, **Signals**, backup owner assignment, soft **Archive**,rollback, and everyday **Release**. |
-| **IT / Platform Admin** | IdP admin group / **Company setup** | Approve new risk boundaries (new tool, new external domain/connector, persistent `/data`), export the **Tool register**, inspect the **Audit log**, and trigger the **Disable** kill-switch. |
+| **User (`use`)** | Tool owner or IT Admin | Launch the released Tool behind Edge SSO, view its purpose and owner, report problems, and submit Suggestions. |
+| **Contributing maker (`contribute`)** | Tool owner or IT Admin | Clone or pull the tool's Git repo, submit Draft versions on `draft/*` branches, pull colleague Suggestions via MCP, and (when opted in per tool) click Release for everyday updates. |
+| **Tool owner (`Toolverantwoordelijke`)** | Set at first Release or Handover | Accountable for continuity, access requests, Signals, backup owner assignment, soft Archive, rollback, and everyday Release. |
+| **IT / Platform Admin** | IdP admin group / Company setup | Approve new risk boundaries (new tool, new external domain or connector, persistent `/data`), export the Tool register, inspect the Audit log, and trigger the Disable kill-switch. |
 
 <Tip>
   **Identity without auth boilerplate:** Before waking a tool's microVM, the Identity-Aware Edge Proxy verifies the user's SSO session and tool group access, then injects a short-lived signed `X-Platform-Identity` header. Makers read the logged-in colleague in two lines of code and never ask an AI agent to write custom login screens or session cookies.

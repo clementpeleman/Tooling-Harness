@@ -7,23 +7,23 @@ icon: "clipboard-list"
 
 For European IT and security leaders, the hardest question during a board review or regulatory audit is simple: **"Which AI-built tools are running inside our company right now, who owns them, and what company data or external models do they touch?"**
 
-Portward answers that automatically through the **Tool register** (`Toolregister`) and immutable **Audit log**.
+Portward answers that automatically through the Tool register (`Toolregister`) and immutable Audit log.
 
-## Authoritative Inventory & Audit Trail
+## Inventory and audit trail
 
 <Tabs>
-  <Tab title="Exportable Tool Register (CSV / PDF)">
-    Every released, archived, or disabled **Tool** is recorded automatically—with zero manual spreadsheet upkeep.
+  <Tab title="Exportable Tool register (CSV / PDF)">
+    Every released, archived, or disabled Tool is recorded automatically without maintaining a spreadsheet by hand.
 
-    <Frame caption="Tool register view — live filterable inventory of every internal tool with owner + backup, egress/connector scope, persistent /data status, personal-data/AI labels, Gate status, and one-click CSV export.">
+    <Frame caption="Tool register view: live filterable inventory of every internal tool with owner and backup, egress/connector scope, persistent /data status, personal-data/AI labels, Gate status, and one-click CSV export.">
       <img src="/images/tool-register.png" alt="Exportable Tool Register in Portward" />
     </Frame>
   </Tab>
 
-  <Tab title="Immutable Audit Log">
-    Every **Release**, rollback, one-time IT risk approval, access request, SCIM owner deactivation, **Handover**, soft **Archive**, and **Disable** kill-switch action is logged with structured metadata.
+  <Tab title="Immutable Audit log">
+    Every Release, rollback, one-time IT risk approval, access request, SCIM owner deactivation, Handover, soft Archive, and Disable kill-switch action is logged with structured metadata.
 
-    <Frame caption="Audit log view — filterable event timeline with JSON payload inspection for releases, IT scope approvals, SCIM offboarding, and kill-switch actions.">
+    <Frame caption="Audit log view: filterable event timeline with JSON payload inspection for releases, IT scope approvals, SCIM offboarding, and kill-switch actions.">
       <img src="/images/audit-log.png" alt="Immutable Audit Log in Portward" />
     </Frame>
   </Tab>
@@ -31,42 +31,46 @@ Portward answers that automatically through the **Tool register** (`Toolregister
 
 ---
 
-## What the Tool Register Records Automatically
+## What the Tool register records automatically
 
-| Field | Source | Why IT & Compliance Need It |
+| Field | Source | Why IT and compliance need it |
 | --- | --- | --- |
-| **Tool name, purpose & version** | `tool.toml` + Git release tag | Human-readable business purpose and exact running commit SHA. |
-| **Tool owner & backup owner** | Platform RBAC + SCIM directory | Immediate human accountability and offboarding continuity. |
-| **Allowed User & Contributor groups** | SSO/SCIM group mapping | Quarterly access reviews without inspecting app code. |
-| **External domains, connectors & LLMs** | `tool.toml` + Secretless Proxy policy | Proves default-deny egress and shows every third-party API or AI model used. |
+| **Tool name, purpose, and version** | `tool.toml` + Git release tag | Human-readable business purpose and exact running commit SHA. |
+| **Tool owner and backup owner** | Platform RBAC + SCIM directory | Immediate human accountability and offboarding continuity. |
+| **Allowed User and Contributor groups** | SSO/SCIM group mapping | Quarterly access reviews without inspecting app code. |
+| **External domains, connectors, and LLMs** | `tool.toml` + Secretless Proxy policy | Proves default-deny egress and shows every third-party API or AI model used. |
 | **Persistent `/data` storage** | `storage` flag + snapshot tracker | Identifies where stateful records live vs. stateless utilities. |
-| **Personal-data / AI classification label** | Set during IT approval / Release | Flags GDPR personal-data processing and EU AI Act risk categories. |
-| **Latest Gate status & SBOM lockfile** | Offline **Gate** (`uv.lock` / `package-lock.json`) | Dependency lineage and vulnerability posture across all active tools. |
+| **Personal-data / AI classification label** | Set during IT approval or Release | Flags GDPR personal-data processing and EU AI Act risk categories. |
+| **Latest Gate status and SBOM lockfile** | Offline Gate (`uv.lock` / `package-lock.json`) | Dependency lineage and vulnerability posture across all active tools. |
 
 ---
 
-## Mapped to 2026–2028 European Regulations
+## Mapped to 2026-2028 European regulations
 
-European digital regulations are active board-level enforcement regimes. Portward translates four regulatory frameworks directly into built-in platform controls:
+Portward maps four European regulations directly to built-in platform controls:
 
 <AccordionGroup>
-  <Accordion title="NIS2 — Belgium (CCB / CyFun) & Netherlands (Cyberbeveiligingswet / Cbw)" icon="shield-halved">
-    - **Regulatory reality:** Belgium's NIS2 law and CCB **CyFun** framework enforce supply-chain scrutiny (Art. 30) ahead of April 2027 certification deadlines; the Dutch **Cyberbeveiligingswet (Cbw)** took effect in August 2026 with direct inspection of running controls (up to €10M / 2% turnover fines and personal director liability).
-    - **How Portward helps:** Replaces unmanaged employee shadow deployments with demonstrable technical enforcement—Edge SSO, automatic SCIM offboarding, default-deny egress, immutable audit logs, and an instant **Disable** kill-switch.
+  <Accordion title="NIS2: Belgium (CCB / CyFun) and Netherlands (Cyberbeveiligingswet / Cbw)" icon="shield-halved">
+    Belgium's NIS2 law and the CCB CyFun framework enforce supply-chain scrutiny (Art. 30) ahead of April 2027 certification deadlines. The Dutch Cyberbeveiligingswet (Cbw) took effect in August 2026 with direct inspection of running controls, fines up to €10M or 2% of turnover, and personal director liability.
+
+    Portward replaces unmanaged employee shadow deployments with demonstrable technical controls: Edge SSO, automatic SCIM offboarding, default-deny egress, immutable audit logs, and an instant Disable kill-switch.
   </Accordion>
 
   <Accordion title="EU AI Act (Post-Digital Omnibus, Regulation 2026/1744)" icon="scale-balanced">
-    - **Regulatory reality:** Transparency obligations (Art. 50) are live since August/December 2026, and High-Risk Annex III deployer duties (HR, recruitment, credit/scoring workflows) take effect on **2 December 2027** (fines up to €15M–€35M or 3%–7%).
-    - **How Portward helps:** Gives organizations a live **Tool register** with AI/personal-data risk labeling, model-routing lineage via the secretless proxy, human-in-the-loop **Release** governance, and 6+ month audit log retention (Art. 26 deployer obligations).
+    Transparency obligations (Art. 50) have been active since August/December 2026, and High-Risk Annex III deployer duties (HR, recruitment, credit/scoring workflows) take effect on 2 December 2027, with fines up to €15M to €35M or 3% to 7% of turnover.
+
+    Portward provides a live Tool register with AI and personal-data risk labeling, model-routing lineage through the secretless proxy, human-in-the-loop Release governance, and 6+ month audit log retention (Art. 26 deployer obligations).
   </Accordion>
 
   <Accordion title="EU Product Liability Directive (Directive 2024/2853)" icon="gavel">
-    - **Regulatory reality:** Applicable since **9 December 2026** to software, SaaS, and AI systems, introducing no-fault liability toward natural persons (including employees) where missing security updates within a provider's control count as a product defect (Art. 11(2)).
-    - **How Portward helps:** Runs employee tools on **centrally patched, platform-managed Python and Node base images** with locked SBOMs, automated OSV vulnerability Signals, and pre-Release rollback snapshots—keeping a clean technical and contractual boundary between the patched platform runtime and customer-authored tool logic.
+    Applicable since 9 December 2026 to software, SaaS, and AI systems, this directive introduces no-fault liability toward natural persons (including employees) where missing security updates within a provider's control count as a product defect (Art. 11(2)).
+
+    Portward runs employee tools on centrally patched, platform-managed Python and Node base images with locked SBOMs, automated OSV vulnerability Signals, and pre-Release rollback snapshots. That keeps a clean technical and contractual boundary between the patched platform runtime and customer-authored tool logic.
   </Accordion>
 
-  <Accordion title="GDPR & Non-US CLOUD Act Sovereignty" icon="earth-europe">
-    - **Regulatory reality:** Sending HR, customer, or financial records through personal cloud accounts or US-jurisdiction runtimes creates unvetted sub-processor exposure.
-    - **How Portward helps:** Processes runtime compute, `/data` volumes, Git repositories, secrets, and audit logs on EU-sovereign infrastructure, while ensuring **Draft versions** run exclusively on sample data.
+  <Accordion title="GDPR and non-US CLOUD Act sovereignty" icon="earth-europe">
+    Sending HR, customer, or financial records through personal cloud accounts or US-jurisdiction runtimes creates unvetted sub-processor exposure.
+
+    Portward processes runtime compute, `/data` volumes, Git repositories, secrets, and audit logs on EU-sovereign infrastructure. Draft versions run only on sample data.
   </Accordion>
 </AccordionGroup>

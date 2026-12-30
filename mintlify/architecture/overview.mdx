@@ -1,15 +1,15 @@
 ---
 title: "Four Trust Zones & EU Sovereignty"
 sidebarTitle: "Trust Zones & Sovereignty"
-description: "Why all security, identity, and credential boundaries live outside AI-generated application code—on legally EU-sovereign infrastructure."
+description: "Why all security, identity, and credential boundaries live outside AI-generated application code on legally EU-sovereign infrastructure."
 icon: "server"
 ---
 
-Research across 5,600+ AI-generated apps and multi-round LLM refinement studies shows a consistent pattern: **AI-generated application code becomes less secure across iterations, leaking secrets at more than 2x the rate of hand-written commits.**
+Research across 5,600+ AI-generated apps and multi-round LLM refinement studies shows a consistent pattern: AI-generated application code gets less secure across iterations and leaks secrets at more than 2x the rate of hand-written commits.
 
-Portward is designed around one architectural rule: **authentication, authorization, network egress, and secret handling are never trusted to AI-written app code.** They are enforced outside the application across four separated trust zones.
+Portward follows one rule: authentication, authorization, network egress, and secret handling never live inside AI-written app code. The platform enforces them outside the application across four separated trust zones.
 
-## Four Separated Trust Zones
+## Four separated trust zones
 
 ```mermaid
 flowchart TB
@@ -51,33 +51,33 @@ flowchart TB
 
 ---
 
-## Three Layers of Rules & Enforcement
+## Three layers of rules and enforcement
 
-Agent instructions help **Makers** succeed faster, but anything security-critical is enforced mechanically in the bottom layer:
+Agent instructions help Makers get to a working draft faster, but anything security-critical is enforced mechanically in the bottom layer:
 
 | Layer | Mechanism | Nature |
 | --- | --- | --- |
-| **1. Light Guidance** | Starter templates and a concise, hand-written `AGENTS.md` (under 200 lines) | Advisory — helps coding agents follow platform idioms on the first try |
-| **2. Repeatable Procedures** | Agent Skills (`SKILL.md`), `pw mcp` local pre-flight check, and `pw dev` local identity/connector proxy | Advisory & ergonomic — keeps `.env` files off laptops during development |
-| **3. Hard Enforcement** | Offline **Gate** (inline suppressions disabled), submit-only agent tokens, human **Release** & IT-scope RBAC, Edge SSO proxy, default-deny egress, and secretless credential proxy | **Non-bypassable security boundary** |
+| **1. Light guidance** | Starter templates and a concise, hand-written `AGENTS.md` (under 200 lines) | Advisory: helps coding agents follow platform conventions on the first try |
+| **2. Repeatable procedures** | Agent Skills (`SKILL.md`), `pw mcp` local pre-flight check, and `pw dev` local identity/connector proxy | Advisory and ergonomic: keeps `.env` files off laptops during development |
+| **3. Hard enforcement** | Offline Gate (inline suppressions disabled), submit-only agent tokens, human Release and IT-scope RBAC, Edge SSO proxy, default-deny egress, and secretless credential proxy | Non-bypassable security boundary |
 
 ---
 
-## True EU Legal Sovereignty (Beyond "EU Region")
+## EU legal sovereignty, beyond an "EU region"
 
-European IT leaders and CISOs increasingly distinguish between **data residency** (where servers sit) and **legal sovereignty** (which jurisdiction can compel access):
+European IT leaders and CISOs distinguish between data residency (where servers sit) and legal sovereignty (which jurisdiction can compel access):
 
 <CardGroup cols={2}>
   <Card title="Outside the US CLOUD Act" icon="earth-europe">
-    US-headquartered clouds remain subject to US CLOUD Act orders even when workloads run in Frankfurt or Dublin. Portward V1 runs on **EU-sovereign infrastructure** (Hetzner, OVHcloud, or Scaleway with Kata/Firecracker microVMs, plus an EU BYOC path).
+    US-headquartered clouds remain subject to US CLOUD Act orders even when workloads run in Frankfurt or Dublin. Portward V1 runs on EU-sovereign infrastructure (Hetzner, OVHcloud, or Scaleway with Kata/Firecracker microVMs, plus an EU BYOC path).
   </Card>
-  <Card title="Full-Stack Residency (Including Logs & Backups)" icon="database">
-    Observability logs, `/data` Litestream/snapshot backups, bare Git repositories, and encrypted connector vaults all stay strictly inside EU-sovereign storage—closing the telemetry leak common in hybrid SaaS setups.
+  <Card title="Full-stack residency (including logs and backups)" icon="database">
+    Observability logs, `/data` Litestream and snapshot backups, bare Git repositories, and encrypted connector vaults all stay inside EU-sovereign storage. That avoids the telemetry leaks common in hybrid SaaS setups.
   </Card>
-  <Card title="No SSO Margin Cliff" icon="key">
-    Instead of reselling \$250/month per-tenant US auth brokers, Portward runs a **self-hosted open-source SSO/SCIM layer** (Ory Polis or Casdoor) on EU infrastructure—making SAML/OIDC SSO standard on €299–€499/mo SMB+ plans.
+  <Card title="No SSO margin cliff" icon="key">
+    Instead of reselling \$250/month per-tenant US auth brokers, Portward runs a self-hosted open-source SSO/SCIM layer (Ory Polis or Casdoor) on EU infrastructure. That keeps SAML/OIDC SSO standard on €299-€499/mo SMB+ plans.
   </Card>
-  <Card title="Managed, Centrally Patched Runtimes" icon="cubes">
-    V1 runs Python (`uv`, Streamlit, FastAPI) and Node/TypeScript on platform-managed, centrally patched base images—directly addressing EU Product Liability Directive (`2024/2853`) security-update duties.
+  <Card title="Managed, centrally patched runtimes" icon="cubes">
+    V1 runs Python (`uv`, Streamlit, FastAPI) and Node/TypeScript on platform-managed, centrally patched base images. This covers the security-update duties in the EU Product Liability Directive (`2024/2853`).
   </Card>
 </CardGroup>

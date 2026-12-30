@@ -5,9 +5,9 @@ description: "Inside the ephemeral, network-restricted Gate worker: commercial-s
 icon: "shield-check"
 ---
 
-Every submitted **Draft version** (`Conceptversie`) runs through the **Gate** (`Controlepoort`) inside an ephemeral, **100% network-restricted** worker container (`--network=none`). All findings normalize into a unified SARIF-compatible schema and render in plain language with copyable agent fix prompts.
+Every submitted Draft version (`Conceptversie`) runs through the Gate (`Controlepoort`) inside an ephemeral, network-isolated worker container (`--network=none`). The Gate normalizes all findings into a SARIF-compatible schema and renders them in plain language with copyable agent fix prompts.
 
-## V1 Gate Pipeline
+## V1 Gate stages
 
 ```mermaid
 flowchart LR
@@ -18,43 +18,43 @@ flowchart LR
     s4 --> out["Gate Verdict + Plain-Language Fix Prompts"]
 ```
 
-| Stage | Engine & License | Offline Execution | Blocking vs. Advisory Policy |
+| Stage | Engine and license | Offline execution | Blocking vs. advisory policy |
 | --- | --- | --- | --- |
-| **1. Secret Scanning** | **Gitleaks CLI** (`MIT`) | 100% local regex + entropy | **Block** on any credential, private key, or token finding. |
-| **2. Dependency Vulnerabilities** | **OSV-Scanner v2** (`Apache-2.0`, pre-fetched PyPI & npm offline DB) | `--offline` against mounted platform DB | **Block** on `Critical` / `High` CVEs **with an available fix** in production dependencies and all `MAL-*` malware packages (*slopsquatting* defense). **Warn** on unfixed or dev-only advisories. |
-| **3. Static Security & Scope Diff** | **Ruff** (`MIT`, curated `flake8-bandit` `S` rules) + **Opengrep** (`LGPL-2.1` binary subprocess with **first-party** YAML rules) + **`tool.toml` diff** | 100% local AST & manifest inspection | **Block** on high-confidence RCE, command/SQL injection, disabled TLS verification, syntax crashes, or undeclared network/storage usage. **Flag IT approval** when `tool.toml` adds a new connector/domain or `storage = true`. |
-| **4. Container Smoke Check** | External HTTP probe + headless **Streamlit `AppTest`** | Egress-blocked container bridge | **Block** if the app fails to bind `0.0.0.0:$PORT`, crashes on startup, returns HTTP `5xx`, or throws an unhandled exception when executing top-level script logic. |
+| **1. Secret scanning** | Gitleaks CLI (`MIT`) | 100% local regex + entropy | **Block** on any credential, private key, or token finding. |
+| **2. Dependency vulnerabilities** | OSV-Scanner v2 (`Apache-2.0`, pre-fetched PyPI and npm offline DB) | `--offline` against mounted platform DB | **Block** on `Critical` / `High` CVEs with an available fix in production dependencies and all `MAL-*` malware packages (*slopsquatting* defense). **Warn** on unfixed or dev-only advisories. |
+| **3. Static security and scope diff** | Ruff (`MIT`, curated `flake8-bandit` `S` rules) + Opengrep (`LGPL-2.1` binary subprocess with first-party YAML rules) + `tool.toml` diff | 100% local AST and manifest inspection | **Block** on high-confidence RCE, command/SQL injection, disabled TLS verification, syntax crashes, or undeclared network/storage usage. **Flag IT approval** when `tool.toml` adds a new connector/domain or `storage = true`. |
+| **4. Container smoke check** | External HTTP probe + headless Streamlit `AppTest` | Egress-blocked container bridge | **Block** if the app fails to bind `0.0.0.0:$PORT`, crashes on startup, returns HTTP `5xx`, or throws an unhandled exception when executing top-level script logic. |
 
 ---
 
-## Non-Obvious Design Choices
+## Non-obvious design choices
 
 <AccordionGroup>
   <Accordion title="Hardening against AI agent inline-suppression bypasses" icon="ban">
-    When an AI coding agent is asked to fix a failing linter or secret scan, a common shortcut is inserting `#gitleaks:allow`, `# noqa: S602`, `// nosem`, or modifying `pyproject.toml` / `.gitleaksignore` to silence the scanner rather than fixing the vulnerability.
+    When an AI coding agent is asked to fix a failing linter or secret scan, a common shortcut is inserting `#gitleaks:allow`, `# noqa: S602`, `// nosem`, or editing `pyproject.toml` or `.gitleaksignore` to silence the scanner instead of fixing the vulnerability.
 
-    The **Gate** strips repo-local scanner configs and runs every scanner with suppression flags disabled:
+    The Gate strips repo-local scanner configs and runs every scanner with suppression flags disabled:
     - **Gitleaks:** `--ignore-gitleaks-allow` with platform-owned `--config`
     - **Ruff:** `--isolated --ignore-noqa` with platform-owned rule selection
     - **Opengrep:** `--disable-nosem` with platform-owned first-party rulepacks
   </Accordion>
 
   <Accordion title="Why Streamlit /_stcore/health is not enough for smoke testing" icon="flask">
-    Streamlit's `/_stcore/health` endpoint returns `200 ok` as soon as the Tornado web server starts—**before `app.py` is ever executed**. An AI-built Streamlit tool with a broken import, missing column crash, or syntax error passes a naive HTTP health check and crashes on the first colleague's click.
+    Streamlit's `/_stcore/health` endpoint returns `200 ok` as soon as the Tornado web server starts, before `app.py` is ever executed. An AI-built Streamlit tool with a broken import, missing column crash, or syntax error passes a naive HTTP health check and crashes on the first colleague's click.
 
-    Stage 4 pairs the external HTTP probe with headless `streamlit.testing.v1.AppTest.from_file(...).run()`, executing the real Python entrypoint against sample data in sub-second time without needing a heavy Chromium/Playwright container.
+    Stage 4 pairs the external HTTP probe with headless `streamlit.testing.v1.AppTest.from_file(...).run()`. That executes the real Python entrypoint against sample data in under a second without needing a heavy Chromium/Playwright container.
   </Accordion>
 
-  <Accordion title="Avoiding commercial SaaS copyleft & rulepack license traps" icon="scale-balanced">
+  <Accordion title="Avoiding commercial SaaS copyleft and rulepack license traps" icon="scale-balanced">
     Three widely used defaults carry severe legal traps for a commercial SaaS platform:
     - **TruffleHog** is `AGPL-3.0` (triggered by network/SaaS usage) and loses its live-verification advantage inside an offline worker.
-    - **`semgrep-rules`** prohibits commercial SaaS offering under the Semgrep Rules License v1.0.
+    - **`semgrep-rules`** prohibits commercial SaaS offerings under the Semgrep Rules License v1.0.
     - **`opengrep-rules`** carries `LGPL-2.1 + Commons Clause v1.0`, prohibiting commercial services whose value derives substantially from the ruleset.
 
-    Portward therefore pairs `MIT` / `Apache-2.0` scanners (**Gitleaks CLI**, **OSV-Scanner**, **Ruff**) with the `LGPL-2.1` **Opengrep** engine invoked as a standalone subprocess running **first-party MIT/Apache-2.0 rules** (~15–25 curated Node/TS and cross-language rules).
+    Portward pairs `MIT` and `Apache-2.0` scanners (Gitleaks CLI, OSV-Scanner, Ruff) with the `LGPL-2.1` Opengrep engine invoked as a standalone subprocess running first-party MIT/Apache-2.0 rules (around 15 to 25 curated Node/TS and cross-language rules).
   </Accordion>
 
   <Accordion title="Curated rules for low false-positive noise on internal tools" icon="sliders">
-    Uncurated security presets drown domain makers in false positives—such as Bandit `S104` flagging `0.0.0.0` (which containerized web apps *must* bind), `S101` flagging `assert`, or `eslint-plugin-security` flagging every `obj[key]` property lookup. Only high-signal hazards block **Release**; lower-confidence patterns surface as non-blocking advisories.
+    Uncurated security presets drown domain makers in false positives, such as Bandit `S104` flagging `0.0.0.0` (which containerized web apps *must* bind), `S101` flagging `assert`, or `eslint-plugin-security` flagging every `obj[key]` property lookup. Only high-signal hazards block Release; lower-confidence patterns appear as non-blocking warnings.
   </Accordion>
 </AccordionGroup>

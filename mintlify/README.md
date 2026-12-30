@@ -1,6 +1,6 @@
-# Portward — Visual Product Book (Mintlify)
+# Portward visual product book (Mintlify)
 
-Visual product documentation for **Portward**, covering the end-to-end UX tour (with screenshots from [`../web/`](../web/)), the four-zone EU-sovereign security architecture, the 4-stage offline **Gate**, NIS2 / EU AI Act compliance mapping, dual-track `pw` CLI/MCP + Git intake, `tool.toml`, and the 7-tier Project Pyramid & execution blueprint.
+Visual product documentation for Portward, covering the end-to-end UX tour (with screenshots from [`../web/`](../web/)), the four-zone EU-sovereign security architecture, the 4-stage offline Gate, NIS2 / EU AI Act compliance mapping, dual-track `pw` CLI/MCP + Git intake, `tool.toml`, and the 7-tier Project Pyramid and execution blueprint.
 
 ## Preview locally
 
@@ -12,7 +12,7 @@ npx mint dev
 
 This starts a live preview at `http://localhost:3000` (no cloud account required).
 
-## Validate links & build
+## Validate links and build
 
 ```bash
 npx mint validate
