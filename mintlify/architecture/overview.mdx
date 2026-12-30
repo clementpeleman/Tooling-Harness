@@ -15,14 +15,14 @@ Portward follows one rule: authentication, authorization, network egress, and se
 flowchart TB
     subgraph z1["Zone 1: Maker Workstation (Untrusted Local Env)"]
         agent["Claude Code / Cursor / Codex / Git"]
-        cli["`pw` Binary (`stdio` MCP + `pw dev` local proxy)"]
+        cli["pw Binary (stdio MCP + pw dev local proxy)"]
         keychain["OS Keychain (short-lived submit-only token)"]
         agent <--> cli
         cli --- keychain
     end
 
     subgraph z2["Zone 2: EU Control Plane & Offline Gate"]
-        bare["Platform-Managed Bare Git (`draft/*` + protected `main`)"]
+        bare["Platform-Managed Bare Git (draft/* + protected main)"]
         gate["Ephemeral Offline Gate Worker (Gitleaks, OSV, Ruff/Opengrep, Smoke)"]
         reg["Tool Register, RBAC Policy & Immutable Audit Log"]
         bare --> gate
@@ -30,9 +30,9 @@ flowchart TB
     end
 
     subgraph z3["Zone 3: EU MicroVM Runtime & Edge Front Door"]
-        edge["Identity-Aware Edge Proxy (OIDC/SAML SSO + `__Host-` isolation)"]
+        edge["Identity-Aware Edge Proxy (OIDC/SAML SSO + __Host- isolation)"]
         vm["Scale-to-Zero MicroVM (Kata / Firecracker, default-deny egress)"]
-        vol["Isolated Per-Tool `/data` + Pre-Release Snapshots (EU Object Backup)"]
+        vol["Isolated Per-Tool /data + Pre-Release Snapshots (EU Object Backup)"]
         proxy["Secretless Credential Proxy (Workload JWT -> JIT OAuth/API Key)"]
         edge -- "Signed X-Platform-Identity" --> vm
         vm --- vol

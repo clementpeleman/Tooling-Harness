@@ -56,7 +56,7 @@ Every Tool in Portward is backed by a standard, exportable bare Git repository w
 flowchart LR
     subgraph local["Local Machine"]
         dir["Project Folder (CSV fixtures, code, .env)"]
-        mcp["`pw mcp` (local stdio subprocess)"]
+        mcp["pw mcp (local stdio subprocess)"]
         llm["Coding Agent (Claude / Cursor / Codex)"]
         llm -- "1. Call submit_draft()" --> mcp
         dir -- "2. Deterministic filter (strips .env)" --> mcp
