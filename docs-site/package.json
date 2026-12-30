@@ -1,0 +1,17 @@
+{
+  "name": "portward-docs-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare-content": "node scripts/prepare.mjs",
+    "dev": "npm run prepare-content && astro dev",
+    "build": "npm run prepare-content && astro build"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.4",
+    "@fortawesome/fontawesome-free": "^7.3.1",
+    "astro": "^7.5.5",
+    "mermaid": "^13.0.0",
+    "sharp": "^0.35.6"
+  }
+}

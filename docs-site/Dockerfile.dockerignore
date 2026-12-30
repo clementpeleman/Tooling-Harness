@@ -1,0 +1,9 @@
+*
+!mintlify
+!docs-site
+docs-site/node_modules
+docs-site/dist
+docs-site/.astro
+docs-site/src/content/docs
+docs-site/src/logo
+docs-site/public

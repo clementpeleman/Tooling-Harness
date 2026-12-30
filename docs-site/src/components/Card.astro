@@ -1,0 +1,10 @@
+---
+import Icon from './Icon.astro';
+const { title, icon, href } = Astro.props;
+const Tag = href ? 'a' : 'div';
+---
+<Tag class="pw-card" href={href}>
+  <Icon name={icon} />
+  <p class="pw-card-title">{title}</p>
+  <div class="pw-card-body"><slot /></div>
+</Tag>

@@ -1,0 +1,27 @@
+---
+const { code } = Astro.props;
+---
+<div class="pw-mermaid not-content" tabindex="0" role="group" aria-label="Diagram" data-code={code}><pre>{code}</pre></div>
+<script>
+  import mermaid from 'mermaid';
+  const blocks = [...document.querySelectorAll<HTMLElement>('.pw-mermaid')];
+  let run = 0;
+  async function draw() {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'default', fontFamily: 'Arial, Helvetica, sans-serif', flowchart: { useMaxWidth: false }, sequence: { useMaxWidth: false } });
+    run++;
+    for (const [i, el] of blocks.entries()) {
+      try {
+        el.innerHTML = (await mermaid.render(`mmd-${run}-${i}`, el.dataset.code!)).svg;
+        // Shrink wide diagrams to fit, but never below 70% so labels stay readable; the box scrolls beyond that.
+        const svg = el.querySelector('svg')!;
+        const natural = svg.viewBox.baseVal.width;
+        svg.style.width = `${Math.min(natural, Math.max(el.clientWidth - 34, natural * 0.7))}px`;
+      } catch (e) {
+        console.error('Diagram failed', e);
+      }
+    }
+  }
+  await draw();
+  new MutationObserver(draw).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+</script>
